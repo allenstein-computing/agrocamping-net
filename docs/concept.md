@@ -60,7 +60,7 @@ Litwa, Łotwa, Estonia, Rumunia, Bułgaria. Trzeci krok: Chorwacja i Bałkany za
 
 - **Drony i rolnictwo** — analiza obrazu z drona (stan upraw, szkody) liczona lokalnie w
   serwerowni Allenstein; mapa agrocamping.net jako źródło miejsc i punktów startowych.
-  Szczegóły: [`market/drones-agriculture.md`](../market/drones-agriculture.md).
+  Szczegóły: [`drones-agriculture.md`](market/drones-agriculture.md).
 - **Serwerownia AI** — modele tłumaczące opisy miejsc i odpowiadające gościom w ich języku
   działają na sprzęcie Allenstein Computing; dane miejsca zostają w Polsce.
 
