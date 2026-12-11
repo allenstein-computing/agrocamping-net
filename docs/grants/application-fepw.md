@@ -2,7 +2,12 @@
 
 Wnioskodawca: Allenstein Computing sp. z o.o. (po rejestracji). Tor: inkubacja →
 Komponent IIa (do 600 000 zł, 85 %, wkład 15 %, projekt do 12 miesięcy, VAT
-niekwalifikowalny). Status: szkic do uzupełnienia po wyborze platformy.
+niekwalifikowalny). Nabór FEPW.01.01-IP.01-003/26 trwa od 2026-11-03 do 2027-02-02
+godz. 16:00; wymóg: ukończona inkubacja na platformie FEPW + ważny Raport z inkubacji;
+pula naboru 40 000 000 zł [źródło: parp.gov.pl, ogłoszenie z 2026-10-23].
+Status: szkic; rekomendowana platforma inkubacji: Unicorn Hub edycja II (nabór do
+2027-05-10; Lublin, Stalowa Wola; specjalizacja horyzontalna) [źródło: parp.gov.pl,
+2026-12-11].
 
 ## 1. Pomysł w 3 zdaniach
 
@@ -66,5 +71,5 @@ powtarzalny z abonamentu rocznego; kamperowiec nie płaci.
 
 ## 9. Braki przed złożeniem
 
-`[DO USTALENIA]`: adres siedziby, PKD, kapitał, nazwisko wspólnika, wybór platformy,
-regulamin platformy, oferty na sprzęt, lista 5 rozmów z klientami.
+`[DO USTALENIA]`: adres siedziby, PKD, kapitał, nazwisko wspólnika, regulamin
+platformy, oferty na sprzęt, lista 5 rozmów z klientami.

@@ -1,6 +1,6 @@
 # CRIDO: informacje o firmie
 
-Wersja 0.2, 11.12.2026. Wątek z CRIDO odczytany: 2 wiadomości (10.12 pytania, 11.12
+Wersja 0.3, 11.12.2026. Wątek z CRIDO odczytany: 2 wiadomości (10.12 pytania, 11.12
 przypomnienie). Pytania CRIDO: NIP, opis inwestycji, budżet i kwota dotacji, lokalizacja,
 zatrudnienie i staż firmy. Odpowiedzi: [`reply-draft.md`](reply-draft.md).
 Pola `[DO USTALENIA]` = brak decyzji albo dokumentu.
@@ -13,6 +13,7 @@ Pola `[DO USTALENIA]` = brak decyzji albo dokumentu.
 | Status | w organizacji `[DO USTALENIA: data rejestracji]` |
 | Siedziba | Olsztyn, województwo warmińsko-mazurskie |
 | Adres | `[DO USTALENIA]` |
+| Telefon | +48 662 398 126 [do potwierdzenia — numer z dokumentów CV z 2026-09-20] |
 | NIP / KRS | `[DO USTALENIA: po rejestracji]` |
 | Kapitał zakładowy | `[DO USTALENIA: min. 5 000 zł]` |
 | Wspólnicy | Maciej Szulia 50 %, Kuba `[DO USTALENIA: nazwisko]` 50 % |

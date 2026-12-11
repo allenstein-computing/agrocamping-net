@@ -1,6 +1,6 @@
 # CRIDO: odpowiedź na zapytanie ofertowe
 
-Wersja 0.1, 11.12.2026. Do uzupełnienia po odczytaniu pełnego zapytania z CRIDO —
+Wersja 0.2, 11.12.2026. Do uzupełnienia po odczytaniu pełnego zapytania z CRIDO —
 zakres prac w zapytaniu może różnić się od założeń poniżej.
 
 ## 1. Zakres, który możemy wykonać
@@ -36,6 +36,9 @@ zamknięciu etapu.
 
 ## 4. Warunki
 
-- Termin: `[DO USTALENIA: po odczycie terminów naborów]`.
+- Terminy naborów (odczyt 2026-12-11): inkubacja Unicorn Hub edycja II — wniosek do
+  2027-05-10; FEPW Komponent IIa — nabór 2026-11-03 do 2027-02-02, wymaga Raportu z
+  inkubacji, więc realny po inkubacji (następny nabór nieogłoszony); program
+  regionalny FEM — brak otwartego pasującego naboru, harmonogram nieogłoszony.
 - Dane wejściowe od klienta: dane rejestrowe, budżet z ofertami, lista rozmów z klientami.
 - Współpraca z zespołem ekspertów CRIDO: `[DO USTALENIA: podział ról]`.

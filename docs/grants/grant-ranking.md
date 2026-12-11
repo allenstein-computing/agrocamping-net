@@ -1,8 +1,8 @@
 # Ranking naborów: sieć agrocamping.net
 
 Wnioskodawca: **Allenstein Computing sp. z o.o.** (w organizacji, Olsztyn).
-Data odczytu źródeł: 2026-12-09 dla FEPW; 2026-12-11 dla pozostałych — każdy wiersz podaje
-własną datę. Legenda: „tak” = zespół spełnia warunki; „niepewne” = 1 warunek zależy od
+Data odczytu źródeł: 2026-12-09 dla FEPW (ogłoszenie naboru IIa); aktualizacja 2026-12-11 —
+każdy wiersz podaje własną datę. Legenda: „tak” = zespół spełnia warunki; „niepewne” = 1 warunek zależy od
 decyzji albo dokumentu; „nie” = warunek niespełniony.
 
 ## Wniosek
@@ -20,14 +20,14 @@ decyzji albo dokumentu; „nie” = warunek niespełniony.
 
 | Nr | Nabór i instytucja | Status i termin | Kwota | Werdykt | Źródło i data |
 |---|---|---|---|---|---|
-| T1a | Platformy startowe, Komponent I: inkubacja. PARP i platforma startowa | Otwarty. Unicorn Hub edycja II do 2027-05-10; Start in… do 2027-01-31 | Bezpłatny udział; grant na usługi `[DO USTALENIA]` | **Niepewne** — wymóg nowego pomysłu i gotowości do spółki w Polsce Wschodniej | fepw.parp.gov.pl, 2026-12-09 |
-| T1b | Platformy startowe, Komponent IIa. PARP | Nabór do 2027-02-02 (za wcześnie); następny `[DO ODCZYTU]` | do 600 000 zł, 85 %, wkład 15 %, projekt do 12 mies. | **Nie** teraz (wymóg ukończonej inkubacji); **tak** po inkubacji | fepw.parp.gov.pl, 2026-12-09 |
+| T1a | Platformy startowe, Komponent I: inkubacja. PARP i platforma startowa | Otwarte: Start in… do 2027-01-31 (specjalizacja motoryzacyjna — nie pasuje); Unicorn Hub edycja II do 2027-05-10 (specjalizacja horyzontalna — pasuje) | Bezpłatny udział; grant na usługi MVP wg platformy | **Tak** — rekomendacja: Unicorn Hub edycja II | parp.gov.pl, 2026-12-11 |
+| T1b | Platformy startowe, Komponent IIa. PARP | Nabór FEPW.01.01-IP.01-003/26: 2026-11-03 do 2027-02-02, godz. 16:00 | do 600 000 zł, 85 %, wkład własny 15 %, pula naboru 40 mln zł | **Nie** w tym naborze (brak ukończonej inkubacji); **tak** w następnym, po inkubacji (nabór nieogłoszony). Wymóg: ukończona inkubacja + ważny Raport z inkubacji | parp.gov.pl (ogłoszenie z 2026-10-23), odczyt 2026-12-11 |
 | T1c | Platformy startowe, Komponent IIb. PARP | do 2027-01-14 | do 2 000 000 zł | **Nie** — po ukończeniu IIa | parp.gov.pl, 2026-12-09 |
-| T2a | Pożyczka unijna dla firm, warmińsko-mazurskie (BGK, pośrednicy) | `[DO ODCZYTU]` | `[DO ODCZYTU]` | **Niepewne** | brak odczytu |
-| T2b | Pożyczki na cyfrową i zieloną transformację. PARP | start naboru 2026-11-02 `[do potwierdzenia]` | `[DO ODCZYTU]` | **Niepewne** | parp.gov.pl, 2026-12-09 |
-| T2c | Interreg Europa Środkowa / Bałtyk — projekty sieciowe | `[DO ODCZYTU]` | `[DO ODCZYTU]` | **Niepewne** — wymaga konsorcjum | brak odczytu |
-| T3a | Program regionalny Warmińsko-Mazurskie 2021-2027 (FEM), oś turystyka i cyfryzacja MŚP | `[DO ODCZYTU: harmonogram naborów 2027]` | `[DO ODCZYTU]` | **Niepewne** | brak odczytu |
-| T3b | WMODR, LGD — wsparcie małych biznesów turystycznych | `[DO ODCZYTU]` | `[DO ODCZYTU]` | **Niepewne** | brak odczytu |
+| T2a | Pożyczka unijna dla firm, warmińsko-mazurskie (BGK, pośrednicy) | 259 otwartych naborów w katalogu pożyczek unijnych | od 5 tys. do 300 mln zł; finansowanie kosztów 20–100 %; warunki i oprocentowanie ustala pośrednik | **Uzupełnienie płynności**, nie źródło główne | inlink.pl, biznes.warmia.mazury.pl, 2026-12-11 |
+| T2b | Pożyczki na cyfrową i zieloną transformację. PARP | start przyjmowania wniosków: IV kwartał 2026; koniec: I kwartał 2029 | 2,5–15 mln zł, oprocentowanie 0,5 %, spłata do 15 lat, karencja do 2 lat; obowiązkowy audyt/analiza cyfrowej transformacji | **Kwota minimalna za wysoka** dla projektu 300 tys. zł; możliwy instrument dla serwerowni Allenstein w przyszłości | broszura PARP 2026-09-30, parp.gov.pl, 2026-12-11 |
+| T2c | Interreg Europa Środkowa / Bałtyk — projekty sieciowe | ostatni nabór zakończony 2025-11-27; program kończy się; brak nowych naborów | — | **Nie** teraz | interreg.gov.pl, ewt.gov.pl, 2026-12-11 |
+| T3a | Program regionalny Warmińsko-Mazurskie 2021-2027 (FEM), oś turystyka i cyfryzacja MŚP | brak otwartego naboru pasującego do turystyki lub cyfryzacji MŚP; najbliższe przeszłe: 1.9 schemat A (oceny 2026-07-20), 1.8 (zamknięty 2026-10-07); następny nieogłoszony | — | **Niepewne** — monitorować portal | funduszeeuropejskie.warmia.mazury.pl, 2026-12-11 |
+| T3b | WMODR, LGD — wsparcie małych biznesów turystycznych | `[DO ODCZYTU]` | `[DO ODCZYTU]` | **Niepewne** | odczyt naborów LGD nie wykonany — do zrobienia |
 
 ## Warunki, które kształtują wniosek
 
@@ -45,7 +45,7 @@ decyzji albo dokumentu; „nie” = warunek niespełniony.
 
 | Krok | Kto | Termin |
 |---|---|---|
-| Wniosek inkubacyjny w LSI PARP | owner i wspólnik | Start in… do 2027-01-31; Unicorn Hub do 2027-05-10 |
+| Wniosek inkubacyjny w LSI PARP | owner i wspólnik | Unicorn Hub edycja II do 2027-05-10; Start in… do 2027-01-31 (specjalizacja motoryzacyjna, odpada) |
 | Inkubacja i rejestracja spółki | zespół i platforma | wg regulaminu platformy `[DO ODCZYTU]` |
-| Wniosek IIa | spółka | następny nabór `[DO ODCZYTU]` |
-| Wniosek regionalny | spółka | `[DO ODCZYTU: harmonogram FEM]` |
+| Wniosek IIa | spółka | nabór FEPW.01.01-IP.01-003/26 (2026-11-03 do 2027-02-02) wymaga Raportu z inkubacji; dla zespołu realny dopiero nabór po inkubacji — termin `[DO ODCZYTU]` (nieogłoszony) |
+| Wniosek regionalny | spółka | brak otwartego naboru (odczyt 2026-12-11); harmonogram `[DO ODCZYTU]` |

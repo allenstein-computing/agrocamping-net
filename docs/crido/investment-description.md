@@ -1,6 +1,6 @@
 # CRIDO: opis planowanej inwestycji
 
-Wersja 0.1, 11.12.2026.
+Wersja 0.2, 11.12.2026.
 
 ## 1. Co
 
@@ -40,7 +40,7 @@ Abonament biznesu (39 zł/mies.), odznaka w rankingu (99 zł/rok), prowizja od r
 | Źródło | Kwota | Status |
 |---|---|---|
 | PARP FEPW Platformy startowe IIa | 255 000 zł | wniosek po inkubacji |
-| Program regionalny W-M | `[DO USTALENIA]` | do odczytu |
+| Program regionalny W-M | nabór nieogłoszony (odczyt 2026-12-11) | drugi tor; monitorować portal FEM |
 | Wkład własny | 45 000 zł | zadeklarowany |
 
 ## 6. Ryzyka dla inwestora

@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>agrocamping.net — demo produktu (dane syntetyczne)</title>
+<style>
+  :root { --ink:#1c2b21; --paper:#f7f5ef; --green:#2f6b46; --line:#d8d3c6;
+          --blue:#31618e; --orange:#b06a2a; --muted:#5c6b60; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:17px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif;
+         color:var(--ink); background:var(--paper); }
+  header, main, footer { max-width: 70rem; margin: 0 auto; padding: 0 1rem; }
+  header { padding-top: 2.5rem; padding-bottom: 1rem; }
+  h1 { font-size: clamp(1.6rem, 4vw, 2.6rem); line-height:1.15; margin:0 0 .5rem; }
+  .demo-banner { background:#fff; border:2px dashed var(--orange); border-radius:12px;
+                 padding:.6rem 1rem; color:var(--orange); font-weight:600; margin:1rem 0; }
+  section { padding: 2rem 0; border-top: 1px solid var(--line); }
+  h2 { margin:0 0 1rem; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:12px; padding:1.25rem; }
+  .grid { display:grid; gap:1.5rem; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); }
+  .map-wrap { display:grid; gap:1.5rem; grid-template-columns: minmax(0, 3fr) minmax(14rem, 1fr); }
+  @media (max-width: 60rem) { .map-wrap { grid-template-columns: 1fr; } }
+  .filters label { display:inline-flex; align-items:center; gap:.4rem; margin-right:1.2rem; }
+  .legend span.dot { display:inline-block; width:.8rem; height:.8rem; border-radius:50%;
+                     margin-right:.35rem; vertical-align:-.05rem; }
+  table { border-collapse: collapse; width:100%; background:#fff; }
+  th, td { border:1px solid var(--line); padding:.5rem .7rem; text-align:left; }
+  th { background:#efeee6; }
+  .badge { display:inline-block; border-radius:999px; padding:.05rem .6rem; font-size:.85rem;
+           border:1px solid var(--line); background:#efeee6; }
+  .badge.ok { background:#e2efe6; border-color:var(--green); color:var(--green); font-weight:600; }
+  .badge.pending { background:#f6ecdd; border-color:var(--orange); color:var(--orange); }
+  .badge.none { background:#f1e9e9; border-color:#9a6a6a; color:#7c4d4d; }
+  .stats { display:flex; gap:1.5rem; flex-wrap:wrap; margin-top:1rem; }
+  .stat b { font-size:1.4rem; display:block; }
+  .muted { color:var(--muted); font-size:.95rem; }
+  footer { padding: 2rem 1rem 4rem; color:var(--muted); font-size:.95rem; }
+  a { color: var(--green); }
+  svg text { font-family: inherit; }
+</style>
+</head>
+<body>
+<header>
+  <p><strong>Allenstein Computing</strong> · Olsztyn · <a href="index.html">strona główna</a></p>
+  <h1>Demo: mapa, ranking i indeks popytu</h1>
+  <p>Trzy funkcje produktu agrocamping.net na działających danychach przykładowych.
+     Dokument działa bez serwera: otwórz plik i klikaj.</p>
+  <div class="demo-banner">DEMO — wszystkie miejsca, biznesy i liczby są syntetyczne.
+     Żadne dane nie pochodzą z produkcyjnej recepcji.</div>
+</header>
+
+<main>
+<section id="mapa">
+  <h2>1. Mapa miejsc z warstwą prawną</h2>
+  <p class="filters legend">
+    <label><input type="checkbox" id="f-kemping" checked> <span class="dot" style="background:var(--green)"></span>Kemping</label>
+    <label><input type="checkbox" id="f-pole" checked> <span class="dot" style="background:var(--blue)"></span>Pole prywatne</label>
+    <label><input type="checkbox" id="f-dziko" checked> <span class="dot" style="background:var(--orange)"></span>Miejsce na dziko</label>
+  </p>
+  <div class="map-wrap">
+    <div class="card">
+      <svg id="map" viewBox="0 0 520 360" role="img" aria-label="Schematyczna mapa Polski ze znacznikami miejsc"
+           style="width:100%;height:auto">
+        <path d="M 9 60 L 101 38 L 198 11 L 258 33 L 405 33 L 455 60 L 455 126 L 465 231 L 396 302 L 299 313 L 221 302 L 170 258 L 133 253 L 60 225 L 37 214 L 18 165 L 9 110 Z"
+              fill="#e7efe8" stroke="var(--green)" stroke-width="1.5"/>
+        <text x="240" y="185" fill="var(--muted)" font-size="12">mapa schematyczna (demo)</text>
+        <g id="markers"></g>
+      </svg>
+    </div>
+    <div class="card" id="info">
+      <h3 style="margin-top:0;color:var(--green)">Szczegóły miejsca</h3>
+      <p class="muted">Kliknij znacznik na mapie. Przy każdym miejscu produkt pokazuje
+      cenę, zasadę noclegu i datę weryfikacji — tego brakuje w żadnym innym portalu.</p>
+    </div>
+  </div>
+</section>
+
+<section id="ranking">
+  <h2>2. Ranking small tourism</h2>
+  <p>Ocena pochodzi z danych sprawdzalnych: rejestr, zdjęcia, potwierdzone pobyt.
+     Płatna pozycja kupuje widoczność, nie punkty.</p>
+  <table>
+    <thead>
+      <tr><th>Biznes</th><th>Miasto</th><th>Odznaka</th><th>Podstawa oceny</th></tr>
+    </thead>
+    <tbody id="ranking-body"></tbody>
+  </table>
+</section>
+
+<section id="indeks">
+  <h2>3. Indeks popytu — widok dla gminy</h2>
+  <p>Moduł badania ruchu łączy dane z panelu recepcji z sygnałami internetowymi.
+     Gmina dostaje prognozę popytu na 7 i 30 dni bez własnych badań.</p>
+  <div class="card">
+    <svg id="chart" viewBox="0 0 640 260" role="img" aria-label="Wykres indeksu popytu z prognozą"
+         style="width:100%;height:auto"></svg>
+    <div class="stats">
+      <div class="stat"><b id="st-dzis">—</b><span class="muted">indeks dziś</span></div>
+      <div class="stat"><b id="st-7">—</b><span class="muted">prognoza 7 dni</span></div>
+      <div class="stat"><b id="st-30">—</b><span class="muted">prognoza 30 dni</span></div>
+      <div class="stat"><b>Warmińsko-Mazurskie</b><span class="muted">region (demo)</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="onboarding">
+  <h2>4. Onboarding — biznes wchodzi do sieci bez pracy technicznej</h2>
+  <div class="grid">
+    <div class="card"><h3 style="color:var(--green)">Krok 1: profil i zdjęcia</h3>
+      <p>Agent prowadzi właściciela przez telefon albo wizytę. Właściciel nie robi nic
+      technicznego.</p></div>
+    <div class="card"><h3 style="color:var(--green)">Krok 2: kalendarz dostępności</h3>
+      <p>Kalendarz aktualizuje się z recepcji: rezerwacje, zjazdy, maintenance.</p></div>
+    <div class="card"><h3 style="color:var(--green)">Krok 3: rezerwacja i język gościa</h3>
+      <p>Gość rezerwuje i dostaje odpowiedź w swoim języku. Model działa lokalnie,
+      dane miejsca zostają w Polsce.</p></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p>agrocamping.net · demo statyczne · Allenstein Computing · 2026 · dane syntetyczne</p>
+</footer>
+
+<script>
+"use strict";
+// --- dane syntetyczne (demo) ---
+var SITES = [
+  {id:"s1", name:"Kemping „Jezioro Białe”", type:"kemping", x:298, y:67,  city:"Olsztyn",      price:"45 zł/doba", legal:"nocleg dozwolony (działalność rejestrowana)", verified:"2026-11-30"},
+  {id:"s2", name:"Pole „U Nowaków”",        type:"pole",    x:250, y:150, city:"Działdowo",    price:"30 zł/doba", legal:"umowa z właścicielem", verified:"2026-10-14"},
+  {id:"s3", name:"Brzeg jeziora Molędź",    type:"dziko",  x:330, y:50,  city:"Górowo Iławeckie", price:"0 zł",      legal:"nocleg dozwolony (przepisy gminy)", verified:"2026-12-02"},
+  {id:"s4", name:"Kemping „Mazurska Przystań”", type:"kemping", x:360, y:110, city:"Mrągowo",   price:"55 zł/doba", legal:"nocleg dozwolony (działalność)", verified:"2026-11-21"},
+  {id:"s5", name:"Pole „Pod Wierzbową”",     type:"pole",   x:200, y:200, city:"Koło",         price:"25 zł/doba", legal:"do potwierdzenia z gminą", verified:"—"},
+  {id:"s6", name:"„Łąka koło rzeki”",        type:"dziko",  x:140, y:240, city:"ok. Wałbrzycha", price:"0 zł",      legal:"status nieznany — brak danych", verified:"—"},
+  {id:"s7", name:"Kemping „Morze i Pinie”",  type:"kemping", x:100, y:60,  city:"Koszalin",    price:"60 zł/doba", legal:"nocleg dozwolony (działalność)", verified:"2026-12-05"}
+];
+var COLORS = {kemping:"#2f6b46", pole:"#31618e", dziko:"#b06a2a"};
+var TYPE_NAME = {kemping:"Kemping", pole:"Pole prywatne", dziko:"Miejsce na dziko"};
+
+var RANKING = [
+  {biznes:"Kemping „Jezioro Białe”", miasto:"Olsztyn", odznaka:"ok", odznakaText:"zweryfikowany", podstawa:"rejestr ✓ · zdjęcia 12 ✓ · 34 potwierdzone pobyt"},
+  {biznes:"Kemping „Mazurska Przystań”", miasto:"Mrągowo", odznaka:"ok", odznakaText:"zweryfikowany", podstawa:"rejestr ✓ · zdjęcia 9 ✓ · 21 potwierdzonych pobytów"},
+  {biznes:"Kemping „Morze i Pinie”", miasto:"Koszalin", odznaka:"ok", odznakaText:"zweryfikowany", podstawa:"rejestr ✓ · zdjęcia 15 ✓ · 41 potwierdzonych pobytów"},
+  {biznes:"Pole „U Nowaków”", miasto:"Działdowo", odznaka:"pending", odznakaText:"w procesie weryfikacji", podstawa:"rejestr ✓ · zdjęcia 3 z 8 · 0 pobytów"},
+  {biznes:"„Łąka koło rzeki”", miasto:"—", odznaka:"none", odznakaText:"brak weryfikacji", podstawa:"brak danych rejestrowych"}
+];
+
+// --- mapa ---
+var svgNS = "http://www.w3.org/2000/svg";
+var markersG = document.getElementById("markers");
+var infoBox = document.getElementById("info");
+
+function drawMarkers() {
+  while (markersG.firstChild) markersG.removeChild(markersG.firstChild);
+  var showKemping = document.getElementById("f-kemping").checked;
+  var showPole = document.getElementById("f-pole").checked;
+  var showDziko = document.getElementById("f-dziko").checked;
+  SITES.forEach(function (s) {
+    var visible = (s.type === "kemping" && showKemping) ||
+                  (s.type === "pole" && showPole) ||
+                  (s.type === "dziko" && showDziko);
+    if (!visible) return;
+    var g = document.createElementNS(svgNS, "g");
+    var c = document.createElementNS(svgNS, "circle");
+    c.setAttribute("cx", s.x); c.setAttribute("cy", s.y); c.setAttribute("r", 7);
+    c.setAttribute("fill", COLORS[s.type]); c.setAttribute("stroke", "#fff");
+    c.setAttribute("stroke-width", "2"); c.style.cursor = "pointer";
+    var t = document.createElementNS(svgNS, "title");
+    t.textContent = s.name + " (" + TYPE_NAME[s.type] + ")";
+    g.appendChild(c); g.appendChild(t);
+    g.addEventListener("click", function () { showInfo(s); });
+    markersG.appendChild(g);
+  });
+}
+
+function showInfo(s) {
+  infoBox.innerHTML =
+    "<h3 style='margin-top:0;color:var(--green)'>" + s.name + "</h3>" +
+    "<p><b>Typ:</b> " + TYPE_NAME[s.type] + "<br>" +
+    "<b>Lokalizacja:</b> " + s.city + "<br>" +
+    "<b>Cena:</b> " + s.price + "<br>" +
+    "<b>Zasada noclegu:</b> " + s.legal + "<br>" +
+    "<b>Weryfikacja:</b> " + s.verified + "</p>" +
+    "<p class='muted'>Warstwa prawna i data weryfikacji tworzą różnicę względem portali opinii.</p>";
+}
+
+["f-kemping","f-pole","f-dziko"].forEach(function (id) {
+  document.getElementById(id).addEventListener("change", drawMarkers);
+});
+drawMarkers();
+
+// --- ranking ---
+var tbody = document.getElementById("ranking-body");
+RANKING.forEach(function (r) {
+  var tr = document.createElement("tr");
+  tr.innerHTML = "<td>" + r.biznes + "</td><td>" + r.miasto + "</td>" +
+    "<td><span class='badge " + r.odznaka + "'>" + r.odznakaText + "</span></td>" +
+    "<td>" + r.podstawa + "</td>";
+  tbody.appendChild(tr);
+});
+
+// --- indeks popytu (wykres, deterministyczny seed) ---
+function mulberry32(a) {
+  return function () {
+    a |= 0; a = (a + 0x6D2B79F5) | 0;
+    var t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+var rnd = mulberry32(20261211);
+var hist = [], v = 55;
+for (var i = 0; i < 30; i++) { v += (rnd() - 0.45) * 8; v = Math.max(30, Math.min(85, v)); hist.push(Math.round(v)); }
+var today = hist[hist.length - 1];
+var f7 = Math.round(hist.slice(-7).reduce(function (a, b) { return a + b; }, 0) / 7) + 6;
+var f30 = Math.round(hist.slice(-14).reduce(function (a, b) { return a + b; }, 0) / 14) + 9;
+
+var chart = document.getElementById("chart");
+var W = 640, H = 260, PAD = 34;
+var all = hist.concat([f7, f30]);
+var ymin = 0, ymax = 100;
+function px(i, n) { return PAD + i * (W - 2 * PAD) / (n - 1); }
+function py(val) { return H - PAD - (val - ymin) / (ymax - ymin) * (H - 2 * PAD); }
+function polyline(points, color, dash) {
+  var p = document.createElementNS(svgNS, "polyline");
+  p.setAttribute("points", points.map(function (pt, i) {
+    return px(i, points.length).toFixed(1) + "," + py(pt).toFixed(1);
+  }).join(" "));
+  p.setAttribute("fill", "none"); p.setAttribute("stroke", color);
+  p.setAttribute("stroke-width", "2.5");
+  if (dash) p.setAttribute("stroke-dasharray", "6 5");
+  chart.appendChild(p);
+}
+// siatka
+for (var g = 0; g <= 4; g++) {
+  var yv = g * 25;
+  var line = document.createElementNS(svgNS, "line");
+  line.setAttribute("x1", PAD); line.setAttribute("x2", W - PAD);
+  line.setAttribute("y1", py(yv)); line.setAttribute("y2", py(yv));
+  line.setAttribute("stroke", "#d8d3c6"); line.setAttribute("stroke-width", "1");
+  chart.appendChild(line);
+  var lbl = document.createElementNS(svgNS, "text");
+  lbl.setAttribute("x", 4); lbl.setAttribute("y", py(yv) + 4);
+  lbl.setAttribute("font-size", "11"); lbl.setAttribute("fill", "#5c6b60");
+  lbl.textContent = yv;
+  chart.appendChild(lbl);
+}
+// historia + prognoza (linia przerywana łączy historię z prognozą)
+polyline(hist, "#2f6b46", false);
+var last = hist[hist.length - 1];
+polyline([last, f7], "#b06a2a", true);
+polyline([f7, f30], "#b06a2a", true);
+var dot = document.createElementNS(svgNS, "circle");
+dot.setAttribute("cx", px(hist.length - 1, hist.length)); dot.setAttribute("cy", py(last));
+dot.setAttribute("r", 4); dot.setAttribute("fill", "#2f6b46");
+chart.appendChild(dot);
+var cap1 = document.createElementNS(svgNS, "text");
+cap1.setAttribute("x", PAD); cap1.setAttribute("y", H - 8);
+cap1.setAttribute("font-size", "12"); cap1.setAttribute("fill", "#5c6b60");
+cap1.textContent = "ostatnie 30 dni (dane recepcji + sygnały net) → prognoza 7/30 dni (linia przerywana)";
+chart.appendChild(cap1);
+
+document.getElementById("st-dzis").textContent = today;
+document.getElementById("st-7").textContent = f7 + " (+" + Math.round((f7 / today - 1) * 100) + "%)";
+document.getElementById("st-30").textContent = f30 + " (+" + Math.round((f30 / today - 1) * 100) + "%)";
+</script>
+</body>
+</html>

@@ -32,11 +32,13 @@ i źródła: [`docs/grants/grant-ranking.md`](docs/grants/grant-ranking.md).
 | Finansowanie | Instytucja | Kwota | Dopasowanie | Gdzie wniosek |
 |---|---|---|---|---|
 | Platformy startowe, Komponent IIa | PARP (FEPW 1.1) | do 600 000 zł, 85 % | najlepsze: innowacja produktowa, spółka w Polsce Wschodniej | [`grants/application-fepw.md`](docs/grants/application-fepw.md) |
-| Program regionalny W-M 2021-2027 | Województwo warmińsko-mazurskie | `[DO ODCZYTU]` | drugi tor: wydatki poza FEPW, partnerzy lokalni | [`grants/application-regional.md`](docs/grants/application-regional.md) |
-| Pożyczki unijne BGK (W-M) | BGK i pośrednicy | `[DO ODCZYTU]` | uzupełnienie płynności, nie dotacja | [`grants/grant-ranking.md`](docs/grants/grant-ranking.md) |
-| Pożyczki na cyfrową i zieloną transformację | PARP | `[DO ODCZYTU]` | cyfryzacja MŚP | [`grants/grant-ranking.md`](docs/grants/grant-ranking.md) |
-| Interreg (Europa Środkowa, Bałtyk) | UE | `[DO ODCZYTU]` | sieć transgraniczna, wymaga konsorcjum | [`grants/grant-ranking.md`](docs/grants/grant-ranking.md) |
-| ARiMR, PS WPR 2023-2027 | ARiMR | `[DO ODCZYTU]` | drony i rolnictwo precyzyjne | [`market/drones-agriculture.md`](docs/market/drones-agriculture.md) |
+| Program regionalny W-M 2021-2027 | Województwo warmińsko-mazurskie | brak otwartego pasującego naboru (odczyt 2026-12-11); następny nieogłoszony | drugi tor: wydatki poza FEPW, partnerzy lokalni | [`grants/application-regional.md`](docs/grants/application-regional.md) |
+| Pożyczki unijne BGK (W-M) | BGK i pośrednicy | od ok. 5 tys. zł; warunki ustala pośrednik | uzupełnienie płynności, nie dotacja | [`grants/grant-ranking.md`](docs/grants/grant-ranking.md) |
+| Pożyczki na cyfrową i zieloną transformację | PARP | 2,5–15 mln zł, 0,5 % — kwota minimalna za wysoka dla projektu 300 tys. zł | cyfryzacja MŚP | [`grants/grant-ranking.md`](docs/grants/grant-ranking.md) |
+| Interreg (Europa Środkowa, Bałtyk) | UE | program kończy się; ostatni nabór zakończony 2025-11-27 | sieć transgraniczna, wymaga konsorcjum | [`grants/grant-ranking.md`](docs/grants/grant-ranking.md) |
+| ARiMR, PS WPR 2023-2027 | ARiMR | brak naboru dedykowanego dronom w odczycie 2026-12-11 | drony i rolnictwo precyzyjne | [`market/drones-agriculture.md`](docs/market/drones-agriculture.md) |
+
+Odczyt źródeł: 2026-12-11. Szczegóły, werdykty i źródła: [`docs/grants/grant-ranking.md`](docs/grants/grant-ranking.md).
 
 Kolejność: inkubacja (bez pieniędzy na wejściu) → IIa po inkubacji → program regionalny
 jako drugi tor. Wniosek IIa złożony przed końcem inkubacji zostanie odrzucony.
@@ -64,6 +66,17 @@ Drony i rolnictwo: [`docs/market/drones-agriculture.md`](docs/market/drones-agri
 
 Statyczna wizytówka: [`site/index.html`](site/index.html). Otwiera się bez serwera i bez
 zależności zewnętrznych.
+
+## Demo i zrzuty
+
+Demo produktu działa bez serwera: [`site/demo.html`](site/demo.html). Pokazuje trzy
+funkcje na danych syntetycznych: mapa miejsc z warstwą prawną, ranking small tourism i
+indeks popytu dla gminy. Otwórz plik w przeglądarce.
+
+Zrzuty (PNG): [`01-strona-zapowiedz.png`](docs/screenshots/01-strona-zapowiedz.png),
+[`02-demo-mapa.png`](docs/screenshots/02-demo-mapa.png),
+[`03-demo-ranking.png`](docs/screenshots/03-demo-ranking.png),
+[`04-demo-indeks-popytu.png`](docs/screenshots/04-demo-indeks-popytu.png).
 
 ## English summary
 

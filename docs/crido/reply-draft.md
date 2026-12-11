@@ -1,6 +1,8 @@
 # Szkic maila do CRIDO
 
-Wersja 0.2, 11.12.2026. Wątek odczytany (2 wiadomości: 10.12 i przypomnienie 11.12).
+Wersja 0.3, 11.12.2026. Aktualizacja: telefon z dokumentów CV, poprawa domeny w uwadze
+technicznej (było .eu, powinno być .net). Wątek odczytany (2 wiadomości: 10.12 i
+przypomnienie 11.12).
 Adresatka: osoba kontaktowa z CRIDO (specjalista ds. wsparcia sprzedaży).
 Pytania z 10.12: NIP, opis inwestycji, budżet i kwota dotacji, lokalizacja, zatrudnienie i staż firmy.
 Pola `[DO UZUPEŁNIENIA]` wypełnia owner przed wysyłką. Wysyłka = klasa C, po „tak”.
@@ -12,9 +14,11 @@ Dzień dobry,
 dziękuję za przypomnienie i przepraszam za zwłokę. Odpowiadam na pytania z 10 grudnia.
 
 **1. NIP.** Inwestycję prowadzi spółka Allenstein Computing sp. z o.o. z siedzibą w Olsztynie,
-obecnie w organizacji. NIP i KRS zostaną nadane po rejestracji w KRS; planowany termin
-rejestracji: pierwszy kwartał 2027 roku. Do czasu rejestracji projekt prowadzi Maciej Szulia
-jako osoba fizyczna `[DO UZUPEŁNIENIA: NIP AgroCamping albo dane działalności]`.
+obecnie w organizacji. Spółka w organizacji nie ma NIP; NIP i KRS zostaną nadane po rejestracji
+w KRS — planowany termin rejestracji: pierwszy kwartał 2027 roku. Do czasu rejestracji
+inwestycję prowadzi AgroCamping Olsztyn — działalność Macieja Szulskiego od 2015 roku.
+Do wyboru: podać dane tej działalności albo czekać z NIP do rejestracji spółki
+`[DO UZUPEŁNIENIA: NIP AgroCamping albo dane działalności]`.
 
 **2. Opis inwestycji.** Dwa powiązane przedsięwzięcia:
 
@@ -32,7 +36,7 @@ startowe, Komponent IIa (do 600 000 zł, po ukończeniu inkubacji).
 **4. Lokalizacja.** Olsztyn, województwo warmińsko-mazurskie (Polska Wschodnia).
 
 **5. Zatrudnienie i staż.** Spółka w organizacji, zatrudnienie planowane: 2 osoby
-`[DO UZUPEŁNIENIA: stan obecny]`. Działalność operacyjna: od 2027 roku. Doświadczenie
+`[DO USTALENIA: stan obecny]`. Działalność operacyjna: od 2027 roku. Doświadczenie
 zespołu: prowadzenie kempingu AgroCamping w Olsztynie i systemu recepcji.
 
 **Pytanie do Państwa.** Czy przy spółce w organizacji widzą Państwo ścieżkę poza PARP FEPW
@@ -42,10 +46,11 @@ unijne BGK) i jakie dokumenty są potrzebne na start?
 Pozdrawiam,
 Maciej Szulia
 Allenstein Computing
-`[DO UZUPEŁNIENIA: telefon, adres]`
+telefon: +48 662 398 126 [do potwierdzenia — numer z dokumentów CV z 2026-09-20]
+adres: `[DO UZUPEŁNIENIA: adres]`
 
 ---
 
 Uwaga techniczna do wysyłki: konektor Gmail zamienia adresy na przekierowanie Google.
-Wysyłać przez `htmlBody` bez `body`, domenę zapisać jako `agrocamping<span>.</span>eu`.
+Wysyłać przez `htmlBody` bez `body`, domenę zapisać jako `agrocamping<span>.</span>net`.
 Przed wysłaniem sprawdzić RAW szkicu.

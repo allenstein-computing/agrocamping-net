@@ -1,7 +1,7 @@
 # Wniosek: program regionalny Warmińsko-Mazurskie 2021-2027
 
 Wnioskodawca: Allenstein Computing sp. z o.o. Drugi tor obok FEPW. Status: szkielet;
-wymaga odczytu harmonogramu naborów.
+odczyt naborów wykonany 2026-12-11 — brak pasującego naboru.
 
 ## 1. Dopasowanie
 
@@ -11,7 +11,12 @@ wymaga odczytu harmonogramu naborów.
 | Cyfryzacja MŚP | onboarding biznesów do internetu | usługi cyfrowe, sprzęt, szkolenia |
 | Badania i innowacje | warstwa prawna mapy, model językowy | prace B+R, prototyp |
 
-`[DO ODCZYTU: regulamin naboru, oś, kwota, poziom dofinansowania, terminy]`
+Odczyt 2026-12-11: brak otwartego naboru pasującego do turystyki lub cyfryzacji MŚP
+w programie FEM. Najbliższe przeszłe działania: 1.9 „Konkurencyjne i innowacyjne MŚP”
+schemat A (oceny wniosków 2026-07-20) oraz 1.8 „Profesjonalizacja usług dla MŚP”
+(zamknięty 2026-10-07). Następny nabór nieogłoszony; monitorować:
+funduszeeuropejskie.warmia.mazury.pl/nabory
+[źródło: funduszeeuropejskie.warmia.mazury.pl, 2026-12-11].
 
 ## 2. Zakres projektu
 
@@ -31,5 +36,6 @@ przeszkolonych, przychód biznesów objętych onboardingiem. Wartości: [`kpi.md
 
 ## 5. Braki
 
-`[DO ODCZYTU]`: harmonogram naborów na 2027, kryteria wyboru, poziom dofinansowania,
-wymóg partnerstwa. `[DO USTALENIA]`: rola AgroCamping jako partnera w projekcie.
+`[DO ODCZYTU]`: regulamin i poziom dofinansowania pierwszego pasującego naboru FEM
+(żaden otwarty w odczycie 2026-12-11). `[DO USTALENIA]`: rola AgroCamping jako
+partnera w projekcie.
