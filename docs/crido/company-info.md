@@ -1,6 +1,8 @@
 # CRIDO: informacje o firmie
 
-Wersja 0.1, 11.12.2026. Do uzupełnienia po odczytaniu pełnego wątku z CRIDO.
+Wersja 0.2, 11.12.2026. Wątek z CRIDO odczytany: 2 wiadomości (10.12 pytania, 11.12
+przypomnienie). Pytania CRIDO: NIP, opis inwestycji, budżet i kwota dotacji, lokalizacja,
+zatrudnienie i staż firmy. Odpowiedzi: [`reply-draft.md`](reply-draft.md).
 Pola `[DO USTALENIA]` = brak decyzji albo dokumentu.
 
 ## 1. Podmiot

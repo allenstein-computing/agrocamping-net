@@ -1,41 +1,48 @@
 # Szkic maila do CRIDO
 
-Wersja 0.1, 11.12.2026. Do wysyłki po „tak” ownera. Adresatka: osoba kontaktowa z CRIDO.
-Wątek: „re: Crido | Zapytanie ofertowe - dotacje”.
+Wersja 0.2, 11.12.2026. Wątek odczytany (2 wiadomości: 10.12 i przypomnienie 11.12).
+Adresatka: osoba kontaktowa z CRIDO (specjalista ds. wsparcia sprzedaży).
+Pytania z 10.12: NIP, opis inwestycji, budżet i kwota dotacji, lokalizacja, zatrudnienie i staż firmy.
+Pola `[DO UZUPEŁNIENIA]` wypełnia owner przed wysyłką. Wysyłka = klasa C, po „tak”.
 
 ---
 
 Dzień dobry,
 
-dziękuję za przypomnienie i przepraszam za zwłokę. Poniżej informacje o firmie i planowanej
-inwestycji.
+dziękuję za przypomnienie i przepraszam za zwłokę. Odpowiadam na pytania z 10 grudnia.
 
-**Firma.** Allenstein Computing sp. z o.o., Olsztyn, w organizacji. Wspólnicy: Maciej Szulia
-i wspólnik, udziały 50/50. Przedmiot działalności: przetwarzanie danych i hosting, oprogramowanie,
-doradztwo informatyczne. Kapitał zakładowy: `[DO USTALENIA]`.
+**1. NIP.** Inwestycję prowadzi spółka Allenstein Computing sp. z o.o. z siedzibą w Olsztynie,
+obecnie w organizacji. NIP i KRS zostaną nadane po rejestracji w KRS; planowany termin
+rejestracji: pierwszy kwartał 2027 roku. Do czasu rejestracji projekt prowadzi Maciej Szulia
+jako osoba fizyczna `[DO UZUPEŁNIENIA: NIP AgroCamping albo dane działalności]`.
 
-**Inwestycja.** Dwa powiązane przedsięwzięcia:
+**2. Opis inwestycji.** Dwa powiązane przedsięwzięcia:
 
-1. Serwerownia AI w Olsztynie: serwer z 4 kartami GPU, wynajem maszyn z modelami
-   open-source. Wyróżniki: model w Polsce, odzysk ciepła, routing poufności.
-2. Platforma agrocamping.net: sieć dla kamperów w Europie Wschodniej — mapa miejsc z
-   informacją o zasadach noclegu, ranking małych biznesów turystycznych, onboarding tych
-   biznesów do internetu.
+- serwerownia AI w Olsztynie: serwer z 4 kartami GPU, wynajem maszyn z modelami open-source,
+  wyróżniki: model w Polsce, odzysk ciepła, routing poufności;
+- platforma agrocamping.net na bazie działającego panelu recepcji: sieć dla kamperów w
+  Europie Wschodniej (mapa miejsc z warstwą prawną, ranking małych biznesów turystycznych,
+  onboarding tych biznesów do internetu) oraz innowacyjny moduł badania ruchu turystycznego —
+  dane z panelu recepcji i sygnały internetowe dają indeks popytu dla regionu.
 
-**Budżet.** Około 300 000 zł, z czego 255 000 zł ze wsparcia publicznego, wkład własny
-45 000 zł.
+**3. Budżet i kwota dotacji.** Budżet projektu: około 300 000 zł. Oczekiwana dotacja:
+255 000 zł (85 %), wkład własny: 45 000 zł. Docelowy program: PARP FEPW 1.1 Platformy
+startowe, Komponent IIa (do 600 000 zł, po ukończeniu inkubacji).
 
-**Harmonogram.** Rejestracja spółki w pierwszym kwartale 2027 roku, start platformy w tym
-samym roku.
+**4. Lokalizacja.** Olsztyn, województwo warmińsko-mazurskie (Polska Wschodnia).
 
-**Pytanie.** Interesuje mnie dotacja na innowacyjny produkt z Polski Wschodniej. Proszę o
-informację, czy widzą Państwo dla nas ścieżkę poza PARP FEPW Platformy startowe, a jeśli
-tak — jakie dokumenty są potrzebne i kiedy można złożyć wniosek.
+**5. Zatrudnienie i staż.** Spółka w organizacji, zatrudnienie planowane: 2 osoby
+`[DO UZUPEŁNIENIA: stan obecny]`. Działalność operacyjna: od 2027 roku. Doświadczenie
+zespołu: prowadzenie kempingu AgroCamping w Olsztynie i systemu recepcji.
+
+**Pytanie do Państwa.** Czy przy spółce w organizacji widzą Państwo ścieżkę poza PARP FEPW
+Platformy startowe (np. program regionalny Warmińsko-Mazurskie 2021-2027 albo pożyczki
+unijne BGK) i jakie dokumenty są potrzebne na start?
 
 Pozdrawiam,
 Maciej Szulia
 Allenstein Computing
-`[DO USTALENIA: telefon, adres]`
+`[DO UZUPEŁNIENIA: telefon, adres]`
 
 ---
 
