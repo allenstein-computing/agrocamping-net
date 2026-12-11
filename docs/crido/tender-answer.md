@@ -1,6 +1,6 @@
 # CRIDO: odpowiedź na zapytanie ofertowe
 
-Wersja 0.1, 11.12.2026. Do uzupełnienia po odczytaniu pełnego zapytania od Barbary Gozdek —
+Wersja 0.1, 11.12.2026. Do uzupełnienia po odczytaniu pełnego zapytania z CRIDO —
 zakres prac w zapytaniu może różnić się od założeń poniżej.
 
 ## 1. Zakres, który możemy wykonać

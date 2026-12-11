@@ -1,6 +1,6 @@
 # Szkic maila do CRIDO
 
-Wersja 0.1, 11.12.2026. Do wysyłki po „tak” ownera. Adresatka: Barbara Gozdek, CRIDO.
+Wersja 0.1, 11.12.2026. Do wysyłki po „tak” ownera. Adresatka: osoba kontaktowa z CRIDO.
 Wątek: „re: Crido | Zapytanie ofertowe - dotacje”.
 
 ---

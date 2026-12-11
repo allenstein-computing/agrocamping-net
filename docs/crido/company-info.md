@@ -1,6 +1,6 @@
 # CRIDO: informacje o firmie
 
-Wersja 0.1, 11.12.2026. Do uzupełnienia po odczytaniu pełnego wątku od Barbary Gozdek.
+Wersja 0.1, 11.12.2026. Do uzupełnienia po odczytaniu pełnego wątku z CRIDO.
 Pola `[DO USTALENIA]` = brak decyzji albo dokumentu.
 
 ## 1. Podmiot
@@ -30,7 +30,7 @@ Pola `[DO USTALENIA]` = brak decyzji albo dokumentu.
 
 - Maciej Szulia: prowadzi AgroCamping Olsztyn, zbudował system recepcji i automatykę
   kempingu; doświadczenie w systemach informatycznych i AI.
-- Kuba `[DO USTALENIA: nazwisko]`: finanse, prawo, sprzedaż; lokal przy ul. Westerplatte 12.
+- Kuba `[DO USTALENIA: nazwisko]`: finanse, prawo, sprzedaż; lokal w Olsztynie.
 
 ## 4. Stan prawny i finansowy
 
