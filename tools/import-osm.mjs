@@ -33,6 +33,21 @@ const DEFAULT_OUT = path.resolve(HERE, "..", "data", "places.json");
 // CLI options
 // ---------------------------------------------------------------------------
 
+// Field-level merge helper: keeps a base value when the fresh record leaves that
+// field null/undefined/empty (poorer tiers must not erase canonical data).
+export function preservePopulatedFields(prev, next) {
+  const out = { ...next };
+  for (const key of Object.keys(prev)) {
+    const wasSet = prev[key] !== null && prev[key] !== undefined && prev[key] !== "";
+    const nowMissing = next[key] === null || next[key] === undefined;
+    if (wasSet && nowMissing) out[key] = prev[key];
+  }
+  // Provenance stays with the tier that first captured the record; a poorer tier
+  // re-fetch must not relabel it (corrections happen via explicit edits, not merges).
+  if (prev.source) out.source = prev.source;
+  return out;
+}
+
 function parseArgs(argv) {
   const opts = { tier: null, out: null, replace: false };
   for (const arg of argv) {
@@ -438,6 +453,35 @@ async function runSeedTier() {
 // dataset to ok=false; instead we store an explicit non-OSM sentinel that can
 // never collide with a node/way id. If the owner ever relaxes core.mjs to
 // allow a null osm_id, set the sentinel below to null and rerun.
+//
+// UNVERIFIED-COORDINATES FLAG (drift D3, rechecked 2026-12-11): the two numbers
+// below are a weather-query point of the reception backend, NOT an
+// independently verified campsite location. Independent verification was
+// attempted the same day (slice D) and produced no usable hit, so the values
+// stay untouched and the record carries coords_verified:false until a real OSM
+// element resolves. Attempt log:
+//   - Nominatim search (project UA "agrocamping-net-dev (kontakt@agrocamping.net)";
+//     a hit counts only with geometry inside the WM bbox 53.0,19.2,54.5,23.4):
+//       "AgroCamping Olsztyn"  -> 0 results;
+//       "Agro Camping"         -> single hit "AGRO Camping", Paradyż gmina
+//                                 Wejherowo (pomorskie, 54.641/18.131) — out of bbox;
+//       "Kemping AgroCamping" -> only campgrounds in Chile/Argentina/Slovenia —
+//                                 none inside the bbox.
+//   - Overpass mirror maps.mail.ru: nwr[name~"AgroCamping"](bbox WM) and the
+//     case-flexible variant nwr[name~"[Aa]gro[Cc]amping"] both returned 0 elements
+//     (this mirror rejects the (?i) inline flag; its Poland-wide answer was a 504
+//     gateway timeout, while overpass-api.de answered the same Poland-wide query
+//     with 0 elements).
+//   - rg -i agrocamping over /home/ms/agrocamping-recepcja-modules: no street
+//     address and no independent coordinates anywhere — the only numbers in the
+//     repo are this same 53.7735/20.4370 weather point (backend/src/routes/
+//     predictions.routes.ts, scripts/pogoda-lib.mjs, docs/orders/2026-08-18-pogoda-i-ruch.md).
+//     Reply-mail templates hint the site sits "nad jeziorem Ukiel" (by Lake Ukiel);
+//     that is a location hint for a future survey, not a coordinate source.
+//   - Diagnostic reverse geocode of the current point (Nominatim) lands on a
+//     residential street in Miła/Dajtki, Olsztyn (warmińsko-mazurskie) — the
+//     area is plausible for the Ukiel hint, but the point itself stays unverified
+//     as a campsite location. Nothing here may be treated as surveyed ground.
 const OWNER_EXTRAS = [
   {
     name: "AgroCamping Olsztyn",
@@ -450,6 +494,9 @@ const OWNER_EXTRAS = [
     fee_pln: null,
     legal: "unknown",
     source: "owner-recepcja-defaults",
+    // Uncertainty flag (drift D3): flips to true only when an OSM-sourced
+    // re-verification replaces the reception defaults above; see attempt log.
+    coords_verified: false,
   },
 ];
 
@@ -524,12 +571,18 @@ async function main() {
     console.log(`Dodano ręcznie wpisy ownera: ${extras.length} (${extras.map((e) => e.name).join(", ")})`);
   }
 
-  // Merge fresh results into the base by id; the newer fetch wins per id.
+// Merge fresh results into the base by id; the newer fetch wins per field it
+// actually populates. A whole-object replace would let a poorer tier (e.g. --tier=seed)
+// silently erase populated fields like website/contact carried by the canonical fetch.
   const merged = new Map(base.map((p) => [p.id, p]));
   let updated = 0;
   for (const p of allPlaces) {
-    if (merged.has(p.id)) updated++;
-    merged.set(p.id, p);
+    if (merged.has(p.id)) {
+      updated++;
+      merged.set(p.id, preservePopulatedFields(merged.get(p.id), p));
+    } else {
+      merged.set(p.id, p);
+    }
   }
   const freshIds = new Set(allPlaces.map((p) => p.id));
   const carriedOver = base.filter((bp) => !freshIds.has(bp.id)).length;

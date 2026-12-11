@@ -4,73 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Panel recepcji — agrocamping.net</title>
-<style>
-  /* Palette shared with demo.html / landing pages. */
-  :root { --ink:#1c2b21; --paper:#f7f5ef; --green:#2f6b46; --line:#d8d3c6;
-          --blue:#31618e; --orange:#b06a2a; --muted:#5c6b60; }
-  * { box-sizing: border-box; }
-  body { margin:0; font:17px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif;
-         color:var(--ink); background:var(--paper); }
-  header, main, footer { max-width: 70rem; margin: 0 auto; padding: 0 1rem; }
-  header { padding-top: 2.5rem; padding-bottom: 1rem; }
-  header nav { margin-bottom: 1.5rem; font-size: .95rem; }
-  h1 { font-size: clamp(1.6rem, 4vw, 2.4rem); line-height:1.15; margin:0 0 .5rem; }
-  .lead { max-width: 44rem; }
-  a { color: var(--green); }
-  .card { background:#fff; border:1px solid var(--line); border-radius:12px;
-          padding:1.25rem 1.5rem; margin-bottom:1.5rem; }
-  .card h2, .card h3 { margin:.25rem 0 .75rem; color:var(--green); }
-  section { padding: 1rem 0 2rem; }
-  label { display:block; font-weight:600; margin:.8rem 0 .25rem; }
-  input, select, textarea { width:100%; padding:.5rem .6rem; border:1px solid var(--line);
-          border-radius:8px; background:#fff; font:inherit; color:var(--ink); }
-  textarea { resize:vertical; min-height:4.5rem; }
-  button { background:var(--green); color:#fff; border:none; border-radius:8px;
-           padding:.55rem 1.1rem; font:inherit; cursor:pointer; }
-  button:hover { filter:brightness(1.08); }
-  button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
-    outline:2px solid var(--blue); outline-offset:1px; }
-  .btn-plain { background:#fff; color:var(--ink); border:1px solid var(--line); }
-  .btn-del { background:#fff; color:#7c4d4d; border:1px solid #b98f8f;
-             padding:.25rem .7rem; font-size:.9rem; }
-  .muted { color:var(--muted); font-size:.95rem; }
-  .field-error { color:#7c4d4d; margin:.35rem 0 0; min-height:1.3em; font-size:.95rem; }
-  .errors { color:#7c4d4d; background:#f7edee; border:1px solid #c9a3a3;
-            border-radius:8px; padding:.6rem 1rem .6rem 2.2rem; margin:.9rem 0 0; }
-  .errors li { margin:.2rem 0; }
-  .form-grid { display:grid; gap:0 1.25rem; grid-template-columns:1fr 1fr; }
-  .form-grid .wide { grid-column: 1 / -1; }
-  @media (max-width: 44rem) { .form-grid { grid-template-columns:1fr; } }
-  .panel-head { display:flex; justify-content:space-between; align-items:center;
-                gap:1rem; flex-wrap:wrap; margin-bottom:1.25rem; }
-  .panel-head h2 { margin:0; }
-  .panel-grid { display:grid; gap:1.5rem; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); }
-  @media (max-width: 60rem) { .panel-grid { grid-template-columns:1fr; } }
-  .table-wrap { overflow-x:auto; }
-  table { width:100%; border-collapse:collapse; background:#fff; }
-  th, td { text-align:left; padding:.5rem .7rem; border:1px solid var(--line);
-           vertical-align:top; }
-  th { background:#efecdf; font-size:.95rem; }
-  .cal-nav { display:flex; align-items:center; gap:.75rem; margin-bottom:.75rem; }
-  .cal-nav button { padding:.25rem .8rem; }
-  #cal-label { font-weight:600; min-width:11rem; text-align:center; }
-  .cal-grid { display:grid; grid-template-columns:repeat(7, 1fr); gap:4px; }
-  .cal-dow { font-size:.8rem; color:var(--muted); text-align:center; font-weight:600;
-             padding:.2rem 0; }
-  .cal-day { min-height:2.8rem; border:1px solid var(--line); border-radius:6px;
-             background:#fff; padding:.2rem .4rem; font-size:.85rem; text-align:right; }
-  .cal-day.blank { background:transparent; border-color:transparent; }
-  .cal-day.occupied { background:var(--green); border-color:var(--green); color:#fff;
-                      font-weight:600; }
-  .cal-day.today { outline:2px solid var(--orange); outline-offset:-2px; }
-  .legend { display:flex; gap:1.25rem; align-items:center; flex-wrap:wrap;
-            font-size:.9rem; color:var(--muted); margin:.9rem 0 0; }
-  .swatch { display:inline-block; width:.9rem; height:.9rem; border-radius:4px;
-            vertical-align:-.1rem; margin-right:.35rem; }
-  .swatch.occupied { background:var(--green); }
-  .swatch.today { background:#fff; outline:2px solid var(--orange); }
-  footer { padding: 2rem 1rem 4rem; color:var(--muted); font-size:.95rem; }
-</style>
+<link rel="stylesheet" href="/css/panel.css">
 </head>
 <body>
 <header>

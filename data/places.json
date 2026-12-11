@@ -8,7 +8,8 @@
     "osm_id": "owner-recepcja-defaults",
     "fee_pln": null,
     "legal": "unknown",
-    "source": "owner-recepcja-defaults"
+    "source": "owner-recepcja-defaults",
+    "coords_verified": false
   },
   {
     "id": "osm-camp_site-14258608599",

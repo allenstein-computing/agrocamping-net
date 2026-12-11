@@ -32,17 +32,17 @@ const SECURITY_HEADERS = {
   "X-Frame-Options": "SAMEORIGIN",
 };
 
-// CSP exactly as in the contract…
-const CSP_BASE =
-  "default-src 'self'; script-src 'self' https://unpkg.com; " +
-  "style-src 'self' 'unsafe-inline'; " +
-  "img-src 'self' https://tile.openstreetmap.org; connect-src 'self'; frame-ancestors 'self'";
-// …plus unpkg stylesheets for /mapa.html only: that page loads Leaflet CSS from unpkg, and
-// the contract already allows its scripts there. Every other page keeps the strict CSP.
-const CSP_MAPA = CSP_BASE.replace(
-  "style-src 'self' 'unsafe-inline'",
-  "style-src 'self' 'unsafe-inline' https://unpkg.com",
-);
+// Single strict CSP for every response (contract D2, 2026-12-11): no inline styles anywhere —
+// pages must load external CSS. The only external allowances: Leaflet script+style from unpkg
+// (/mapa.html) and OSM raster tiles (img). One policy, no per-path exceptions.
+const CSP =
+  "default-src 'self'; " +
+  "script-src 'self' https://unpkg.com; " +
+  "style-src 'self' https://unpkg.com; " +
+  "img-src 'self' https://tile.openstreetmap.org; " +
+  "connect-src 'self'; " +
+  "frame-ancestors 'self'; " +
+  "base-uri 'self'";
 
 const MIME_TYPES = {
   ".html": "text/html; charset=utf-8",
@@ -57,6 +57,10 @@ const MIME_TYPES = {
 
 // Sentinel returned by body readers when the response was already sent/rejected.
 const NOTHING = Symbol("no-body");
+
+// Sentinel returned by ensureTenantState when the state file exists but is corrupt: callers
+// answer 503 (fail-closed, contract D1) — the state is never silently rebuilt from the registry.
+const CORRUPT_STATE = Symbol("corrupt-state");
 
 // --- password hashing (shared with tools/bootstrap-secrets.mjs) ----------------
 
@@ -240,18 +244,52 @@ export function createServer(options = {}) {
     }
   }
 
-  // State appears on first authenticated access: registry entry (+ matching place) -> skeleton.
+  // Versions of each corrupt file already quarantined this process (path -> mtimeMs:size),
+  // so a polling client hitting a corrupt tenant cannot grow the state dir without bound.
+  const quarantinedVersions = new Map();
+
+  // Best-effort forensic copy of a corrupt state file, stored next to the original
+  // (.corrupt-<ts>) so an operator can inspect it and restore manually. One copy per
+  // distinct corruption; never throws — a failed copy is logged and the request still
+  // fails closed with 503.
+  function quarantineCorruptState(file) {
+    let stats;
+    try {
+      stats = fs.statSync(file);
+    } catch {
+      return; // vanished between detection and copy — nothing to preserve
+    }
+    const version = `${stats.mtimeMs}:${stats.size}`;
+    if (quarantinedVersions.get(file) === version) return;
+    const stamp = new Date().toISOString().replace(/:/g, "-");
+    const copy = `${file}.corrupt-${stamp}`;
+    try {
+      fs.copyFileSync(file, copy, fs.constants.COPYFILE_EXCL);
+      quarantinedVersions.set(file, version);
+    } catch (err) {
+      console.error(`[tenant] cannot save corrupt-state copy ${copy}: ${err.message}`);
+    }
+  }
+
+  // Fail-closed (contract D1): a state file that exists but cannot be loaded as a valid
+  // tenant is NEVER rebuilt from the registry — quarantine a copy, log, and let callers
+  // answer 503. A missing file is still lazily created on first authenticated access.
   function ensureTenantState(slug) {
     const file = tenantStateFile(slug);
     if (fs.existsSync(file)) {
+      let tenant = null;
       try {
-        const tenant = JSON.parse(fs.readFileSync(file, "utf8"));
-        if (tenant && tenant.slug === slug && validateTenant(tenant).ok) return tenant;
-        console.warn(`[tenant] ${slug}: state file invalid, recreating from registry`);
+        const parsed = JSON.parse(fs.readFileSync(file, "utf8"));
+        if (parsed && parsed.slug === slug && validateTenant(parsed).ok) tenant = parsed;
       } catch {
-        console.warn(`[tenant] ${slug}: state file unreadable, recreating from registry`);
+        /* unreadable JSON — handled by the corrupt branch below */
       }
+      if (tenant) return tenant;
+      console.error(`[tenant] ${slug}: state file corrupted; refusing to rebuild from registry`);
+      quarantineCorruptState(file);
+      return CORRUPT_STATE;
     }
+    // No state file yet: registry entry (+ matching place) -> skeleton, per contract.
     const entry = loadRegistry(dataDir).find((e) => e.slug === slug);
     if (!entry) return null; // unknown slug -> 404 upstream
     const place = findPlaceById(entry.place_id);
@@ -499,6 +537,11 @@ export function createServer(options = {}) {
     if (!isKnownSlug(slug)) return sendJson(res, 404, { error: "nie znaleziono najemcy" });
     if (!requireOwnSession(req, res, slug)) return;
     const tenant = ensureTenantState(slug);
+    if (tenant === CORRUPT_STATE) {
+      return sendJson(res, 503, {
+        error: "stan najemcy uszkodzony — obsługa wstrzymana; kopia .corrupt-* obok pliku stanu",
+      });
+    }
     if (!tenant) return sendJson(res, 404, { error: "najemca nie istnieje w rejestrze" });
     // Public place record rides along so the panel can show the legal layer without a second call.
     sendJson(res, 200, { ...tenant, place: findPlaceById(tenant.place_id) });
@@ -519,6 +562,11 @@ export function createServer(options = {}) {
       return sendJson(res, 400, { error: "nieprawidłowy JSON w ciele żądania" });
     }
     const tenant = ensureTenantState(slug);
+    if (tenant === CORRUPT_STATE) {
+      return sendJson(res, 503, {
+        error: "stan najemcy uszkodzony — obsługa wstrzymana; kopia .corrupt-* obok pliku stanu",
+      });
+    }
     if (!tenant) return sendJson(res, 404, { error: "najemca nie istnieje w rejestrze" });
 
     const inputErrors = arrivalInputErrors(body);
@@ -545,6 +593,11 @@ export function createServer(options = {}) {
     }
     if (!requireOwnSession(req, res, slug)) return;
     const tenant = ensureTenantState(slug);
+    if (tenant === CORRUPT_STATE) {
+      return sendJson(res, 503, {
+        error: "stan najemcy uszkodzony — obsługa wstrzymana; kopia .corrupt-* obok pliku stanu",
+      });
+    }
     if (!tenant) return sendJson(res, 404, { error: "najemca nie istnieje w rejestrze" });
     const index = tenant.arrivals.findIndex((a) => a && a.id === id);
     if (index === -1) return sendJson(res, 404, { error: "nie znaleziono zapisu przyjazdu" });
@@ -647,16 +700,7 @@ export function createServer(options = {}) {
   const server = http.createServer((req, res) => {
     // Security headers on EVERY response, errors included (contract requirement).
     for (const [name, value] of Object.entries(SECURITY_HEADERS)) res.setHeader(name, value);
-    let pathname = "/";
-    try {
-      pathname = new URL(req.url, "http://localhost").pathname;
-    } catch {
-      /* keep the default policy */
-    }
-    // Per-path CSP: the exact contract policy everywhere, EXCEPT /mapa.html, which may load
-    // Leaflet CSS from unpkg (the contract already allows its scripts there). Scoped to that
-    // one document; decision reported to Main on 2026-12-11. Nothing else changes.
-    res.setHeader("Content-Security-Policy", pathname === "/mapa.html" ? CSP_MAPA : CSP_BASE);
+    res.setHeader("Content-Security-Policy", CSP);
 
     route(req, res).catch((err) => {
       console.error("[server]", err);

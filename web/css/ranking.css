@@ -1,0 +1,29 @@
+  /* Shared palette: same custom properties as the landing page. */
+  :root { --ink:#1c2b21; --paper:#f7f5ef; --green:#2f6b46; --line:#d8d3c6; --muted:#5c6b60; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:17px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif;
+         color:var(--ink); background:var(--paper); }
+  header, main, footer { max-width: 70rem; margin: 0 auto; padding: 0 1rem; }
+  header { padding-top: 2.5rem; padding-bottom: 1.5rem; }
+  header nav { margin-bottom: 1.5rem; font-size: .95rem; }
+  h1 { font-size: clamp(1.8rem, 4vw, 2.8rem); line-height:1.1; margin:0 0 .75rem; }
+  .lead { font-size: 1.15rem; max-width: 44rem; }
+  section { padding: 2rem 0; border-top: 1px solid var(--line); }
+  a { color: var(--green); }
+  .card { background:#fff; border:1px solid var(--line); border-radius:12px;
+          padding:1.25rem 1.5rem; }
+  .card h2 { margin:.25rem 0 .75rem; color:var(--green); font-size:1.3rem; }
+  .card ul { margin:.5rem 0; padding-left:1.2rem; }
+  .card li { margin:.4rem 0; }
+  .count { color:var(--muted); font-size:.95rem; margin:.5rem 0 1rem; }
+  .table-wrap { overflow-x:auto; }
+  table { width:100%; border-collapse:collapse; background:#fff;
+          border:1px solid var(--line); border-radius:12px; }
+  th, td { text-align:left; padding:.65rem .9rem; border-bottom:1px solid var(--line);
+           vertical-align:top; }
+  th { background:#efecdf; font-size:.95rem; }
+  tbody tr:last-child td { border-bottom:none; }
+  td.num { white-space:nowrap; font-variant-numeric: tabular-nums; }
+  .badge { display:inline-block; padding:.15rem .6rem; border:1px dashed #b3a98a;
+           border-radius:999px; background:#f3eedd; font-size:.9rem; white-space:nowrap; }
+  footer { padding: 2rem 1rem 4rem; color:var(--muted); font-size:.95rem; }

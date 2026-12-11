@@ -271,3 +271,131 @@ test("suite setup: fixtures boot a server on an ephemeral port", async (t) => {
     assert.equal(r6.status, 429, "sixth failed attempt must be rate-limited");
   });
 });
+
+// Recursively collect files whose name carries the `.corrupt-<ts>` marker, so the
+// assertion does not depend on where exactly next to the state file the backup lands.
+function findCorruptCopies(dir) {
+  const out = [];
+  for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
+    const p = path.join(dir, ent.name);
+    if (ent.isDirectory()) out.push(...findCorruptCopies(p));
+    else if (ent.name.includes(".corrupt-")) out.push(p);
+  }
+  return out;
+}
+
+// D1 fail-closed contract: a corrupted tenant state file must never be silently
+// rebuilt from the registry. Expect 5xx, a `.corrupt-<ts>` backup copy next to the
+// file, an untouched registry, and recovery to 200 once valid JSON is restored.
+test("korumpowany stan najemcy: fail-closed 5xx + kopia .corrupt-* + rejestr nietknięty + przywrócenie 200", async (t) => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "agro-corrupt-"));
+  const fx = writeFixtures(root);
+  const srv = await startServer(root);
+  t.after(async () => {
+    await srv.close();
+    fs.rmSync(root, { recursive: true, force: true });
+  });
+
+  const slug = fx.slugs[0];
+  const statePath = path.join(root, "tenants", "state", `${slug}.json`);
+  const stateDir = path.dirname(statePath);
+
+  // Login and persist one real arrival so a tenant state file actually exists.
+  const login = await req(srv.base, "POST", "/api/login", {
+    body: JSON.stringify({ slug, password: KNOWN_PASSWORD }),
+    headers: XFWR,
+  });
+  assert.equal(login.status, 200, `login failed: ${login.status}: ${login.text}`);
+  const cookie =
+    login.setCookie.find((c) => c.startsWith("sid="))?.split(";")[0] ??
+    login.setCookie[0].split(";")[0];
+
+  const post = await req(srv.base, "POST", `/api/tenant/${slug}/arrivals`, {
+    body: JSON.stringify({ date_in: "2026-12-01", date_out: "2026-12-03", unit: "X1", guest_name: "Testowy", note: "" }),
+    headers: XFWR,
+    cookie,
+  });
+  assert.equal(post.status, 201, `arrival should be accepted, got ${post.status}: ${post.text}`);
+  assert.ok(fs.existsSync(statePath), "state file must exist after a persisted arrival");
+
+  // Snapshot: valid state text (to restore later) and exact registry bytes (must never change).
+  const goodState = fs.readFileSync(statePath, "utf8");
+  const registryPath = path.join(root, "tenants", "registry.json");
+  const registryBefore = fs.readFileSync(registryPath);
+
+  // Corrupt the state file with garbage JSON.
+  const CORRUPT = "}{";
+  fs.writeFileSync(statePath, CORRUPT);
+
+  // Fail-closed: any 5xx is acceptable (contract says 503), silent rebuild is not.
+  const bad = await req(srv.base, "GET", `/api/tenant/${slug}`, { cookie });
+  assert.ok(
+    bad.status >= 500 && bad.status < 600,
+    `corrupted state must fail closed with 5xx, got ${bad.status}: ${bad.text.slice(0, 200)}`,
+  );
+
+  // The corrupted file itself stays on disk untouched (no silent reconstruction over it).
+  assert.equal(
+    fs.readFileSync(statePath, "utf8"),
+    CORRUPT,
+    "fail-closed handling must leave the corrupted state file in place",
+  );
+
+  // A backup copy holding the exact corrupted bytes sits somewhere under tenants/.
+  const copies = findCorruptCopies(path.join(root, "tenants"));
+  assert.ok(
+    copies.length >= 1,
+    `expected a .corrupt-* backup copy; found in tenants/: ${fs.readdirSync(stateDir).join(", ") || "(empty)"}`,
+  );
+  const holdsCorruptBytes = copies.some(
+    (p) => fs.readFileSync(p, "utf8") === CORRUPT,
+  );
+  assert.ok(holdsCorruptBytes, "the .corrupt-* copy must hold the exact corrupted bytes");
+
+  // Registry is read-only through this whole flow — byte-for-byte identical.
+  assert.deepEqual(
+    fs.readFileSync(registryPath),
+    registryBefore,
+    "registry.json must not change during fail-closed handling",
+  );
+
+  // Restore valid JSON by hand: the endpoint goes back to 200 with the arrival intact.
+  fs.writeFileSync(statePath, goodState);
+  const ok = await req(srv.base, "GET", `/api/tenant/${slug}`, { cookie });
+  assert.equal(ok.status, 200, `after restoring valid JSON, GET tenant must be 200, got ${ok.status}: ${ok.text.slice(0, 200)}`);
+  const restored = json(ok);
+  const arrivals = restored.arrivals ?? restored.tenant?.arrivals ?? [];
+  assert.ok(
+    arrivals.some((a) => a.unit === "X1" && a.guest_name === "Testowy"),
+    "restored tenant must still carry the arrival written before corruption",
+  );
+});
+
+// D2 strict CSP contract: the homepage policy keeps default-src 'self', drops every
+// 'unsafe-inline' (inline <style> blocks belong in external CSS files), and still
+// allows Leaflet scripts from unpkg.
+test("CSP na GET /: default-src 'self', zero unsafe-inline, script-src z unpkg", async (t) => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "agro-csp-"));
+  // Static routes never touch the data dir; an empty fixture root keeps the test hermetic.
+  fs.mkdirSync(root, { recursive: true });
+  const srv = await startServer(root);
+  t.after(async () => {
+    await srv.close();
+    fs.rmSync(root, { recursive: true, force: true });
+  });
+
+  const r = await req(srv.base, "GET", "/");
+  assert.equal(r.status, 200, `GET / should serve the hub page, got ${r.status}`);
+
+  const csp = r.headers.get("content-security-policy") ?? "";
+  assert.match(csp, /default-src 'self'/, "CSP must keep default-src 'self'");
+  assert.ok(
+    !/unsafe-inline/i.test(csp),
+    `CSP must not contain unsafe-inline, got: ${csp}`,
+  );
+  assert.match(
+    csp,
+    /script-src\s[^;]*https:\/\/unpkg\.com/,
+    `script-src must allow Leaflet from unpkg, got: ${csp}`,
+  );
+});

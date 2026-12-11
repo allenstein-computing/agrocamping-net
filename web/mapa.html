@@ -5,28 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Mapa miejsc — AgroCamping</title>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-  <style>
-    html, body { height: 100%; margin: 0; }
-    body { display: flex; flex-direction: column; font-family: system-ui, "Segoe UI", sans-serif; color: #22312a; background: #f7f6f2; }
-    header { padding: 10px 16px; background: #2f6b46; color: #fff; }
-    header h1 { margin: 0; font-size: 1.15rem; }
-    header p { margin: 4px 0 0; font-size: 0.85rem; }
-    .layout { flex: 1; display: flex; min-height: 0; }
-    #filters { width: 250px; flex: none; padding: 12px 16px; background: #fff; border-right: 1px solid #ddd; overflow-y: auto; }
-    #filters h2 { margin: 0 0 8px; font-size: 0.95rem; }
-    #filters label { display: flex; align-items: center; gap: 8px; padding: 4px 0; font-size: 0.9rem; cursor: pointer; }
-    .swatch { width: 12px; height: 12px; border-radius: 50%; flex: none; display: inline-block; }
-    #filters .sep { margin: 10px 0; border: 0; border-top: 1px solid #e2e0d8; }
-    #map { flex: 1; min-width: 0; }
-    .popup-name { font-weight: 600; margin-bottom: 4px; }
-    .popup-row { margin: 2px 0; font-size: 0.9rem; }
-    .popup-link { display: inline-block; margin-top: 6px; color: #2f6b46; font-weight: 600; }
-    @media (max-width: 700px) {
-      .layout { flex-direction: column; }
-      #filters { width: auto; border-right: 0; border-bottom: 1px solid #ddd; }
-      #map { min-height: 55vh; }
-    }
-  </style>
+  <link rel="stylesheet" href="/css/mapa.css">
 </head>
 <body>
   <header>

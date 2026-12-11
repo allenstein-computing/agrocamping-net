@@ -33,13 +33,23 @@ wyłącznie warstwa zabezpieczeń.
   z zewnętrznej strony.
 
 ### Content Security Policy i nagłówki
-Każda odpowiedź niesie:
+Każda odpowiedź niesie politykę CSP **bez `unsafe-inline`** (styl strict):
 - `Content-Security-Policy`: `default-src 'self'; script-src 'self' https://unpkg.com;
-  style-src 'self' 'unsafe-inline'; img-src 'self' https://tile.openstreetmap.org;
-  connect-src 'self'; frame-ancestors 'self'`
+  style-src 'self' https://unpkg.com; img-src 'self' https://tile.openstreetmap.org;
+  connect-src 'self'; frame-ancestors 'self'; base-uri 'self'`
 - `X-Content-Type-Options: nosniff`
 - `Referrer-Policy: same-origin`
 - `X-Frame-Options: SAMEORIGIN`
+
+Wyjątki od `'self'` są dokładnie dwa i wynikają z zależności front-endu:
+
+- `https://unpkg.com` w `script-src` i `style-src` — Leaflet ładowany z CDN wyłącznie na
+  `/mapa.html` (jedyna strona z unpkg; style stron leżą w zewnętrznych plikach CSS
+  `web/css/` i `site/css/`, nie ma bloków `<style>` inline).
+- `https://tile.openstreetmap.org` w `img-src` — kafelki mapy OpenStreetMap.
+
+Rozszerzanie tej listy o kolejne domeny wymaga uzasadnienia na poziomie jak wyżej;
+powrót `unsafe-inline` złamałby politykę — testy CSP pilnują jej braku.
 
 ### XSS
 - Wszystkie ciągi pochodzące od użytkownika trafiają do DOM wyłącznie przez
@@ -78,12 +88,33 @@ Każda odpowiedź niesie:
 5. **Dane demonstracyjne** — wpisy demonstracyjne mają `seeded: true` i nazwę
    „Dane demonstracyjne”; nie są to prawdziwe kempingi ani weryfikacje prawne.
    Nie prezentujemy ich jako wiarygodnych danych produkcyjnych.
+6. **Fail-closed przy korupcji stanu najemcy** — gdy JSON w `data/tenants/state/<slug>.json`
+   nie da się odczytać lub nie przechodzi walidacji, serwer NIE rekonstruuje cicho stanu
+   z rejestru (rekonstrukcja udawałaby utratę danych za normalne działanie). Zamiast tego
+   endpointy danego najemcy zwracają `503`, błąd trafia do logów serwera, a obok uszkodzonego
+   pliku zostawiana jest (best-effort) kopia `data/tenants/state/<slug>.json.corrupt-<znacznik-czasu>`.
+   Ceną jest chwilowa niedostępność panelu do czasu ręcznego przywrócenia (procedura w
+   [`TENANTS.md`](TENANTS.md)); korzyścią jest jawność każdej utraty danych.
 
 ## Testy
 
-Zestaw `web/test/` (m.in. `security.test.mjs`, uruchamiany `node --test web/test/`)
-weryfikuje: 401 bez sesji, 401 przy złym haśle, 429 po 5 nieudanych, poprawny login
-z ciasteczkiem HttpOnly/SameSite=Strict, 403 bez `X-Requested-With`, 400 przy
-`date_out < date_in` bez zapisu, 413 przy ciele > 64 KB, blokadę traversalu, obecność
-nagłówków bezpieczeństwa (nosniff, CSP `default-src 'self'`, X-Frame-Options)
-oraz dosłowne echo pola tekstowego (brak renderingu po stronie serwera).
+Cały zestaw uruchamiamy globem (cudzysłowiamy, żeby shell nie rozwijał wzorca):
+
+```sh
+node --test 'web/test/*.test.mjs'
+```
+
+Forma z katalogiem (`node --test web/test/`) NIE działa na Node v22 (Artix): runner
+traktuje wtedy ścieżkę jak pojedynczy moduł do załadowania i kończy się błędem
+`MODULE_NOT_FOUND` („Cannot find module …/web/test”), bo katalogu nie da się require'ować
+jako modulu. Glob jawnie wybiera tylko pliki testowe — helpery bez suffiksu `.test.mjs`
+są pomijane.
+
+Zestaw `web/test/` (m.in. `security.test.mjs`) weryfikuje: 401 bez sesji, 401 przy złym
+haśle, 429 po 5 nieudanych, poprawny login z ciasteczkiem HttpOnly/SameSite=Strict, 403
+bez `X-Requested-With`, 400 przy `date_out < date_in` bez zapisu, 413 przy ciele > 64 KB,
+blokadę traversalu, obecność nagłówków bezpieczeństwa (nosniff, CSP `default-src 'self'`,
+X-Frame-Options), politykę CSP bez `unsafe-inline` i z `unpkg.com` w `script-src`,
+korumpowany stan najemcy (po zdarzeniu `GET /api/tenant/:slug` >= 500, kopia `.corrupt-*`
+istnieje, rejestr nietknięty, a po przywróceniu JSON-a endpoint znowu 200) oraz dosłowne
+echo pola tekstowego (brak renderingu po stronie serwera).

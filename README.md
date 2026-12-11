@@ -100,8 +100,10 @@ oraz pozostałe źródła (PUP, LGD, WMODR, ARiMR, pożyczki) [`region-other.md`
 
 ## Strona
 
-Statyczna wizytówka: [`site/index.html`](site/index.html). Otwiera się bez serwera i bez
-zależności zewnętrznych.
+Stroną główną produktu jest hub [`web/index.html`](web/index.html) — serwowany pod `/`
+przez serwer MVP (port 8787). Dawniejsza statyczna wizytówka
+[`site/index.html`](site/index.html) została scalona z hubem (2026-12-11); teraz to
+meta-refresh przekierowujący do aplikacji.
 
 ## Aplikacja MVP
 
@@ -128,6 +130,7 @@ Wyjątki: Leaflet z `https://unpkg.com` (tylko `/mapa.html`) i kafelki
 | `node tools/import-osm.mjs` | importer OSM | miejsca z OpenStreetMap → `data/places.json`; walidacja schematu w `tools/lib/core.mjs` |
 | `node tools/provision-tenants.mjs` | provision najemców | `data/tenants/registry.json` (publiczne pola `slug`, `name`); stany powstają leniwie w `data/tenants/state/<slug>.json` |
 | `node tools/bootstrap-secrets.mjs` | hasła najemców | `data/tenants/secrets.json` (gitignored), hasha scrypt; plaintext tylko na stdout przy bootstrapie |
+| `node --test 'web/test/*.test.mjs'` | testy | zestaw `web/test/` (m.in. `security.test.mjs`); glob zamiast ścieżki katalogu — `node --test <katalog>` nie działa na Node v22 |
 
 Co działa z danych OSM bez udziału ownera: miejsca w `data/places.json` to
 prawdziwe obiekty OpenStreetMap (typ, współrzędne, opcjonalnie opłata), a te same
@@ -155,7 +158,8 @@ Demo produktu działa bez serwera: [`site/demo.html`](site/demo.html). Pokazuje 
 funkcje na danych syntetycznych: mapa miejsc z warstwą prawną, ranking small tourism i
 indeks popytu dla gminy. Otwórz plik w przeglądarce.
 
-Zrzuty (PNG): [`01-strona-zapowiedz.png`](docs/screenshots/01-strona-zapowiedz.png),
+Zrzuty (PNG): [`01-strona-zapowiedz.png`](docs/screenshots/01-strona-zapowiedz.png) —
+archiwalny (zdjęcie strony zapowiedzi sprzed scalenia z hubem, 2026-12-11),
 [`02-demo-mapa.png`](docs/screenshots/02-demo-mapa.png),
 [`03-demo-ranking.png`](docs/screenshots/03-demo-ranking.png),
 [`04-demo-indeks-popytu.png`](docs/screenshots/04-demo-indeks-popytu.png).

@@ -80,6 +80,54 @@ przyjazdu (albo innego mutującego żądania API) tworzy `data/tenants/state/<sl
 Katalog `data/tenants/state/` jest gitignored — stan recepcji konkretnego kempingu nigdy
 nie trafia do repozytorium.
 
+## Korupcja pliku stanu — fail-closed
+
+Serwer ufa JSON-owi z `data/tenants/state/<slug>.json`. Jeśli plik nie da się sparsować
+albo jego zawartość nie przechodzi walidacji, serwer **nie rekonstruuje cicho** stanu z
+registru — taka rekonstrukcja udawałaby utratę przyjazdów za normalne działanie panelu.
+Zamiast tego działa fail-closed:
+
+- endpointy danego najemcy (`GET /api/tenant/:slug`, mutacje przyjazdów) zwracają `503`,
+  a błąd trafia do logów serwera;
+- obok uszkodzonego pliku serwer zostawia (best-effort) kopię
+  `data/tenants/state/<slug>.json.corrupt-<znacznik-czasu>` — to ona jest dowodem
+  incydentu i źródłem do przywrócenia;
+- rejestr (`registry.json`) i hasła (`secrets.json`) są nietykane — korupcja jednego
+  pliku stanu nie rusza ani rejestru, ani hashy;
+- pozostali najemcy i reszta aplikacji działają normalnie.
+
+### Ręczne przywrócenie z kopii `.corrupt-*`
+
+1. Zidentyfikuj uszkodzenie: sprawdź najnowszą kopię i obejrzyj jej końcówkę —
+   ```sh
+   ls -t data/tenants/state/<slug>.json.corrupt-* | head -1
+   tail -c 400 "$(ls -t data/tenants/state/<slug>.json.corrupt-* | head -1)"
+   ```
+   Uszkodzenie bywa lokalne (uryw na końcu zapisu, zbędne znaki), wtedy naprawa jest banalna.
+2. Wybierz źródło prawdy, według malejącej wiarygodności:
+   - poprawiona kopia `.corrupt-*` (napraw JSON tak, by przechodził `validateTenant`:
+     unikalne `id` przyjazdów, daty ISO, reguła `date_out >= date_in`);
+   - starszy, zdrowy backup pliku stanu, jeśli ktoś go robił;
+   - odtworzenie stanu od zera (patrz wariant awaryjny niżej) — pamiętaj, że tracisz
+     przyjazdy nieudokumentowane ręcznie.
+3. Przywróć: nadpisz wybranym JSON-em `data/tenants/state/<slug>.json` (zapisz przez
+   tymczasowy plik + `mv`, żeby reader nie złapał pół pliku) i sprawdź składnię:
+   ```sh
+   node -e 'JSON.parse(require("fs").readFileSync(process.argv[1], "utf8"))' \
+     data/tenants/state/<slug>.json && echo OK
+   ```
+4. Zweryfikuj efekt: zaloguj się do panelu `/panel/<slug>/` — lista przyjazdów
+   wyświetla się ponownie, a `GET /api/tenant/:slug` zwraca znowu 200 zamiast `503`.… 
+5. Dopiero po potwierdzeniu usuń stare kopie `.corrupt-*` (chyba że chcesz je zachować
+   jako dowód incydentu). Sam katalog `state/` jest gitignored, więc kopie nie wyciekają
+   do repozytorium.
+
+Wariant awaryjny (kopia nie do naprawy): zbuduj stan od zera wg szkieletu
+`tenantSkeleton(place)` z `tools/lib/core.mjs` (`{slug, name, place_id, lat, lon, created,
+seeded, arrivals: [], settings}`), wpisując ręcznie znane przyjazdy. Rejestr zawiera tylko
+dane publiczne — nie jest źródłem prawdy dla przyjazdów, więc ich rekonstrukcja z rejestru
+być nie może; jedynym źródłem są zapisy recepcji albo kopie `.corrupt-*`.
+
 ## Bootstrap haseł
 
 Hasła najemców obsługuję `tools/bootstrap-secrets.mjs`:
