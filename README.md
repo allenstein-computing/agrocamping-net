@@ -46,6 +46,33 @@ jako drugi tor. Wniosek IIa złożony przed końcem inkubacji zostanie odrzucony
 Optymalizacja produktu i planu pod każdy z tych programów (co nagradza → co zmieniamy):
 [`docs/grants/fit-matrix.md`](docs/grants/fit-matrix.md).
 
+## Wnioski pod każdy program
+
+Odczyt źródeł: 2026-12-11. Pełne szkice wniosków: `docs/grants/` — jeden plik na program.
+Werdykt „nie” znaczy: warunek niespełniony albo program zamknięty; powód w wierszu.
+
+| Program | Wniosek | Kwota i terminy | Werdykt i status | Braki przed złożeniem |
+|---|---|---|---|---|
+| Inkubacja: Unicorn Hub edycja II (brama do dotacji) | [`grants/application-incubation.md`](docs/grants/application-incubation.md); wniosek w LSI PARP | udział bezpłatny; grant na usługi MVP wg regulaminu platformy | TAK — rekomendowana platforma (specjalizacja horyzontalna); Start in… odpada (motoryzacja) | regulamin platformy, harmonogram inkubacji; wniosek najpóźniej 2027-05-10 |
+| PARP FEPW 1.1 Komponent IIa | [`grants/application-fepw.md`](docs/grants/application-fepw.md) | do 600 000 zł, 85 %; nabór 2026-11-03 do 2027-02-02; pula 40 mln zł | ten nabór pudło (brak Raportu z inkubacji); złożenie po inkubacji, nabór nieogłoszony | rejestracja spółki, PKD, adres siedziby, oferty na sprzęt, 5 rozmów z klientami |
+| Program regionalny FEM W-M 2021-2027 | [`grants/application-regional.md`](docs/grants/application-regional.md) | brak otwartego pasującego naboru; następny nieogłoszony | drugi tor; monitorować funduszeeuropejskie.warmia.mazury.pl/nabory | regulamin pierwszego pasującego naboru; rola AgroCamping jako partnera |
+| Pożyczka unijna BGK (pośrednicy) | [`grants/application-loan-bgk.md`](docs/grants/application-loan-bgk.md) | od ok. 5 tys. zł; finansowanie 20–100 % kosztów; nabory otwarte | uzupełnienie płynności, nie źródło główne | wybór pośrednika; finanse spółki w organizacji |
+| Pożyczka PARP cyfrowa/zielona transformacja | [`grants/application-loan-parp.md`](docs/grants/application-loan-parp.md); Partner Finansujący + audyt cyfrowy | 2,5–15 mln zł, 0,5 % rocznie; wnioski do I kw. 2029 | nie dla projektu 300 tys. zł; instrument dla serwerowni Allenstein | audyt/analiza cyfrowa transformacji; budżet inwestycji ≥ 2,5 mln zł |
+| Interreg Europa Środkowa / Bałtyk | [`grants/application-interreg.md`](docs/grants/application-interreg.md); szkic na przyszłą perspektywę | ostatni nabór zakończony 2025-11-27 | program kończy się | nowa perspektywa lub nabór sieciowy transgraniczny |
+| ARiMR PS WPR 2023-2027 | [`grants/application-arimr.md`](docs/grants/application-arimr.md); szkic na przyszły nabór | brak naboru dronów w odczycie; EPI I.13.5 do 2026-12-16 | rola partnera w EPI możliwa; drony w przyszłości | nabór inwestycji w gospodarstwie albo rolnictwo precyzyjne |
+
+### Roadmapa naborów
+
+| Kiedy | Działanie | Termin |
+|---|---|---|
+| 12.2026 – 05.2027 | wniosek inkubacyjny do Unicorn Hub edycja II | 2027-05-10 |
+| I kw. 2027 | rejestracja spółki: KRS, NIP | wg regulaminu platformy |
+| po inkubacji | wniosek FEPW Komponent IIa | następny nabór nieogłoszony |
+| na bieżąco | kontrola portalu FEM po każdym ogłoszeniu naboru | portal województwa |
+| w razie potrzeby | pożyczka BGK na płynność | nabory otwarte |
+| serwerownia ≥ 2,5 mln zł | pożyczka PARP cyfrowa/zielona | wnioski do I kw. 2029 |
+| nie teraz | Interreg, ARiMR (drony) | — |
+
 ## Roadmap
 
 | Faza | Czas | Cel | Bramka wyjścia |
@@ -61,6 +88,8 @@ Optymalizacja produktu i planu pod każdy z tych programów (co nagradza → co 
 
 Przegląd ścieżki wejścia na rynek: [`docs/market/entry-review.md`](docs/market/entry-review.md).
 Drony i rolnictwo: [`docs/market/drones-agriculture.md`](docs/market/drones-agriculture.md).
+Granty i dotacje w okolicy: analiza naborów FEM [`region-fem-wm.md`](docs/market/region-fem-wm.md)
+oraz pozostałe źródła (PUP, LGD, WMODR, ARiMR, pożyczki) [`region-other.md`](docs/market/region-other.md).
 
 ## Strona
 
