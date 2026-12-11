@@ -13,7 +13,7 @@ Pola `[DO USTALENIA]` = brak decyzji albo dokumentu.
 | Status | w organizacji `[DO USTALENIA: data rejestracji]` |
 | Siedziba | Olsztyn, województwo warmińsko-mazurskie |
 | Adres | `[DO USTALENIA]` |
-| Telefon | +48 662 398 126 [do potwierdzenia — numer z dokumentów CV z 2026-09-20] |
+| Telefon | +48 662 398 126 (potwierdzony przez ownera 2026-12-11) |
 | NIP / KRS | `[DO USTALENIA: po rejestracji]` |
 | Kapitał zakładowy | `[DO USTALENIA: min. 5 000 zł]` |
 | Wspólnicy | Maciej Szulia 50 %, Kuba `[DO USTALENIA: nazwisko]` 50 % |

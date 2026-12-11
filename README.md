@@ -55,7 +55,7 @@ Optymalizacja produktu i planu pod każdy z tych programów (co nagradza → co 
 | F2 MVP Polska | 2027 | 500 miejsc, 100 zweryfikowanych biznesów, 25 płatnych profili | przychód pokrywa hosting |
 | F3 Przychód | 2027–2028 | prowizja od rezerwacji, pakiet dla gmin | 250 profili, 1 gmina |
 | F4 Region | 2028 | Litwa, Łotwa, Rumunia; drony i rolnictwo jako drugi produkt | 3 rynki, 2 produkty |
-| F5 Skala | 2029 | Bałkany, sieć partnerów, franczyza danych | `[DO USTALENIA]` |
+| F5 Skala | 2029 | Bałkany, sieć partnerów, franczyza danych | przychód z 3 rynków pokrywa koszty zespołu |
 
 ## Start w Polsce
 

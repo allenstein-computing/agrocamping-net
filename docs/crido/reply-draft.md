@@ -35,9 +35,10 @@ startowe, Komponent IIa (do 600 000 zł, po ukończeniu inkubacji).
 
 **4. Lokalizacja.** Olsztyn, województwo warmińsko-mazurskie (Polska Wschodnia).
 
-**5. Zatrudnienie i staż.** Spółka w organizacji, zatrudnienie planowane: 2 osoby
-`[DO USTALENIA: stan obecny]`. Działalność operacyjna: od 2027 roku. Doświadczenie
-zespołu: prowadzenie kempingu AgroCamping w Olsztynie i systemu recepcji.
+**5. Zatrudnienie i staż.** Spółka w organizacji, zatrudnienie planowane: 2 osoby.
+Stan obecny: 1 osoba — Maciej Szulia (rolnik; prowadzi AgroCamping Olsztyn od 2015 r.).
+Działalność operacyjna: od 2027 roku. Doświadczenie zespołu: prowadzenie kempingu
+AgroCamping w Olsztynie i systemu recepcji.
 
 **Pytanie do Państwa.** Czy przy spółce w organizacji widzą Państwo ścieżkę poza PARP FEPW
 Platformy startowe (np. program regionalny Warmińsko-Mazurskie 2021-2027 albo pożyczki
@@ -46,7 +47,7 @@ unijne BGK) i jakie dokumenty są potrzebne na start?
 Pozdrawiam,
 Maciej Szulia
 Allenstein Computing
-telefon: +48 662 398 126 [do potwierdzenia — numer z dokumentów CV z 2026-09-20]
+telefon: +48 662 398 126
 adres: `[DO UZUPEŁNIENIA: adres]`
 
 ---
@@ -54,3 +55,10 @@ adres: `[DO UZUPEŁNIENIA: adres]`
 Uwaga techniczna do wysyłki: konektor Gmail zamienia adresy na przekierowanie Google.
 Wysyłać przez `htmlBody` bez `body`, domenę zapisać jako `agrocamping<span>.</span>net`.
 Przed wysłaniem sprawdzić RAW szkicu.
+
+## Granice treści (decyzja ownera 2026-12-11)
+
+Mail do CRIDO nie wychodzi, dopóki owner nie powie „tak”. Treść maila MUSI pochodzić
+wyłącznie z publicznego repozytorium agrocamping-net. NIE WOLNO pisać w mailu:
+danych gości kempingu; danych osobowych osób trzecich; planów nieujawnionych (np.
+wariant B budżetu); szczegółów lokalizacji serwerowni poza „Olsztyn”.
