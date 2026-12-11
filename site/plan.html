@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>agrocamping.net — plan, budżet, harmonogram</title>
+<style>
+  :root { --ink:#1c2b21; --paper:#f7f5ef; --green:#2f6b46; --line:#d8d3c6;
+          --blue:#31618e; --orange:#b06a2a; --muted:#5c6b60; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif;
+         color:var(--ink); background:var(--paper); }
+  header, main, footer { max-width: 72rem; margin: 0 auto; padding: 0 1rem; }
+  header { padding-top: 2.5rem; padding-bottom: .5rem; }
+  h1 { font-size: clamp(1.5rem, 3.5vw, 2.3rem); margin:0 0 .5rem; }
+  h2 { margin:0 0 .8rem; }
+  .grid { display:grid; gap:1.2rem; grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr)); }
+  .card { background:#fff; border:1px solid var(--line); border-radius:12px; padding:1.1rem; margin-bottom:1.2rem; }
+  section { padding: 1.4rem 0; border-top: 1px solid var(--line); }
+  .bar-row { display:grid; grid-template-columns: 9.5rem 1fr 5rem; gap:.6rem; align-items:center; margin:.35rem 0; }
+  .bar-track { background:#efeee6; border-radius:6px; height:1.1rem; position:relative; }
+  .bar-fill { background:var(--green); border-radius:6px; height:100%; }
+  .bar-fill.alt { background:var(--blue); }
+  .num { text-align:right; font-variant-numeric: tabular-nums; }
+  .muted { color:var(--muted); font-size:.92rem; }
+  .badge { display:inline-block; border-radius:999px; padding:.05rem .6rem; font-size:.85rem;
+           border:1px solid var(--line); background:#efeee6; }
+  .badge.ok { background:#e2efe6; border-color:var(--green); color:var(--green); font-weight:600; }
+  .badge.wait { background:#f6ecdd; border-color:var(--orange); color:var(--orange); }
+  .badge.no { background:#f1e9e9; border-color:#9a6a6a; color:#7c4d4d; }
+  table { border-collapse:collapse; width:100%; background:#fff; }
+  th, td { border:1px solid var(--line); padding:.45rem .6rem; text-align:left; vertical-align:top; }
+  th { background:#efeee6; }
+  svg text { font-family: inherit; }
+  ul.checks { list-style:none; padding:0; margin:0; }
+  ul.checks li { padding:.25rem 0 .25rem 1.6rem; position:relative; }
+  ul.checks li::before { content:"☐"; position:absolute; left:.2rem; color:var(--muted); }
+  footer { padding: 1.5rem 1rem 3rem; color:var(--muted); font-size:.92rem; }
+  a { color: var(--green); }
+</style>
+</head>
+<body>
+<header>
+  <p><strong>Allenstein Computing</strong> · Olsztyn ·
+     <a href="index.html">strona główna</a> · <a href="demo.html">demo produktu</a></p>
+  <h1>Plan: budżet, KPI, finansowania, harmonogram</h1>
+  <p>Jeden widok na liczby i terminy. Źródła liczb: <code>docs/grants/budget.md</code>,
+     <code>docs/grants/kpi.md</code>, odczyt programów 2026-12-11.</p>
+</header>
+
+<main>
+<section>
+  <h2>Budżet wniosku FEPW IIa — wariant A</h2>
+  <div class="grid">
+    <div class="card" id="budzet">
+      <div class="bar-row"><span>K5 wynagrodzenia</span><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><span class="num">120 000 zł</span></div>
+      <div class="bar-row"><span>K1 serwer GPU</span><div class="bar-track"><div class="bar-fill" style="width:75%"></div></div><span class="num">90 000 zł</span></div>
+      <div class="bar-row"><span>K2 serwery, macierz</span><div class="bar-track"><div class="bar-fill" style="width:25%"></div></div><span class="num">30 000 zł</span></div>
+      <div class="bar-row"><span>K6 usługi zewnętrzne</span><div class="bar-track"><div class="bar-fill" style="width:16.7%"></div></div><span class="num">20 000 zł</span></div>
+      <div class="bar-row"><span>K4 oprogramowanie</span><div class="bar-track"><div class="bar-fill" style="width:12.5%"></div></div><span class="num">15 000 zł</span></div>
+      <div class="bar-row"><span>K3 łącze światłowodowe</span><div class="bar-track"><div class="bar-fill" style="width:10%"></div></div><span class="num">12 000 zł</span></div>
+      <div class="bar-row"><span>K7 marketing</span><div class="bar-track"><div class="bar-fill" style="width:8.3%"></div></div><span class="num">10 000 zł</span></div>
+      <div class="bar-row"><span>K8 koszty pośrednie</span><div class="bar-track"><div class="bar-fill" style="width:2.5%"></div></div><span class="num">3 000 zł</span></div>
+      <p class="muted">Razem 300 000 zł netto. Sprzęt K1–K3 ma oferty `[DO USTALENIA]`.</p>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">Skład środków</h3>
+      <div class="bar-row"><span>Dotacja FEPW (85 %)</span><div class="bar-track"><div class="bar-fill alt" style="width:85%"></div></div><span class="num">255 000 zł</span></div>
+      <div class="bar-row"><span>Wkład własny (15 %)</span><div class="bar-track"><div class="bar-fill" style="width:15%"></div></div><span class="num">45 000 zł</span></div>
+      <p class="muted">Limit wkładu ownera: 50 000 zł. Wariant B (400 000 zł kosztów)
+      wymaga decyzji ownera — wkład 60 000 zł przekracza limit.</p>
+      <h3>Maksymalne źródła poza dotacją (górne limity, nie budżet)</h3>
+      <div class="bar-row"><span>Pożyczka BGK start-up</span><div class="bar-track"><div class="bar-fill alt" style="width:100%"></div></div><span class="num">1 000 000 zł</span></div>
+      <div class="bar-row"><span>Pożyczka cyfryzacyjna</span><div class="bar-track"><div class="bar-fill alt" style="width:100%"></div></div><span class="num">1 500 000 zł</span></div>
+      <div class="bar-row"><span>LGD (gminy wiejskie)</span><div class="bar-track"><div class="bar-fill alt" style="width:20%"></div></div><span class="num">200 000 zł</span></div>
+      <div class="bar-row"><span>FEPW IIa</span><div class="bar-track"><div class="bar-fill alt" style="width:60%"></div></div><span class="num">600 000 zł</span></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>KPI — cel 12 i 24 miesięcy po starcie projektu</h2>
+  <div class="grid">
+    <div class="card">
+      <svg viewBox="0 0 420 240" role="img" aria-label="Wykres miejsc na mapie i biznesów w czasie" style="width:100%;height:auto">
+        <line x1="40" y1="200" x2="400" y2="200" stroke="#d8d3c6"/>
+        <line x1="40" y1="200" x2="40" y2="20" stroke="#d8d3c6"/>
+        <text x="12" y="204" font-size="11" fill="#5c6b60">0</text>
+        <text x="4" y="34" font-size="11" fill="#5c6b60">2000</text>
+        <!-- miejsca: 0 -> 500 -> 2000 przy skali 2000 -->
+        <polyline points="40,200 220,155 400,30" fill="none" stroke="#2f6b46" stroke-width="2.5"/>
+        <!-- biznesy: 0 -> 100 -> 400 -->
+        <polyline points="40,200 220,190 400,160" fill="none" stroke="#31618e" stroke-width="2.5" stroke-dasharray="6 5"/>
+        <circle cx="40" cy="200" r="4" fill="#2f6b46"/><circle cx="220" cy="155" r="4" fill="#2f6b46"/><circle cx="400" cy="30" r="4" fill="#2f6b46"/>
+        <text x="60" y="185" font-size="12" fill="#2f6b46">miejsca na mapie: 0 → 500 → 2000</text>
+        <text x="60" y="222" font-size="12" fill="#31618e">zweryfikowane biznesy: 0 → 100 → 400</text>
+        <text x="30" y="232" font-size="11" fill="#5c6b60">start</text>
+        <text x="196" y="232" font-size="11" fill="#5c6b60">12 mies.</text>
+        <text x="360" y="232" font-size="11" fill="#5c6b60">24 mies.</text>
+      </svg>
+    </div>
+    <div class="card">
+      <svg viewBox="0 0 420 240" role="img" aria-label="Wykres przychodu powtarzalnego miesięcznie" style="width:100%;height:auto">
+        <line x1="40" y1="200" x2="400" y2="200" stroke="#d8d3c6"/>
+        <rect x="90" y="184" width="90" height="16" fill="#31618e"/>
+        <rect x="260" y="55" width="90" height="145" fill="#2f6b46"/>
+        <text x="90" y="176" font-size="12" fill="#31618e">1 120 zł/mies.</text>
+        <text x="255" y="47" font-size="12" fill="#2f6b46">13 500 zł/mies.</text>
+        <text x="95" y="222" font-size="11" fill="#5c6b60">12 mies.</text>
+        <text x="265" y="222" font-size="11" fill="#5c6b60">24 mies.</text>
+        <text x="40" y="20" font-size="12" fill="#1c2b21">Przychód powtarzalny (P1–P5): skala liniowa 0–14 000 zł</text>
+      </svg>
+      <p class="muted">Rezerwacje przez platformę: 300/mies. po 24 miesiącach.
+      Języki: PL → PL/EN/DE → 6 języków.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Finansowania — werdykty (odczyt 2026-12-11)</h2>
+  <table>
+    <thead><tr><th>Program</th><th>Kwota</th><th>Termin</th><th>Werdykt</th></tr></thead>
+    <tbody>
+      <tr><td>Inkubacja Unicorn Hub edycja II</td><td>bezpłatna + grant na MVP</td><td>wniosek do 2027-05-10</td><td><span class="badge ok">złożyć</span></td></tr>
+      <tr><td>Pożyczka BGK (5 produktów)</td><td>do 1,5 mln zł</td><td>nabory otwarte</td><td><span class="badge ok">teraz</span></td></tr>
+      <tr><td>Szkolenia i doradztwo BUR (Techpal)</td><td>wkład własny 50→20 %</td><td>do 12.2027</td><td><span class="badge ok">teraz</span></td></tr>
+      <tr><td>Program regionalny FEM W-M</td><td>brak pasującego naboru</td><td>furtka: 11.01–11.03 2027</td><td><span class="badge wait">czekać, partnerstwo</span></td></tr>
+      <tr><td>LGD (gminy wiejskie)</td><td>50–200 tys. zł</td><td>harmonogram I kw. 2027</td><td><span class="badge wait">czekać, lokalizacja</span></td></tr>
+      <tr><td>FEPW Komponent IIa</td><td>do 600 tys. zł</td><td>po inkubacji, nabór nieogłoszony</td><td><span class="badge wait">główny tor</span></td></tr>
+      <tr><td>Pożyczka PARP cyfrowa/zielona</td><td>2,5–15 mln zł</td><td>wnioski do I kw. 2029</td><td><span class="badge wait">serwerownia ≥ 2,5 mln</span></td></tr>
+      <tr><td>ARiMR PS WPR</td><td>brak naboru dronów</td><td>następny nieogłoszony</td><td><span class="badge no">nie teraz</span></td></tr>
+      <tr><td>Interreg Europa Środkowa</td><td>—</td><td>ostatni nabór 2025-11-27</td><td><span class="badge no">program kończy się</span></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>Harmonogram 2026–2029</h2>
+  <div class="card">
+    <svg viewBox="0 0 720 260" role="img" aria-label="Oś czasu terminów wniosków i kroków" style="width:100%;height:auto">
+      <!-- oś: XII.2026 = 40 .. XII.2029 = 700 -->
+      <line x1="40" y1="130" x2="700" y2="130" stroke="#1c2b21" stroke-width="2"/>
+      <text x="40" y="150" font-size="11" fill="#5c6b60">XII.2026</text>
+      <text x="200" y="150" font-size="11" fill="#5c6b60">XII.2027</text>
+      <text x="360" y="150" font-size="11" fill="#5c6b60">XII.2028</text>
+      <text x="520" y="150" font-size="11" fill="#5c6b60">XII.2029</text>
+      <!--(markery: miesiąc od XII.2026; px = 40 + m*(660/48))-->
+      <g>
+        <circle cx="40" cy="130" r="6" fill="#2f6b46"/>
+        <text x="24" y="112" font-size="11" fill="#2f6b46">BUR i pożyczki BGK — teraz</text>
+      </g>
+      <g>
+        <circle cx="81" cy="130" r="6" fill="#b06a2a"/>
+        <text x="24" y="170" font-size="11" fill="#b06a2a">I kw. 2027: KRS/NIP, nabory LGD</text>
+      </g>
+      <g>
+        <circle cx="109" cy="130" r="6" fill="#b06a2a"/>
+        <text x="24" y="186" font-size="11" fill="#b06a2a">10.05.2027: wniosek Unicorn Hub</text>
+      </g>
+      <g>
+        <rect x="115" y="124" width="150" height="12" rx="6" fill="#e2efe6" stroke="#2f6b46"/>
+        <text x="120" y="98" font-size="11" fill="#2f6b46">inkubacja (szacunek 6–12 mies.)</text>
+      </g>
+      <g>
+        <circle cx="290" cy="130" r="6" fill="#2f6b46"/>
+        <text x="240" y="170" font-size="11" fill="#2f6b46">wniosek FEPW IIa po inkubacji</text>
+      </g>
+      <g>
+        <rect x="40" y="60" width="620" height="12" rx="6" fill="#efeee6" stroke="#31618e"/>
+        <text x="46" y="52" font-size="11" fill="#31618e">okno pożyczki PARP: wnioski do I kw. 2029 (serwerownia ≥ 2,5 mln zł)</text>
+      </g>
+      <g>
+        <circle cx="700" cy="130" r="6" fill="#1c2b21"/>
+        <text x="700" y="112" font-size="11" fill="#1c2b21" text-anchor="end">bramka F5 (2029):</text>
+        <text x="700" y="98" font-size="11" fill="#5c6b60" text-anchor="end">przychód ≥ koszty zespołu</text>
+      </g>
+    </svg>
+    <p class="muted">Szacunki oznaczone w opisie. Pełny harmonogram:
+       <code>docs/plan/schedule.md</code>; kroki realizowane w świecie realnym:
+       <code>docs/plan/kroki-irl.md</code>.</p>
+  </div>
+</section>
+
+<section>
+  <h2>Rozszerzenie terytorialne</h2>
+  <div class="grid">
+    <div class="card"><span class="badge ok">F0–F1</span><h3 style="margin:.4rem 0 .2rem">Warmia i Mazury</h3>
+      <p class="muted">Start: kemping AgroCamping jako punkt odniesienia, pierwsze 500 miejsc na mapie, 25 płatnych profili.</p></div>
+    <div class="card"><span class="badge wait">F2–F3</span><h3 style="margin:.4rem 0 .2rem">Polska Wschodnia</h3>
+      <p class="muted">Sieć partnerów i gmin; 2 000 miejsc, 400 zweryfikowanych biznesów, 3–6 języków.</p></div>
+    <div class="card"><span class="badge wait">F4–F5</span><h3 style="margin:.4rem 0 .2rem">Bałkany i UE</h3>
+      <p class="muted">Franczyza danych i sieć partnerów; bramka: przychód z 3 rynków pokrywa koszty zespołu.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>Kroki IRL — skrót</h2>
+  <div class="card">
+    <ul class="checks">
+      <li>decyzja: lokalizacja nieruchomości kempingu (miasto vs gmina wiejska) — otwiera ścieżkę LGD</li>
+      <li>hasła DNS dla agrocamping.net</li>
+      <li>adres siedziby spółki</li>
+      <li>rejestracja spółki w KRS (NIP), pierwszy kwartał 2027</li>
+      <li>wniosek inkubacyjny do Unicorn Hub, najpóźniej 10.05.2027</li>
+      <li>5 rozmów z klientami kamperowymi</li>
+      <li>oferty na sprzęt K1–K3</li>
+      <li>nazwisko drugiego wspólnika do wniosków</li>
+      <li>ceny P1/P5 i koszty miesięczne do business-model</li>
+      <li>kontrola de minimis przed pierwszą pożyczką BGK i pierwszym grantem</li>
+    </ul>
+    <p class="muted">Pełna lista z właścicielem każdej pozycji: <code>docs/plan/kroki-irl.md</code>.</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p>agrocamping.net · plan statyczny · Allenstein Computing · 2026 · liczby z budget.md, kpi.md i odczytu źródeł 2026-12-11</p>
+</footer>
+</body>
+</html>

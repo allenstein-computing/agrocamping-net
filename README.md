@@ -84,6 +84,13 @@ Werdykt „nie” znaczy: warunek niespełniony albo program zamknięty; powód 
 | F4 Region | 2028 | Litwa, Łotwa, Rumunia; drony i rolnictwo jako drugi produkt | 3 rynki, 2 produkty |
 | F5 Skala | 2029 | Bałkany, sieć partnerów, franczyza danych | przychód z 3 rynków pokrywa koszty zespołu |
 
+## Plan i wizualizacje
+
+Dashboard liczb i terminów: [`site/plan.html`](site/plan.html) — budżet K1–K8, KPI 12 i 24
+miesiące, werdykty finansowań, oś czasu 2026–2029, rozszerzenie terytorialne, skrót kroków
+IRL. Harmonogram z wykresem Gantta: [`docs/plan/schedule.md`](docs/plan/schedule.md).
+Kroki do zrobienia w świecie realnym: [`docs/plan/kroki-irl.md`](docs/plan/kroki-irl.md).
+
 ## Start w Polsce
 
 Przegląd ścieżki wejścia na rynek: [`docs/market/entry-review.md`](docs/market/entry-review.md).
