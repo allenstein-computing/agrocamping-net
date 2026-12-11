@@ -41,6 +41,9 @@ i źródła: [`docs/grants/grant-ranking.md`](docs/grants/grant-ranking.md).
 Kolejność: inkubacja (bez pieniędzy na wejściu) → IIa po inkubacji → program regionalny
 jako drugi tor. Wniosek IIa złożony przed końcem inkubacji zostanie odrzucony.
 
+Optymalizacja produktu i planu pod każdy z tych programów (co nagradza → co zmieniamy):
+[`docs/grants/fit-matrix.md`](docs/grants/fit-matrix.md).
+
 ## Roadmap
 
 | Faza | Czas | Cel | Bramka wyjścia |
