@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Onboarding — agrocamping.net</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 0; background: #f6f7f4; color: #1e2a1e; }
+  header, main { max-width: 760px; margin: 0 auto; padding-left: 1.5rem; padding-right: 1.5rem; }
+  header { padding-top: 2rem; }
+  h1 { font-size: 1.6rem; margin: 0 0 .25rem; }
+  .tagline { color: #3d5a3d; margin-top: 0; }
+  #step-indicator { color: #5a6b5a; font-size: .9rem; }
+  .step { background: #fff; border: 1px solid #d8ded4; border-radius: 12px; padding: 1.25rem 1.5rem; margin-bottom: 1rem; }
+  .step h2 { margin-top: 0; }
+  label { display: block; margin: .9rem 0 .25rem; font-weight: 600; }
+  input, select { width: 100%; max-width: 420px; padding: .5rem .6rem; border: 1px solid #cfd8ca; border-radius: 8px; font: inherit; box-sizing: border-box; }
+  .errors { color: #b3261e; margin: .75rem 0 0; padding-left: 1.2rem; }
+  .preview { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: .75rem; margin-top: .75rem; }
+  .preview figure { margin: 0; border: 1px solid #d8ded4; border-radius: 8px; overflow: hidden; }
+  .preview img { width: 100%; height: 100px; object-fit: cover; display: block; }
+  .preview figcaption { font-size: .75rem; padding: .3rem .4rem; word-break: break-all; }
+  .preview button { margin: .2rem .4rem .5rem; }
+  .cal-actions { display: flex; gap: .5rem; flex-wrap: wrap; }
+  .cal-actions button { padding: .4rem .8rem; border: 1px solid #cfd8ca; border-radius: 8px; background: #fff; font: inherit; cursor: pointer; }
+  .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: .4rem; margin-top: .75rem; }
+  .cal-grid button { padding: .5rem 0; border: 1px solid #cfd8ca; border-radius: 8px; background: #fff; font: inherit; cursor: pointer; }
+  .cal-grid button.on { background: #4a7c4a; border-color: #4a7c4a; color: #fff; }
+  .summary dt { font-weight: 600; margin-top: .6rem; }
+  .summary dd { margin: 0; word-break: break-word; }
+  .actions { display: flex; gap: .75rem; flex-wrap: wrap; margin-top: 1rem; }
+  .actions button, .actions a { padding: .6rem 1rem; border-radius: 8px; border: 1px solid #4a7c4a; background: #4a7c4a; color: #fff; text-decoration: none; font: inherit; cursor: pointer; }
+  .note { color: #5a6b5a; font-size: .9rem; }
+  .wizard-nav { display: flex; justify-content: space-between; margin: 1rem 0 3rem; }
+  .wizard-nav button { padding: .6rem 1.4rem; border-radius: 8px; border: 1px solid #4a7c4a; background: #fff; color: #2f5d2f; font: inherit; cursor: pointer; }
+  .wizard-nav button:disabled { opacity: .45; cursor: default; }
+  #btn-next { background: #4a7c4a; color: #fff; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Onboarding biznesu</h1>
+  <p class="tagline">Trzy kroki i podsumowanie: profil, zdjęcia, kalendarz dostępności. Zdjęcia nie opuszczają Twojej przeglądarki — do pliku trafia tylko ich metadana.</p>
+</header>
+<main>
+  <p id="step-indicator" role="status">Krok 1 z 4</p>
+
+  <section id="step-profile" class="step">
+    <h2>1. Profil</h2>
+    <label for="f-name">Nazwa biznesu</label>
+    <input id="f-name" type="text" autocomplete="organization">
+    <label for="f-type">Typ miejsca</label>
+    <select id="f-type"><option value="">— wybierz —</option></select>
+    <label for="f-email">Kontakt email</label>
+    <input id="f-email" type="email" autocomplete="email">
+    <label for="f-gmina">Gmina</label>
+    <input id="f-gmina" type="text" autocomplete="address-level2">
+    <ul id="err-profile" class="errors" hidden></ul>
+  </section>
+
+  <section id="step-photos" class="step" hidden>
+    <h2>2. Zdjęcia</h2>
+    <p>Do 8 zdjęć, każde do 5 MB. Podgląd lokalny; pliki nie są nigdzie wysyłane.</p>
+    <input id="photo-input" type="file" accept="image/*" multiple>
+    <p id="photo-count">Zdjęć: 0/8</p>
+    <div id="photo-preview" class="preview"></div>
+    <ul id="err-photos" class="errors" hidden></ul>
+  </section>
+
+  <section id="step-calendar" class="step" hidden>
+    <h2>3. Kalendarz dostępności</h2>
+    <p id="cal-title"></p>
+    <div class="cal-actions">
+      <button id="btn-cal-all" type="button">Zaznacz cały miesiąc</button>
+      <button id="btn-cal-clear" type="button">Wyczyść</button>
+    </div>
+    <div id="cal-grid" class="cal-grid" role="group" aria-label="Dni miesiąca"></div>
+    <p id="cal-count">Dostępne dni: 0</p>
+    <ul id="err-calendar" class="errors" hidden></ul>
+  </section>
+
+  <section id="step-summary" class="step" hidden>
+    <h2>4. Podsumowanie</h2>
+    <dl class="summary">
+      <dt>Nazwa</dt><dd id="sum-name"></dd>
+      <dt>Typ</dt><dd id="sum-type"></dd>
+      <dt>Email</dt><dd id="sum-email"></dd>
+      <dt>Gmina</dt><dd id="sum-gmina"></dd>
+      <dt>Zdjęcia</dt><dd id="sum-photos"></dd>
+      <dt>Kalendarz</dt><dd id="sum-calendar"></dd>
+    </dl>
+    <div class="actions">
+      <button id="btn-download" type="button">Pobierz profil JSON</button>
+      <a id="btn-mail" href="#">Wyślij mailem</a>
+    </div>
+    <p class="note">Plik wysyłamy pocztą lub wniesiemy na miejscu.</p>
+  </section>
+
+  <nav class="wizard-nav">
+    <button id="btn-back" type="button">Wstecz</button>
+    <button id="btn-next" type="button">Dalej</button>
+  </nav>
+</main>
+<script type="module" src="/js/onboarding.js"></script>
+</body>
+</html>

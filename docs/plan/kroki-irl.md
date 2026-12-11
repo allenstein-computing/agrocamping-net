@@ -7,7 +7,7 @@ podpisy, zakupy, rozmowy. Status: ☐ nie ruszone, ☑ zrobione.
 
 | # | Krok | Deadline | Powód |
 |---|---|---|---|
-| 1 | Lokalizacja nieruchomości kempingu: miasto czy gmina wiejska | przed publikacją harmonogramu LGD (I kw. 2027) | warunek naborów LGD: gmina wiejska poza miastem Olsztynem ([`../market/region-other.md`](../market/region-other.md)) |
+| 1 | Lokalizacja nieruchomości kempingu: miasto czy gmina wiejska | przed odczytem dat naborów LGD (ramowy harmonogram opublikowany 2026-12-11) | warunek naborów LGD: gmina wiejska poza miastem Olsztynem ([`../market/region-other.md`](../market/region-other.md)) |
 | 2 | Adres siedziby spółki | przed rejestracją KRS | wniosek i umowy wymagają adresu ([`../crido/company-info.md`](../crido/company-info.md)) |
 | 3 | Nazwisko drugiego wspólnika do wniosków | przed złożeniem pierwszego wniosku | pola formalne wniosków ([`application-incubation.md`](../grants/application-incubation.md)) |
 | 4 | Ceny P1/P5 i koszty miesięczne | przed wnioskiem FEPW IIa | sekcje cenowe business-model ([`../business-model.md`](../business-model.md)) |

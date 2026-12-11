@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>agrocamping.net — hub MVP</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 0; background: #f6f7f4; color: #1e2a1e; }
+  header, main { max-width: 960px; margin: 0 auto; padding-left: 1.5rem; padding-right: 1.5rem; }
+  header { padding-top: 2rem; padding-bottom: .5rem; }
+  h1 { margin: 0 0 .5rem; font-size: 2rem; }
+  .tagline { margin: 0 0 1rem; color: #3d5a3d; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1rem; margin: 1rem 0 1.5rem; }
+  .card { display: block; background: #fff; border: 1px solid #d8ded4; border-radius: 12px; padding: 1rem 1.25rem; text-decoration: none; color: inherit; }
+  .card:hover, .card:focus { border-color: #4a7c4a; }
+  .card h2 { margin: 0 0 .35rem; font-size: 1.1rem; }
+  .card p { margin: 0; color: #5a6b5a; font-size: .9rem; }
+  .status { background: #eef3ea; border: 1px solid #cfdcc8; border-radius: 12px; padding: .9rem 1.25rem; margin-bottom: 3rem; }
+  .status p { margin: .25rem 0; }
+  #stats { color: #3d5a3d; font-size: .9rem; }
+</style>
+</head>
+<body>
+<header>
+  <h1>agrocamping.net</h1>
+  <p class="tagline">Mapa, ranking i indeks popytu małych biznesów kempingowych województwa warmińsko-mazurskiego — z warstwą prawną i panelem recepcji dla najemców.</p>
+</header>
+<main>
+  <nav class="cards" aria-label="Moduły MVP">
+    <a class="card" href="/mapa.html">
+      <h2>Mapa</h2>
+      <p>Miejsca z warstwą prawną: zarejestrowany biznes, ustalenia gminy, umowa z właścicielem lub status nieznany.</p>
+    </a>
+    <a class="card" href="/ranking.html">
+      <h2>Ranking</h2>
+      <p>Zaufanie i kompletność profili biznesów — kto realnie stoi za miejscem.</p>
+    </a>
+    <a class="card" href="/indeks.html">
+      <h2>Indeks popytu</h2>
+      <p>Deterministyczny wskaźnik 0–100: sezon x gęstość regionalna, bez zgadywania.</p>
+    </a>
+    <a class="card" href="/onboarding.html">
+      <h2>Onboarding</h2>
+      <p>Trzy kroki: profil, zdjęcia, kalendarz dostępności — gotowy profil JSON do wysłania.</p>
+    </a>
+    <a class="card" href="/panel.html">
+      <h2>Panel recepcji</h2>
+      <p>Dla najemców z okolicy: przyjazdy, ustawienia, tryb demo.</p>
+    </a>
+  </nav>
+  <section class="status">
+    <p>MVP działa lokalnie: dane OSM województwa warmińsko-mazurskiego, panele najemców w trybie demo; werdykty dotacyjne w docs/grants/.</p>
+    <p id="stats" role="status">Ładowanie statystyk…</p>
+  </section>
+</main>
+<script type="module" src="/js/home.js"></script>
+</body>
+</html>

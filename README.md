@@ -103,6 +103,52 @@ oraz pozostałe źródła (PUP, LGD, WMODR, ARiMR, pożyczki) [`region-other.md`
 Statyczna wizytówka: [`site/index.html`](site/index.html). Otwiera się bez serwera i bez
 zależności zewnętrznych.
 
+## Aplikacja MVP
+
+Działające MVP aplikacji agrocamping.net: publiczna mapa miejsc z warstwą prawną,
+ranking małych biznesów turystycznych, indeks popytu regionu, onboarding właścicieli
+oraz panel recepcji dla kempingów z okolicy — multi-tenant: jeden serwer, wielu
+najemców. W odróżnieniu od statycznego demo (`site/demo.html`, dane syntetyczne)
+ta aplikacja działa na serwerze i na danych z OpenStreetMap.
+
+Stack: wyłącznie Node stdlib i przeglądarkowe ES modules — zero pakietów npm.
+Wyjątki: Leaflet z `https://unpkg.com` (tylko `/mapa.html`) i kafelki
+`https://tile.openstreetmap.org`.
+
+| Ścieżka / komenda | Co to | Jak działa |
+|---|---|---|
+| `/` | hub aplikacji | punkt wejścia: mapa, ranking, indeks popytu, onboarding, panele recepcji |
+| `/mapa.html` | mapa miejsc | Leaflet + kafelki OSM; punkty z `data/places.json` z warstwą prawną (`legal`) i opłatami |
+| `/ranking.html` | ranking small tourism | lista małych biznesów z jawnymi kryteriami i datą weryfikacji |
+| `/indeks.html` | indeks popytu | forma sezonowa × gęstość miejsc; wagi i formuła w `tools/lib/core.mjs` |
+| `/onboarding.html` | onboarding właściciela | przewodnik krok po kroku: profil, zdjęcia, kalendarz dostępności |
+| `/panel/<slug>/` | panel recepcji (multi-tenant) | logowanie slug + hasło: sesja HttpOnly + SameSite=Strict (TTL 8 h), rate limit 5 nieudanych prób na slug w 10 min; przyjazdy; dane demonstracyjne oznaczone `seeded: true` („Dane demonstracyjne") |
+| `/api/*` | API serwera | `GET /api/places`, `GET /api/tenants`, `POST /api/login`, `POST /api/logout`, `GET /api/session`, `GET /api/tenant/:slug`, `POST`/`DELETE` `/api/tenant/:slug/arrivals`; każda mutacja wymaga nagłówka `X-Requested-With: fetch` |
+| `node tools/serve.mjs` | serwer aplikacji | port **8787**; statyka z `web/` serwowana pod `/`; nagłówki bezpieczeństwa i CSP na każdej odpowiedzi |
+| `node tools/import-osm.mjs` | importer OSM | miejsca z OpenStreetMap → `data/places.json`; walidacja schematu w `tools/lib/core.mjs` |
+| `node tools/provision-tenants.mjs` | provision najemców | `data/tenants/registry.json` (publiczne pola `slug`, `name`); stany powstają leniwie w `data/tenants/state/<slug>.json` |
+| `node tools/bootstrap-secrets.mjs` | hasła najemców | `data/tenants/secrets.json` (gitignored), hasha scrypt; plaintext tylko na stdout przy bootstrapie |
+
+Co działa z danych OSM bez udziału ownera: miejsca w `data/places.json` to
+prawdziwe obiekty OpenStreetMap (typ, współrzędne, opcjonalnie opłata), a te same
+stałe — schematy, walidacja, slugi najemców, formuła indeksu popytu — pochodzą z
+jednego pliku, `tools/lib/core.mjs`, importowanego przez importer, provisioner,
+serwer i testy. Dane demonstracyjne recepcji są jawnie oznaczone i nie udają
+danych produkcyjnych.
+
+Co czeka na ownera:
+
+- **Hasła recepcji** — bootstrap wypisuje plaintext jeden raz, na stdout; owner
+  rozpowszechnia je kempingom. Serwer przechowuje wyłącznie hasha scrypt.
+- **Weryfikacje prawne** — miejsca bez potwierdzonej podstawy mają `legal:
+  "unknown"`; ustalenie aktów prawnych i umów z gruntami to praca ownera i
+  AgroCamping — aplikacja niczego nie zmyśla i nie fałszuje weryfikacji.
+- **Domena** — serwer działa lokalnie na porcie 8787; wystawienie pod
+  agrocamping.net (domena, TLS, proxy) to krok ownera.
+
+Stan plików na moment pisania: [`docs/mvp.md`](docs/mvp.md), sekcja „Stan
+implementacji 2026-12-11" — tabela funkcja/status dla tego commita.
+
 ## Demo i zrzuty
 
 Demo produktu działa bez serwera: [`site/demo.html`](site/demo.html). Pokazuje trzy

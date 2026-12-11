@@ -1,2 +1,6 @@
 node_modules/
 .DS_Store
+data/tenants/state/
+data/tenants/secrets.json
+*.local.json
+__pycache__/

@@ -1,0 +1,968 @@
+[
+  {
+    "slug": "agroactive-node-14258608599",
+    "name": "Agroactive",
+    "place_id": "osm-camp_site-14258608599",
+    "lat": 54.22534,
+    "lon": 20.461347
+  },
+  {
+    "slug": "agrocamping-olsztyn-owner-recepcja-defau",
+    "name": "AgroCamping Olsztyn",
+    "place_id": "osm-camp_site-owner-recepcja-defaults",
+    "lat": 53.7735,
+    "lon": 20.437
+  },
+  {
+    "slug": "agroturystyka-noclegi-camping-node-6126930495",
+    "name": "Agroturystyka (noclegi & camping)",
+    "place_id": "osm-camp_site-6126930495",
+    "lat": 53.20368,
+    "lon": 22.735768
+  },
+  {
+    "slug": "agroturystyka-node-12192723325",
+    "name": "Agroturystyka",
+    "place_id": "osm-camp_site-12192723325",
+    "lat": 54.065831,
+    "lon": 23.069036
+  },
+  {
+    "slug": "agroturystyka-node-14028271074",
+    "name": "Agroturystyka",
+    "place_id": "osm-camp_site-14028271074",
+    "lat": 54.007046,
+    "lon": 20.895914
+  },
+  {
+    "slug": "agroturystyka-rowerowa-przystan-node-11084316123",
+    "name": "Agroturystyka Rowerowa Przystań",
+    "place_id": "osm-camp_site-11084316123",
+    "lat": 54.122629,
+    "lon": 20.660327
+  },
+  {
+    "slug": "agroturystyka-siedlisko-pod-debami-node-14267571140",
+    "name": "Agroturystyka Siedlisko Pod Dębami",
+    "place_id": "osm-camp_site-14267571140",
+    "lat": 54.27069,
+    "lon": 21.039147
+  },
+  {
+    "slug": "agroturystyka-sosniaki-node-5008011814",
+    "name": "Agroturystyka \"Sośniaki\"",
+    "place_id": "osm-camp_site-5008011814",
+    "lat": 53.492894,
+    "lon": 22.719043
+  },
+  {
+    "slug": "barbados-nr-245-camping-node-11013489937",
+    "name": "Barbados NR 245 camping",
+    "place_id": "osm-camp_site-11013489937",
+    "lat": 53.552014,
+    "lon": 20.793605
+  },
+  {
+    "slug": "baza-kula-node-951333725",
+    "name": "Baza Kula",
+    "place_id": "osm-camp_site-951333725",
+    "lat": 53.94528,
+    "lon": 21.746837
+  },
+  {
+    "slug": "baza-obozowa-hufca-warminskiego-zhp-node-2112802110",
+    "name": "Baza obozowa Hufca Warmińskiego ZHP",
+    "place_id": "osm-camp_site-2112802110",
+    "lat": 53.579134,
+    "lon": 20.597599
+  },
+  {
+    "slug": "bezstres-node-7640779099",
+    "name": "BezStres",
+    "place_id": "osm-camp_site-7640779099",
+    "lat": 54.090439,
+    "lon": 20.84384
+  },
+  {
+    "slug": "bila-node-4337292729",
+    "name": "Bila",
+    "place_id": "osm-caravan_site-4337292729",
+    "lat": 53.957577,
+    "lon": 21.737906
+  },
+  {
+    "slug": "bila-node-4344436290",
+    "name": "Bila",
+    "place_id": "osm-camp_site-4344436290",
+    "lat": 53.956926,
+    "lon": 21.738414
+  },
+  {
+    "slug": "binduga-mlynska-node-1364995475",
+    "name": "Binduga Młyńska",
+    "place_id": "osm-camp_site-1364995475",
+    "lat": 53.689948,
+    "lon": 21.746567
+  },
+  {
+    "slug": "binduga-mlynska-port-node-1364995489",
+    "name": "Binduga Młyńska-Port",
+    "place_id": "osm-camp_site-1364995489",
+    "lat": 53.693467,
+    "lon": 21.737831
+  },
+  {
+    "slug": "binduga-node-5357079821",
+    "name": "Binduga",
+    "place_id": "osm-caravan_site-5357079821",
+    "lat": 53.627856,
+    "lon": 21.546036
+  },
+  {
+    "slug": "biwak-node-4323774446",
+    "name": "Biwak",
+    "place_id": "osm-camp_site-4323774446",
+    "lat": 53.961628,
+    "lon": 23.310789
+  },
+  {
+    "slug": "camper-park-stary-folwark-node-14072906340",
+    "name": "Camper Park\nStary Folwark",
+    "place_id": "osm-camp_site-14072906340",
+    "lat": 54.077519,
+    "lon": 23.082843
+  },
+  {
+    "slug": "campercamp-node-2587589062",
+    "name": "Campercamp",
+    "place_id": "osm-camp_site-2587589062",
+    "lat": 54.033856,
+    "lon": 23.372989
+  },
+  {
+    "slug": "camping-biebrzanskie-safari-node-11022600305",
+    "name": "Camping Biebrzańskie Safari",
+    "place_id": "osm-camp_site-11022600305",
+    "lat": 53.590201,
+    "lon": 22.893978
+  },
+  {
+    "slug": "camping-binduga-nr-69-node-5325894209",
+    "name": "Camping Binduga nr 69",
+    "place_id": "osm-camp_site-5325894209",
+    "lat": 53.550873,
+    "lon": 20.796514
+  },
+  {
+    "slug": "camping-buczyniec-node-2997442781",
+    "name": "Camping Buczyniec",
+    "place_id": "osm-camp_site-2997442781",
+    "lat": 53.980024,
+    "lon": 19.622485
+  },
+  {
+    "slug": "camping-jeziorodebno-pl-node-12985105302",
+    "name": "Camping JezioroDebno.pl",
+    "place_id": "osm-caravan_site-12985105302",
+    "lat": 53.382523,
+    "lon": 19.406212
+  },
+  {
+    "slug": "camping-mosir-olecko-node-9828989706",
+    "name": "Camping Mosir Olecko",
+    "place_id": "osm-camp_site-9828989706",
+    "lat": 54.047148,
+    "lon": 22.502668
+  },
+  {
+    "slug": "camping-nr-220-node-4790100822",
+    "name": "Camping nr 220",
+    "place_id": "osm-camp_site-4790100822",
+    "lat": 54.320481,
+    "lon": 22.337405
+  },
+  {
+    "slug": "camping-rajcocha-node-13073679828",
+    "name": "Camping Rajcocha",
+    "place_id": "osm-camp_site-13073679828",
+    "lat": 54.073465,
+    "lon": 21.630911
+  },
+  {
+    "slug": "camping-roganty-node-4996273859",
+    "name": "Camping Roganty",
+    "place_id": "osm-camp_site-4996273859",
+    "lat": 54.097109,
+    "lon": 21.722967
+  },
+  {
+    "slug": "camping-wardak-pole-namiotowe-node-4217933275",
+    "name": "Camping \"Wardak\" POLE NAMIOTOWE",
+    "place_id": "osm-camp_site-4217933275",
+    "lat": 53.744889,
+    "lon": 21.253254
+  },
+  {
+    "slug": "cezar-node-2431084859",
+    "name": "Cezar",
+    "place_id": "osm-camp_site-2431084859",
+    "lat": 53.876014,
+    "lon": 21.316771
+  },
+  {
+    "slug": "christian-node-26860254",
+    "name": "Christian",
+    "place_id": "osm-camp_site-26860254",
+    "lat": 53.868056,
+    "lon": 21.503611
+  },
+  {
+    "slug": "cichosza-pole-namiotowe-node-9957216897",
+    "name": "Cichosza Pole Namiotowe",
+    "place_id": "osm-camp_site-9957216897",
+    "lat": 53.629659,
+    "lon": 21.189651
+  },
+  {
+    "slug": "cud-nad-pisa-node-10978577992",
+    "name": "Cud nad Pisą",
+    "place_id": "osm-camp_site-10978577992",
+    "lat": 53.244498,
+    "lon": 21.868265
+  },
+  {
+    "slug": "cypel-pole-namiotowe-node-3863309345",
+    "name": "Cypel Pole Namiotowe",
+    "place_id": "osm-camp_site-3863309345",
+    "lat": 53.8169,
+    "lon": 21.377284
+  },
+  {
+    "slug": "dolina-biebrzy-node-4033782937",
+    "name": "Dolina Biebrzy",
+    "place_id": "osm-camp_site-4033782937",
+    "lat": 53.528443,
+    "lon": 22.843236
+  },
+  {
+    "slug": "echo-node-26860262",
+    "name": "Echo",
+    "place_id": "osm-camp_site-26860262",
+    "lat": 53.9675,
+    "lon": 21.776667
+  },
+  {
+    "slug": "ekolandia-node-5034193380",
+    "name": "Ekolandia",
+    "place_id": "osm-camp_site-5034193380",
+    "lat": 54.10969,
+    "lon": 20.099506
+  },
+  {
+    "slug": "ekomarina-plaza-miejska-node-1857311605",
+    "name": "EkoMarina plaża miejska",
+    "place_id": "osm-camp_site-1857311605",
+    "lat": 53.640281,
+    "lon": 21.82689
+  },
+  {
+    "slug": "ekomarina-siemiany-node-5029154534",
+    "name": "EkoMarina Siemiany",
+    "place_id": "osm-camp_site-5029154534",
+    "lat": 53.739806,
+    "lon": 19.586471
+  },
+  {
+    "slug": "energetyk-node-4018752111",
+    "name": "Energetyk",
+    "place_id": "osm-camp_site-4018752111",
+    "lat": 53.662011,
+    "lon": 21.924187
+  },
+  {
+    "slug": "folwark-lekuk-camping-node-31521921",
+    "name": "Folwark Łękuk - camping",
+    "place_id": "osm-camp_site-31521921",
+    "lat": 54.054262,
+    "lon": 22.139577
+  },
+  {
+    "slug": "free-camping-node-5826922286",
+    "name": "Free camping",
+    "place_id": "osm-camp_site-5826922286",
+    "lat": 54.026488,
+    "lon": 22.734498
+  },
+  {
+    "slug": "galindia-node-26860269",
+    "name": "Galindia",
+    "place_id": "osm-camp_site-26860269",
+    "lat": 53.734196,
+    "lon": 21.562051
+  },
+  {
+    "slug": "gegu-in-node-3491132977",
+    "name": "Gegužinė",
+    "place_id": "osm-camp_site-3491132977",
+    "lat": 54.401,
+    "lon": 22.7638
+  },
+  {
+    "slug": "gieret-node-2408236124",
+    "name": "Gieret",
+    "place_id": "osm-camp_site-2408236124",
+    "lat": 54.031874,
+    "lon": 23.351431
+  },
+  {
+    "slug": "gminne-pole-biwakowe-node-13876710119",
+    "name": "Gminne pole biwakowe",
+    "place_id": "osm-camp_site-13876710119",
+    "lat": 53.459471,
+    "lon": 21.864982
+  },
+  {
+    "slug": "gniazdo-kormorana-node-5747672539",
+    "name": "Gniazdo Kormorana",
+    "place_id": "osm-caravan_site-5747672539",
+    "lat": 54.351333,
+    "lon": 19.224048
+  },
+  {
+    "slug": "goly-rozek-node-2410265488",
+    "name": "Goły Rożek",
+    "place_id": "osm-camp_site-2410265488",
+    "lat": 53.692332,
+    "lon": 21.576055
+  },
+  {
+    "slug": "jan-mar-markuszewo-node-4326903412",
+    "name": "Jan-mar Markuszewo",
+    "place_id": "osm-camp_site-4326903412",
+    "lat": 53.791768,
+    "lon": 20.027235
+  },
+  {
+    "slug": "kama-node-26860280",
+    "name": "Kama",
+    "place_id": "osm-camp_site-26860280",
+    "lat": 53.844444,
+    "lon": 21.56
+  },
+  {
+    "slug": "kamping-node-4946745921",
+    "name": "Kamping",
+    "place_id": "osm-camp_site-4946745921",
+    "lat": 54.312616,
+    "lon": 22.956361
+  },
+  {
+    "slug": "kamping-waldemar-karbowski-node-1774975763",
+    "name": "Kamping Waldemar karbowski",
+    "place_id": "osm-camp_site-1774975763",
+    "lat": 53.313242,
+    "lon": 19.566362
+  },
+  {
+    "slug": "kapi-kajak-node-3757988625",
+    "name": "Kapi Kajak",
+    "place_id": "osm-camp_site-3757988625",
+    "lat": 54.069604,
+    "lon": 23.090627
+  },
+  {
+    "slug": "kemping-node-6578485086",
+    "name": "Турбаза \"Мариново\"",
+    "place_id": "osm-camp_site-6578485086",
+    "lat": 54.418759,
+    "lon": 22.510241
+  },
+  {
+    "slug": "kemping-node-8332802217",
+    "name": "Пирс",
+    "place_id": "osm-caravan_site-8332802217",
+    "lat": 54.39932,
+    "lon": 21.024557
+  },
+  {
+    "slug": "kiersiny-node-4265867789",
+    "name": "kiersiny",
+    "place_id": "osm-camp_site-4265867789",
+    "lat": 54.289564,
+    "lon": 20.109373
+  },
+  {
+    "slug": "kikity-node-11070679158",
+    "name": "Kikity",
+    "place_id": "osm-camp_site-11070679158",
+    "lat": 53.984813,
+    "lon": 20.856336
+  },
+  {
+    "slug": "klub-mila-formerly-pttk-node-7973683370",
+    "name": "Klub Mila (formerly PTTK)",
+    "place_id": "osm-camp_site-7973683370",
+    "lat": 53.722256,
+    "lon": 21.559956
+  },
+  {
+    "slug": "koczowisko-node-5784931459",
+    "name": "Koczowisko",
+    "place_id": "osm-camp_site-5784931459",
+    "lat": 53.910072,
+    "lon": 21.510347
+  },
+  {
+    "slug": "kokoszka-node-4350036498",
+    "name": "Kokoszka",
+    "place_id": "osm-camp_site-4350036498",
+    "lat": 53.864887,
+    "lon": 21.517413
+  },
+  {
+    "slug": "kompleks-rekreacyjno-sportowy-node-5041463085",
+    "name": "Kompleks rekreacyjno sportowy",
+    "place_id": "osm-camp_site-5041463085",
+    "lat": 54.218176,
+    "lon": 21.577117
+  },
+  {
+    "slug": "korol-node-2395412322",
+    "name": "Korol",
+    "place_id": "osm-camp_site-2395412322",
+    "lat": 53.932485,
+    "lon": 22.287873
+  },
+  {
+    "slug": "kraniec-pole-namiotowe-node-12964950480",
+    "name": "Kraniec - Pole namiotowe",
+    "place_id": "osm-camp_site-12964950480",
+    "lat": 54.402621,
+    "lon": 19.724662
+  },
+  {
+    "slug": "kruska-node-26860290",
+    "name": "Kruska",
+    "place_id": "osm-camp_site-26860290",
+    "lat": 53.703333,
+    "lon": 21.547222
+  },
+  {
+    "slug": "kurpiowska-kraina-node-8250101252",
+    "name": "Kurpiowska Kraina",
+    "place_id": "osm-camp_site-8250101252",
+    "lat": 53.334597,
+    "lon": 21.409379
+  },
+  {
+    "slug": "lesna-dolina-node-12125414096",
+    "name": "Leśna Dolina",
+    "place_id": "osm-camp_site-12125414096",
+    "lat": 53.925676,
+    "lon": 21.514479
+  },
+  {
+    "slug": "lorsby-node-26860297",
+    "name": "Lorsby",
+    "place_id": "osm-camp_site-26860297",
+    "lat": 53.84,
+    "lon": 21.2075
+  },
+  {
+    "slug": "lowisko-redyki-node-14303704564",
+    "name": "Łowisko Redyki",
+    "place_id": "osm-camp_site-14303704564",
+    "lat": 54.34221,
+    "lon": 22.790679
+  },
+  {
+    "slug": "miejsce-kamperowe-i-namiotowe-node-12136228101",
+    "name": "Miejsce kamperowe I namiotowe",
+    "place_id": "osm-camp_site-12136228101",
+    "lat": 53.65573,
+    "lon": 21.463436
+  },
+  {
+    "slug": "nad-blekitnym-gromem-node-12488350995",
+    "name": "Nad błękitnym Gromem",
+    "place_id": "osm-camp_site-12488350995",
+    "lat": 53.62187,
+    "lon": 20.877517
+  },
+  {
+    "slug": "nad-zielonym-node-7818580759",
+    "name": "Nad Zielonym",
+    "place_id": "osm-camp_site-7818580759",
+    "lat": 53.879327,
+    "lon": 21.923861
+  },
+  {
+    "slug": "necko-node-3641038721",
+    "name": "NECKO",
+    "place_id": "osm-camp_site-3641038721",
+    "lat": 53.862219,
+    "lon": 23.000941
+  },
+  {
+    "slug": "nowina-node-12205337899",
+    "name": "Nowina",
+    "place_id": "osm-camp_site-12205337899",
+    "lat": 53.865269,
+    "lon": 23.081859
+  },
+  {
+    "slug": "nowy-sztynort-node-12883193896",
+    "name": "Nowy Sztynort",
+    "place_id": "osm-camp_site-12883193896",
+    "lat": 54.131447,
+    "lon": 21.682504
+  },
+  {
+    "slug": "osada-na-cyplu-pole-namiotowe-i-kempingo-node-11053796614",
+    "name": "Osada na Cyplu pole namiotowe i kempingowe",
+    "place_id": "osm-camp_site-11053796614",
+    "lat": 54.051964,
+    "lon": 23.062282
+  },
+  {
+    "slug": "osrodek-szkoleniowo-wypoczynkowy-zhr-node-6582334086",
+    "name": "Ośrodek szkoleniowo-wypoczynkowy ZHR",
+    "place_id": "osm-camp_site-6582334086",
+    "lat": 53.57121,
+    "lon": 20.475308
+  },
+  {
+    "slug": "osrodek-wypoczynkowy-camping-tumiany-node-2431074325",
+    "name": "Ośrodek Wypoczynkowy Camping Tumiany",
+    "place_id": "osm-camp_site-2431074325",
+    "lat": 53.813271,
+    "lon": 20.795371
+  },
+  {
+    "slug": "osrodek-wypoczynkowy-i-kamping-labedz-node-3584447709",
+    "name": "Ośrodek wypoczynkowy i kamping Łabędź",
+    "place_id": "osm-camp_site-3584447709",
+    "lat": 53.724515,
+    "lon": 22.635383
+  },
+  {
+    "slug": "ostry-rog-node-9958981713",
+    "name": "Ostry Róg",
+    "place_id": "osm-camp_site-9958981713",
+    "lat": 53.863958,
+    "lon": 23.049552
+  },
+  {
+    "slug": "pajda-mazur-node-9024519994",
+    "name": "Pajda Mazur",
+    "place_id": "osm-camp_site-9024519994",
+    "lat": 53.703964,
+    "lon": 20.077849
+  },
+  {
+    "slug": "park-sonata-node-26860336",
+    "name": "Park Sonata",
+    "place_id": "osm-caravan_site-26860336",
+    "lat": 54.146979,
+    "lon": 21.747781
+  },
+  {
+    "slug": "phu-stanica-wodna-osrodek-sportowo-turys-node-4880023711",
+    "name": "PHU Stanica Wodna Ośrodek Sportowo - Turystyczny",
+    "place_id": "osm-caravan_site-4880023711",
+    "lat": 53.704406,
+    "lon": 21.382278
+  },
+  {
+    "slug": "piecki-node-26860339",
+    "name": "Piecki",
+    "place_id": "osm-camp_site-26860339",
+    "lat": 53.78025,
+    "lon": 21.336688
+  },
+  {
+    "slug": "pilwa-17-camping-node-7651429585",
+    "name": "Pilwa 17 camping",
+    "place_id": "osm-camp_site-7651429585",
+    "lat": 54.102063,
+    "lon": 21.564862
+  },
+  {
+    "slug": "place-for-tent-node-12944474016",
+    "name": "Place For Tent",
+    "place_id": "osm-camp_site-12944474016",
+    "lat": 54.182236,
+    "lon": 21.919487
+  },
+  {
+    "slug": "pod-jesionem-node-4322766416",
+    "name": "Pod Jesionem",
+    "place_id": "osm-camp_site-4322766416",
+    "lat": 54.053721,
+    "lon": 23.197087
+  },
+  {
+    "slug": "pod-sosnami-node-5832941485",
+    "name": "Pod Sosnami",
+    "place_id": "osm-caravan_site-5832941485",
+    "lat": 53.692252,
+    "lon": 20.080211
+  },
+  {
+    "slug": "pole-biwakowe-bogaczewo-node-951333748",
+    "name": "pole biwakowe \"Bogaczewo\"",
+    "place_id": "osm-camp_site-951333748",
+    "lat": 53.97046,
+    "lon": 21.764521
+  },
+  {
+    "slug": "pole-biwakowe-node-12115653800",
+    "name": "Pole biwakowe",
+    "place_id": "osm-camp_site-12115653800",
+    "lat": 53.292032,
+    "lon": 19.904918
+  },
+  {
+    "slug": "pole-biwakowe-pod-sosnami-node-946816212",
+    "name": "Pole Biwakowe \"Pod Sosnami\"",
+    "place_id": "osm-camp_site-946816212",
+    "lat": 53.797338,
+    "lon": 21.874409
+  },
+  {
+    "slug": "pole-biwakowe-swaderki-node-13955745952",
+    "name": "Pole Biwakowe Swaderki",
+    "place_id": "osm-camp_site-13955745952",
+    "lat": 53.536549,
+    "lon": 20.418811
+  },
+  {
+    "slug": "pole-biwakowe-w-elganowie-node-3722016082",
+    "name": "Pole Biwakowe w Elganowie",
+    "place_id": "osm-camp_site-3722016082",
+    "lat": 53.644109,
+    "lon": 20.866203
+  },
+  {
+    "slug": "pole-kempingowe-node-14121775820",
+    "name": "Pole kempingowe",
+    "place_id": "osm-camp_site-14121775820",
+    "lat": 54.220387,
+    "lon": 21.585608
+  },
+  {
+    "slug": "pole-namiotowe-binduga-node-4297015596",
+    "name": "Pole namiotowe Binduga",
+    "place_id": "osm-camp_site-4297015596",
+    "lat": 53.651293,
+    "lon": 19.570521
+  },
+  {
+    "slug": "pole-namiotowe-bpn-node-1743299240",
+    "name": "Pole namiotowe BPN",
+    "place_id": "osm-camp_site-1743299240",
+    "lat": 53.550186,
+    "lon": 22.901911
+  },
+  {
+    "slug": "pole-namiotowe-gospodarz-node-1856432587",
+    "name": "pole namiotowe gospodarz",
+    "place_id": "osm-camp_site-1856432587",
+    "lat": 53.660013,
+    "lon": 21.383793
+  },
+  {
+    "slug": "pole-namiotowe-nad-lemietem-node-5055644623",
+    "name": "Pole namiotowe nad Lemiętem",
+    "place_id": "osm-caravan_site-5055644623",
+    "lat": 54.158425,
+    "lon": 21.823151
+  },
+  {
+    "slug": "pole-namiotowe-nad-mokrym-node-853584627",
+    "name": "Pole Namiotowe \"Nad Mokrym\"",
+    "place_id": "osm-camp_site-853584627",
+    "lat": 53.690646,
+    "lon": 21.398655
+  },
+  {
+    "slug": "pole-namiotowe-sielska-farma-node-11765968356",
+    "name": "Pole Namiotowe Sielska Farma",
+    "place_id": "osm-camp_site-11765968356",
+    "lat": 54.290736,
+    "lon": 22.310434
+  },
+  {
+    "slug": "pole-namiotowe-sloneczny-biwak-node-4359755491",
+    "name": "Pole namiotowe Słoneczny Biwak",
+    "place_id": "osm-camp_site-4359755491",
+    "lat": 53.687179,
+    "lon": 21.495645
+  },
+  {
+    "slug": "pole-namiotowe-stoczek-node-6783654687",
+    "name": "Pole namiotowe Stoczek",
+    "place_id": "osm-camp_site-6783654687",
+    "lat": 53.655989,
+    "lon": 21.89616
+  },
+  {
+    "slug": "pole-namiotowe-twoje-piaseczno-node-1699871060",
+    "name": "Pole namiotowe Twoje Piaseczno",
+    "place_id": "osm-camp_site-1699871060",
+    "lat": 53.258907,
+    "lon": 19.741664
+  },
+  {
+    "slug": "pole-namiotowe-zloty-rozek-node-5010049656",
+    "name": "Pole namiotowe Złoty Różek",
+    "place_id": "osm-camp_site-5010049656",
+    "lat": 53.726217,
+    "lon": 19.592664
+  },
+  {
+    "slug": "port-i-pole-namiotowe-node-5043284323",
+    "name": "Port i pole namiotowe",
+    "place_id": "osm-camp_site-5043284323",
+    "lat": 54.176433,
+    "lon": 21.81021
+  },
+  {
+    "slug": "port-netta-node-7816719740",
+    "name": "Port Netta",
+    "place_id": "osm-camp_site-7816719740",
+    "lat": 54.031745,
+    "lon": 21.727283
+  },
+  {
+    "slug": "przeczka-node-2057500679",
+    "name": "Przeczka",
+    "place_id": "osm-camp_site-2057500679",
+    "lat": 53.764389,
+    "lon": 21.619777
+  },
+  {
+    "slug": "przystanek-ciborz-kajaki-node-12183612105",
+    "name": "Przystanek Cibórz Kajaki",
+    "place_id": "osm-camp_site-12183612105",
+    "lat": 53.254807,
+    "lon": 19.869032
+  },
+  {
+    "slug": "przystanek-lipinskie-node-3376949263",
+    "name": "Przystanek Lipińskie",
+    "place_id": "osm-camp_site-3376949263",
+    "lat": 53.736136,
+    "lon": 22.406488
+  },
+  {
+    "slug": "pttk-node-4357094891",
+    "name": "PTTK",
+    "place_id": "osm-camp_site-4357094891",
+    "lat": 53.679174,
+    "lon": 21.251318
+  },
+  {
+    "slug": "pttk-stanica-swoboda-node-3689095062",
+    "name": "PTTK Stanica Swoboda",
+    "place_id": "osm-camp_site-3689095062",
+    "lat": 53.866469,
+    "lon": 23.131242
+  },
+  {
+    "slug": "pttk-stanica-wodna-node-6635594705",
+    "name": "PTTK Stanica wodna",
+    "place_id": "osm-camp_site-6635594705",
+    "lat": 53.312857,
+    "lon": 19.452131
+  },
+  {
+    "slug": "pu-el-node-660478982",
+    "name": "Pušelė",
+    "place_id": "osm-camp_site-660478982",
+    "lat": 54.428507,
+    "lon": 22.749175
+  },
+  {
+    "slug": "rydzowka-node-4355543391",
+    "name": "Rydzowka",
+    "place_id": "osm-camp_site-4355543391",
+    "lat": 54.239894,
+    "lon": 21.572264
+  },
+  {
+    "slug": "siedlisko-gizewo-node-12125393414",
+    "name": "Siedlisko Gizewo",
+    "place_id": "osm-camp_site-12125393414",
+    "lat": 53.943222,
+    "lon": 21.233981
+  },
+  {
+    "slug": "siedlisko-u-tymka-camper-plac-node-12091476564",
+    "name": "Siedlisko u Tymka - camper plac",
+    "place_id": "osm-caravan_site-12091476564",
+    "lat": 54.014538,
+    "lon": 21.740556
+  },
+  {
+    "slug": "sirocco-node-3641034191",
+    "name": "Sirocco",
+    "place_id": "osm-camp_site-3641034191",
+    "lat": 53.86719,
+    "lon": 23.131263
+  },
+  {
+    "slug": "splywy-kajakowe-pole-namiotowe-u-malgosi-node-7797973885",
+    "name": "Spływy kajakowe Pole namiotowe u Małgosi",
+    "place_id": "osm-caravan_site-7797973885",
+    "lat": 53.978757,
+    "lon": 22.272262
+  },
+  {
+    "slug": "st-bruno-node-2623143570",
+    "name": "St. Bruno",
+    "place_id": "osm-caravan_site-2623143570",
+    "lat": 54.034678,
+    "lon": 21.760099
+  },
+  {
+    "slug": "stanica-wodna-czaple-node-7640859156",
+    "name": "Stanica wodna Czaple",
+    "place_id": "osm-camp_site-7640859156",
+    "lat": 53.559912,
+    "lon": 21.59627
+  },
+  {
+    "slug": "stanica-wodna-fracki-node-11403217515",
+    "name": "Stanica wodna Frącki",
+    "place_id": "osm-camp_site-11403217515",
+    "lat": 53.972109,
+    "lon": 23.304237
+  },
+  {
+    "slug": "stanica-wodna-kietlice-nad-mamrami-node-5986563185",
+    "name": "Stanica Wodna Kietlice nad Mamrami",
+    "place_id": "osm-caravan_site-5986563185",
+    "lat": 54.157812,
+    "lon": 21.657563
+  },
+  {
+    "slug": "swiniucha-node-3689100167",
+    "name": "Świniucha",
+    "place_id": "osm-camp_site-3689100167",
+    "lat": 53.866859,
+    "lon": 23.111022
+  },
+  {
+    "slug": "szarejkowe-wzgorza-node-5991425186",
+    "name": "Szarejkowe Wzgorza",
+    "place_id": "osm-camp_site-5991425186",
+    "lat": 54.128736,
+    "lon": 22.408924
+  },
+  {
+    "slug": "tarpan-ii-node-2057500674",
+    "name": "Tarpan II",
+    "place_id": "osm-camp_site-2057500674",
+    "lat": 53.719609,
+    "lon": 21.577069
+  },
+  {
+    "slug": "trzy-sosny-node-5419765496",
+    "name": "Trzy sosny",
+    "place_id": "osm-camp_site-5419765496",
+    "lat": 53.711077,
+    "lon": 21.708678
+  },
+  {
+    "slug": "u-ireny-node-12992481698",
+    "name": "U Ireny",
+    "place_id": "osm-camp_site-12992481698",
+    "lat": 53.528784,
+    "lon": 22.843947
+  },
+  {
+    "slug": "u-szwagra-node-4249000895",
+    "name": "U Szwagra",
+    "place_id": "osm-camp_site-4249000895",
+    "lat": 53.541462,
+    "lon": 20.420287
+  },
+  {
+    "slug": "ukiel-node-279542327",
+    "name": "Ukiel",
+    "place_id": "osm-camp_site-279542327",
+    "lat": 53.787095,
+    "lon": 20.399326
+  },
+  {
+    "slug": "vi-ty-io-stovyklaviet-node-2513516322",
+    "name": "Vištyčio stovyklavietė",
+    "place_id": "osm-camp_site-2513516322",
+    "lat": 54.451903,
+    "lon": 22.734854
+  },
+  {
+    "slug": "viktorija-node-1407357774",
+    "name": "Viktorija",
+    "place_id": "osm-camp_site-1407357774",
+    "lat": 54.409536,
+    "lon": 22.760972
+  },
+  {
+    "slug": "w-dolince-node-10891577708",
+    "name": "W Dolince",
+    "place_id": "osm-camp_site-10891577708",
+    "lat": 54.223405,
+    "lon": 22.884816
+  },
+  {
+    "slug": "wawrowski-caravan-park-node-13593093348",
+    "name": "Wawrowski Caravan Park",
+    "place_id": "osm-camp_site-13593093348",
+    "lat": 54.235319,
+    "lon": 20.138541
+  },
+  {
+    "slug": "wilcza-nora-node-10891574003",
+    "name": "Wilcza nora",
+    "place_id": "osm-camp_site-10891574003",
+    "lat": 53.541189,
+    "lon": 22.884868
+  },
+  {
+    "slug": "wymoj-park-node-4343601989",
+    "name": "Wymój Park",
+    "place_id": "osm-caravan_site-4343601989",
+    "lat": 53.665215,
+    "lon": 20.377473
+  },
+  {
+    "slug": "wypozyczalnia-kajakow-lipinskie-male-4-node-1658618540",
+    "name": "wypożyczalnia kajaków Lipińskie Małe 4",
+    "place_id": "osm-camp_site-1658618540",
+    "lat": 53.736197,
+    "lon": 22.40408
+  },
+  {
+    "slug": "za-szkola-node-3689587884",
+    "name": "Za szkołą",
+    "place_id": "osm-camp_site-3689587884",
+    "lat": 54.061789,
+    "lon": 23.179879
+  },
+  {
+    "slug": "zielona-binduga-node-10056325257",
+    "name": "Zielona Binduga",
+    "place_id": "osm-camp_site-10056325257",
+    "lat": 53.62168,
+    "lon": 21.503649
+  },
+  {
+    "slug": "zwierzyniecki-rog-node-5039529022",
+    "name": "Zwierzyniecki Róg",
+    "place_id": "osm-camp_site-5039529022",
+    "lat": 54.195822,
+    "lon": 21.674364
+  }
+]

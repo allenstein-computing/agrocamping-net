@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panel recepcji — agrocamping.net</title>
+<style>
+  /* Palette shared with demo.html / landing pages. */
+  :root { --ink:#1c2b21; --paper:#f7f5ef; --green:#2f6b46; --line:#d8d3c6;
+          --blue:#31618e; --orange:#b06a2a; --muted:#5c6b60; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:17px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif;
+         color:var(--ink); background:var(--paper); }
+  header, main, footer { max-width: 70rem; margin: 0 auto; padding: 0 1rem; }
+  header { padding-top: 2.5rem; padding-bottom: 1rem; }
+  header nav { margin-bottom: 1.5rem; font-size: .95rem; }
+  h1 { font-size: clamp(1.6rem, 4vw, 2.4rem); line-height:1.15; margin:0 0 .5rem; }
+  .lead { max-width: 44rem; }
+  a { color: var(--green); }
+  .card { background:#fff; border:1px solid var(--line); border-radius:12px;
+          padding:1.25rem 1.5rem; margin-bottom:1.5rem; }
+  .card h2, .card h3 { margin:.25rem 0 .75rem; color:var(--green); }
+  section { padding: 1rem 0 2rem; }
+  label { display:block; font-weight:600; margin:.8rem 0 .25rem; }
+  input, select, textarea { width:100%; padding:.5rem .6rem; border:1px solid var(--line);
+          border-radius:8px; background:#fff; font:inherit; color:var(--ink); }
+  textarea { resize:vertical; min-height:4.5rem; }
+  button { background:var(--green); color:#fff; border:none; border-radius:8px;
+           padding:.55rem 1.1rem; font:inherit; cursor:pointer; }
+  button:hover { filter:brightness(1.08); }
+  button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+    outline:2px solid var(--blue); outline-offset:1px; }
+  .btn-plain { background:#fff; color:var(--ink); border:1px solid var(--line); }
+  .btn-del { background:#fff; color:#7c4d4d; border:1px solid #b98f8f;
+             padding:.25rem .7rem; font-size:.9rem; }
+  .muted { color:var(--muted); font-size:.95rem; }
+  .field-error { color:#7c4d4d; margin:.35rem 0 0; min-height:1.3em; font-size:.95rem; }
+  .errors { color:#7c4d4d; background:#f7edee; border:1px solid #c9a3a3;
+            border-radius:8px; padding:.6rem 1rem .6rem 2.2rem; margin:.9rem 0 0; }
+  .errors li { margin:.2rem 0; }
+  .form-grid { display:grid; gap:0 1.25rem; grid-template-columns:1fr 1fr; }
+  .form-grid .wide { grid-column: 1 / -1; }
+  @media (max-width: 44rem) { .form-grid { grid-template-columns:1fr; } }
+  .panel-head { display:flex; justify-content:space-between; align-items:center;
+                gap:1rem; flex-wrap:wrap; margin-bottom:1.25rem; }
+  .panel-head h2 { margin:0; }
+  .panel-grid { display:grid; gap:1.5rem; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); }
+  @media (max-width: 60rem) { .panel-grid { grid-template-columns:1fr; } }
+  .table-wrap { overflow-x:auto; }
+  table { width:100%; border-collapse:collapse; background:#fff; }
+  th, td { text-align:left; padding:.5rem .7rem; border:1px solid var(--line);
+           vertical-align:top; }
+  th { background:#efecdf; font-size:.95rem; }
+  .cal-nav { display:flex; align-items:center; gap:.75rem; margin-bottom:.75rem; }
+  .cal-nav button { padding:.25rem .8rem; }
+  #cal-label { font-weight:600; min-width:11rem; text-align:center; }
+  .cal-grid { display:grid; grid-template-columns:repeat(7, 1fr); gap:4px; }
+  .cal-dow { font-size:.8rem; color:var(--muted); text-align:center; font-weight:600;
+             padding:.2rem 0; }
+  .cal-day { min-height:2.8rem; border:1px solid var(--line); border-radius:6px;
+             background:#fff; padding:.2rem .4rem; font-size:.85rem; text-align:right; }
+  .cal-day.blank { background:transparent; border-color:transparent; }
+  .cal-day.occupied { background:var(--green); border-color:var(--green); color:#fff;
+                      font-weight:600; }
+  .cal-day.today { outline:2px solid var(--orange); outline-offset:-2px; }
+  .legend { display:flex; gap:1.25rem; align-items:center; flex-wrap:wrap;
+            font-size:.9rem; color:var(--muted); margin:.9rem 0 0; }
+  .swatch { display:inline-block; width:.9rem; height:.9rem; border-radius:4px;
+            vertical-align:-.1rem; margin-right:.35rem; }
+  .swatch.occupied { background:var(--green); }
+  .swatch.today { background:#fff; outline:2px solid var(--orange); }
+  footer { padding: 2rem 1rem 4rem; color:var(--muted); font-size:.95rem; }
+</style>
+</head>
+<body>
+<header>
+  <nav><a href="/">← Strona główna</a></nav>
+  <h1>Panel recepcji</h1>
+  <p class="lead">Rejestr przyjazdów i kalendarz ocupancji dla Twojego kempingu.
+     Dane pochodzą wyłącznie z rejestracji recepcyjnej.</p>
+</header>
+
+<main>
+  <!-- Login view -->
+  <section id="widok-logowania">
+    <div class="card">
+      <h2>Logowanie</h2>
+      <form id="form-login" novalidate>
+        <label for="login-slug">Kemping</label>
+        <select id="login-slug" required></select>
+        <p class="muted" id="login-tenants-status" role="status"></p>
+        <label for="login-password">Hasło</label>
+        <input type="password" id="login-password" autocomplete="current-password" required>
+        <p class="field-error" id="login-error" role="alert"></p>
+        <p><button type="submit">Zaloguj się</button></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- Panel view (shown after login) -->
+  <section id="widok-panelu" hidden>
+    <div class="panel-head">
+      <h2 id="tenant-name"></h2>
+      <button type="button" id="btn-logout" class="btn-plain">Wyloguj się</button>
+    </div>
+
+    <div class="panel-grid">
+      <div class="card">
+        <h3>Nowy przyjazd</h3>
+        <form id="form-arrival" novalidate>
+          <div class="form-grid">
+            <div>
+              <label for="f-date-in">Data przyjazdu</label>
+              <input type="date" id="f-date-in" required>
+            </div>
+            <div>
+              <label for="f-date-out">Data wyjazdu</label>
+              <input type="date" id="f-date-out" required>
+            </div>
+            <div>
+              <label for="f-unit">Jednostka (mosięż, stanowisko)</label>
+              <input type="text" id="f-unit" maxlength="40" required>
+            </div>
+            <div>
+              <label for="f-guest">Gość (opcjonalnie)</label>
+              <input type="text" id="f-guest" maxlength="80">
+            </div>
+            <div class="wide">
+              <label for="f-note">Uwagi (opcjonalnie)</label>
+              <textarea id="f-note" maxlength="200"></textarea>
+            </div>
+          </div>
+          <ul class="errors" id="arrival-errors" role="alert" hidden></ul>
+          <p><button type="submit">Dodaj przyjazd</button></p>
+        </form>
+      </div>
+
+      <div class="card">
+        <h3>Kalendarz ocupancji</h3>
+        <div class="cal-nav">
+          <button type="button" id="cal-prev" class="btn-plain" aria-label="Poprzedni miesiąc">←</button>
+          <span id="cal-label" aria-live="polite"></span>
+          <button type="button" id="cal-next" class="btn-plain" aria-label="Następny miesiąc">→</button>
+        </div>
+        <div class="cal-grid" id="cal-grid"></div>
+        <p class="legend">
+          <span><span class="swatch occupied"></span>noce zajęte (zakres [przyjazd, wyjazd))</span>
+          <span><span class="swatch today"></span>dzisiejszy dzień</span>
+        </p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Przyjazdy</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Przyjazd</th>
+              <th scope="col">Wyjazd</th>
+              <th scope="col">Jednostka</th>
+              <th scope="col">Gość</th>
+              <th scope="col">Uwagi</th>
+              <th scope="col"><span class="muted">Akcje</span></th>
+            </tr>
+          </thead>
+          <tbody id="arrivals-body"></tbody>
+        </table>
+      </div>
+      <p class="muted" id="arrivals-status" role="status"></p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>agrocamping.net · panel recepcji · Allenstein Computing · 2026</p>
+</footer>
+
+<script type="module" src="/js/panel.js"></script>
+</body>
+</html>

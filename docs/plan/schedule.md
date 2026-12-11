@@ -13,7 +13,7 @@ gantt
     section Finanse
     Pożyczki BGK i BUR (tryb ciągły)      :active, fin, 2026-12-11, 2027-12-31
     Okno pożyczki PARP (do I kw. 2029)    :parp, 2026-12-11, 2029-03-31
-    Nabory LGD — harmonogram do publikacji :milestone, lgd, 2027-03-31, 0d
+    Nabory LGD — ramowy harmonogram opub. 12.2026 :milestone, lgd, 2027-03-31, 0d
     section Spółka
     Rejestracja KRS i NIP (I kw. 2027)    :milestone, krs, 2027-03-31, 0d
     section Dotacje
@@ -33,7 +33,7 @@ gantt
 |---|---|---|
 | 12.2026 | zapis do BUR (Techpal): szkolenie i doradztwo PS WPR | [`../market/region-other.md`](../market/region-other.md) |
 | 12.2026 – 01.2027 | wniosek o pożyczkę BGK w trybie ciągłym (płynność) | [`../grants/application-loan-bgk.md`](../grants/application-loan-bgk.md) |
-| I kw. 2027 | publikacja harmonogramu naborów LGD; kontrola warunku gminy wiejskiej | [`../market/region-other.md`](../market/region-other.md) |
+| I kw. 2027 | odczyt dat naborów LGD na stronach LGD (ramowy harmonogram opublikowany 2026-12-11); kontrola warunku gminy wiejskiej | [`../market/region-other.md`](../market/region-other.md) |
 | I kw. 2027 | rejestracja spółki: KRS, NIP | [`application-incubation.md`](../grants/application-incubation.md) |
 | 01.2027 | furtka naborów FEM 11.01–11.03: partnerstwo z gminą lub NGO | [`../market/region-fem-wm.md`](../market/region-fem-wm.md) |
 | do 10.05.2027 | wniosek inkubacyjny Unicorn Hub edycja II w LSI PARP | [`application-incubation.md`](../grants/application-incubation.md) |
@@ -49,5 +49,6 @@ zespołu. Szczegóły progresu faz: [`../../README.md`](../../README.md), sekcja
 ## 4. Braki
 
 - `[DO ODCZYTU]`: termin naboru FEPW IIa po inkubacji (nabór nieogłoszony).
-- `[DO ODCZYTU]`: harmonogram naborów LGD I kw. 2027.
+- `[DO ODCZYTU]`: daty naborów LGD na stronach poszczególnych LGD (harmonogram ramowy
+  opublikowany 2026-12-11).
 - `[DO USTALENIA]`: data rejestracji spółki (zależna od regulaminu platformy).

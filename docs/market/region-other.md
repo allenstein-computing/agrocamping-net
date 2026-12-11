@@ -40,7 +40,10 @@ Pożyczki BGK są finansowane z FEM 2021-2027, ale dystrybuje je Bank Gospodarst
 ## Braki
 
 - [DO ODCZYTU] bieżące nabory LGD Kraina Drwęcy i Pasłęki (leader.frrl.org.pl) oraz Warmiński Zakątek (warminskizakatek.com.pl).
-- [DO ODCZYTU] harmonogram naborów LGD na I kwartał 2027 (prow.warmia.mazury.pl).
+- Ramowy harmonogram naborów LGD na I kwartał 2027 opublikowany 2026-12-11
+  (prow.warmia.mazury.pl/harmonogramy-naborow-wnioskow-lgd; 11 LGD, w tym Warmiński
+  Zakątek, Południowa Warmia, Kraina Drwęcy i Pasłęki).
+- [DO ODCZYTU] konkretne daty naborów na stronach poszczególnych LGD (styczeń 2027).
 - [DO ODCZYTU] terminy naborów ARiMR I.10.2 i I.10.7.1 na rok 2027.
 - [DO ODCZYTU] kwota puli naboru ARiMR na przetwórstwo (wrzesień 2026) oraz zasady i ceny usług doradczych WMODR.
 - [DO USTALENIA] rozwinięcie skrótu RHD w nazwie naboru ARiMR I.10.6.1 (źródła go nie
