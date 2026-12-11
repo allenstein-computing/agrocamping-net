@@ -16,6 +16,10 @@ Trzy filary:
 3. **Onboarding do internetu** — pomoc małym biznesom w wejściu do sieci: profil,
    zdjęcia, kalendarz dostępności, rezerwacja.
 
+Produkt bazowy istnieje: **panel recepcji** AgroCamping. Pod dotację panel jest modyfikowany
+o moduł badania ruchu turystycznego — dane recepcji i sygnały internetowe dają indeks popytu
+dla regionu: [`docs/research-traffic.md`](docs/research-traffic.md).
+
 Szczegóły: [`docs/concept.md`](docs/concept.md), model przychodów:
 [`docs/business-model.md`](docs/business-model.md), mapa: [`docs/map.md`](docs/map.md),
 zakres MVP: [`docs/mvp.md`](docs/mvp.md).

@@ -17,6 +17,11 @@ Kamperowiec w Europie Wschodniej ma dziś trzy problemy:
 
 ## 2. Produkt
 
+Produkt bazowy istnieje: **panel recepcji** AgroCamping (rezerwacje, przyjazdy, kasa,
+kalendarz, zapytania). Pod dotację panel jest modyfikowany: dochodzi moduł badania ruchu
+turystycznego (dane recepcji + sygnały internetowe → indeks popytu) i warstwa sieci.
+Szczegóły modułu: [`research-traffic.md`](research-traffic.md).
+
 Sieć (network) łącząca trzy strony: kamperowców, właścicieli miejsc i lokalne biznesy.
 
 | Filar | Co dostarcza | Dla kogo |

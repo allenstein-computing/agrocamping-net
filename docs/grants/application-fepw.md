@@ -15,10 +15,14 @@ Europie Wschodniej.
 
 | Cecha widoczna dla użytkownika | Dlaczego nowa |
 |---|---|
+| Indeks popytu turystycznego (region, 7 i 30 dni) | łączy dane z panelu recepcji z sygnałami internetowymi; gmina dostaje prognozę bez własnych badań |
 | Warstwa prawna przy miejscu na dziko | żaden portal nie mówi, czy nocleg jest dozwolony |
 | Ranking weryfikacyjny z odznaką | ocena z danych sprawdzalnych, nie z opinii |
 | Onboarding prowadzony za właściciela | biznes wchodzi do sieci bez pracy technicznej |
 | Odpowiedź w języku gościa | model lokalny, dane miejsca zostają w Polsce |
+
+Zakres prac to **modyfikacja istniejącego panelu recepcji** (działający system kempingu),
+nie budowa nowego produktu. Moduł badania ruchu: [`../research-traffic.md`](../research-traffic.md).
 
 Kryterium „Innowacyjność produktu” ma 0 albo 2 punkty, minimum 2 — szkic opisuje funkcje
 zauważalne przez odbiorcę `[do oceny przez platformę]`.
