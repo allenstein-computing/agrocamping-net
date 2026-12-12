@@ -108,29 +108,40 @@ meta-refresh przekierowujący do aplikacji.
 ## Aplikacja MVP
 
 Działające MVP aplikacji agrocamping.net: publiczna mapa miejsc z warstwą prawną,
-ranking małych biznesów turystycznych, indeks popytu regionu, onboarding właścicieli
-oraz panel recepcji dla kempingów z okolicy — multi-tenant: jeden serwer, wielu
-najemców. W odróżnieniu od statycznego demo (`site/demo.html`, dane syntetyczne)
-ta aplikacja działa na serwerze i na danych z OpenStreetMap.
+ranking małych biznesów turystycznych, indeks popytu regionu, onboarding właścicieli,
+publiczna rezerwacja, strona pojedynczego miejsca, publiczny kalendarz najemcy,
+panel administratora oraz panel recepcji dla kempingów z okolicy — multi-tenant:
+jeden serwer, wielu najemców. W odróżnieniu od statycznego demo (`site/demo.html`,
+dane syntetyczne) ta aplikacja działa na serwerze i na danych z OpenStreetMap.
 
 Stack: wyłącznie Node stdlib i przeglądarkowe ES modules — zero pakietów npm.
-Wyjątki: Leaflet z `https://unpkg.com` (tylko `/mapa.html`) i kafelki
-`https://tile.openstreetmap.org`.
+Wyjątek zewnętrzny: Leaflet z `https://unpkg.com` (tylko `/mapa.html`).
+Kafelki OSM nie są pobierane z przeglądarki — serwer serwuje je pod
+`/tiles/<z>/<x>/<y>.png` z User-Agentem zgodnym z polityką użycia kafelków
+OSM, więc `img-src 'self'` w CSP pokrywa mapę.
 
 | Ścieżka / komenda | Co to | Jak działa |
 |---|---|---|
-| `/` | hub aplikacji | punkt wejścia: mapa, ranking, indeks popytu, onboarding, panele recepcji |
-| `/mapa.html` | mapa miejsc | Leaflet + kafelki OSM; punkty z `data/places.json` z warstwą prawną (`legal`) i opłatami |
-| `/ranking.html` | ranking small tourism | lista małych biznesów z jawnymi kryteriami i datą weryfikacji |
+| `/` | hub aplikacji | punkt wejścia: mapa, ranking, indeks popytu, onboarding, rezerwacja, miejsce, kalendarz, panele recepcji, admin |
+| `/mapa.html` | mapa miejsc | Leaflet + kafelki serwowane przez serwer (`/tiles/...`); punkty z `data/places.json` z warstwą prawną (`legal`) i opłatami |
+| `/tiles/<z>/<x>/<y>.png` | proxy kafelków OSM | serwer pobiera kafelki z `tile.openstreetmap.org` i oddaje je pod `/tiles/...`; przeglądarka nie dotyka domeny OSM; trasa pokryta `img-src 'self'` w CSP |
+| `/ranking.html` | ranking small tourism | pełna lista wszystkich 138 miejsc (sort po nazwie) z postępem dowodów — kontakt / strona / opłata z OSM, licznik x/3 — kolumny CEIDG i przyjazdów, statusem „oczekuje na weryfikację"; liczniki nad tabelą; zero fikcyjnej rejestracji; zasady dowodów: `docs/EVIDENCE.md` |
 | `/indeks.html` | indeks popytu | forma sezonowa × gęstość miejsc; wagi i formuła w `tools/lib/core.mjs` |
-| `/onboarding.html` | onboarding właściciela | przewodnik krok po kroku: profil, zdjęcia, kalendarz dostępności |
-| `/panel/<slug>/` | panel recepcji (multi-tenant) | logowanie slug + hasło: sesja HttpOnly + SameSite=Strict (TTL 8 h), rate limit 5 nieudanych prób na slug w 10 min; przyjazdy; dane demonstracyjne oznaczone `seeded: true` („Dane demonstracyjne") |
-| `/api/*` | API serwera | `GET /api/places`, `GET /api/tenants`, `POST /api/login`, `POST /api/logout`, `GET /api/session`, `GET /api/tenant/:slug`, `POST`/`DELETE` `/api/tenant/:slug/arrivals`; każda mutacja wymaga nagłówka `X-Requested-With: fetch` |
+| `/onboarding.html` | onboarding właściciela | przewodnik krok po kroku: profil, zdjęcia, kalendarz dostępności; ostatni krok „Wyślij do sieci" → `POST /api/profiles`, ekran potwierdzenia z id |
+| `/rezerwacja.html` | formularz rezerwacji | per `?slug=`: daty (min dziś), jednostka, kontakt i zgoda → `POST /api/tenant/:slug/bookings` (bez sesji); ekran potwierdzenia z id; podgląd wiadomości-do-gospodarza PL/EN/DE; komunikaty PL dla 400/429 |
+| `/miejsce.html` | pojedyncze miejsce | `?id=<osm_id>`: Podstawowe, Warstwa prawna, Opłaty i kontakt, Udogodnienia (chipy z OSM), Postęp dowodów (`verification-*.json`); linki: panel, rezerwacja, kalendarz; box indeksu popytu regionalnego |
+| `/kalendarz.html` | kalendarz publiczny | widok miesiąca per `?slug=` z `GET /api/tenant/<slug>/calendar`: tylko zajęte daty i liczba oczekujących — zero danych gościa; nawigacja miesięcy, legenda kolorów |
+| `/admin.html` | panel administratora | input tokenu (sessionStorage); karty: zgłoszenia (`GET /api/profiles`), statystyki (`GET /api/stats`), rejestr najemców, liczniki dowodów |
+| `/panel/<slug>/` | panel recepcji (multi-tenant) | logowanie slug + hasło: sesja HttpOnly + SameSite=Strict (TTL 8 h), rate limit 5 nieudanych prób na slug w 10 min; przyjazdy; karta „Ustawienia najemcy" (waluta PLN/EUR + cena za noc przez `PATCH /api/tenant/<slug>/settings`) i „Eksport CSV" przyjazdów (escape wg RFC 4180); dane demonstracyjne oznaczone `seeded: true` („Dane demonstracyjne") |
+| `/api/*` | API serwera | `GET /api/places`, `GET /api/tenants`, `POST /api/login`, `POST /api/logout`, `GET /api/session`, `GET /api/tenant/:slug`, `POST`/`DELETE` `/api/tenant/:slug/arrivals`, `GET`/`POST` `/api/profiles` (zgłoszenia onboardingu; lista tylko z `X-Admin-Token`), `PATCH` `/api/tenant/:slug/settings`, `POST` `/api/tenant/:slug/bookings` (publiczna rezerwacja bez sesji), `GET` `/api/tenant/:slug/calendar?YYYY-MM` (kalendarz publiczny bez danych gościa), `GET` `/api/place/:osm_id` (miejsce pojedynczo), `GET` `/api/stats` (statystyki z `X-Admin-Token`); każda mutacja wymaga nagłówka `X-Requested-With: fetch` |
 | `node tools/serve.mjs` | serwer aplikacji | port **8787**; statyka z `web/` serwowana pod `/`; nagłówki bezpieczeństwa i CSP na każdej odpowiedzi |
 | `node tools/import-osm.mjs` | importer OSM | miejsca z OpenStreetMap → `data/places.json`; walidacja schematu w `tools/lib/core.mjs` |
 | `node tools/provision-tenants.mjs` | provision najemców | `data/tenants/registry.json` (publiczne pola `slug`, `name`); stany powstają leniwie w `data/tenants/state/<slug>.json` |
 | `node tools/bootstrap-secrets.mjs` | hasła najemców | `data/tenants/secrets.json` (gitignored), hasha scrypt; plaintext tylko na stdout przy bootstrapie |
-| `node --test 'web/test/*.test.mjs'` | testy | zestaw `web/test/` (m.in. `security.test.mjs`); glob zamiast ścieżki katalogu — `node --test <katalog>` nie działa na Node v22 |
+| `node tools/verify-stays.mjs` | dowody przyjazdów | agregacja CSV przyjazdów z eksportu recepcji do `data/verification-stays.json` (liczba, ostatnia data per slug); idempotentny rerun przez `--in=<ścieżka>`; zero danych gościa w wyjściu |
+| `node tools/verify-ceidg.mjs` | dowody CEIDG | wyszukiwanie CEIDG po nazwach z `data/places.json` (limit 1 req/s), zapis `data/verification-ceidg.json` (`hit` = PODPOWIEDŃ, nie potwierdzenie); `--dry-run` tylko loguje |
+| `node tools/list-submissions.mjs` | zgłoszenia CLI | drukuje id/name/date ze `data/submissions` bez treści |
+| `node --test 'web/test/*.test.mjs'` | testy | zestaw `web/test/` (`security.test.mjs`, `e2e.test.mjs`); glob zamiast ścieżki katalogu — `node --test <katalog>` nie działa na Node v22 |
 
 Co działa z danych OSM bez udziału ownera: miejsca w `data/places.json` to
 prawdziwe obiekty OpenStreetMap (typ, współrzędne, opcjonalnie opłata), a te same
@@ -149,8 +160,9 @@ Co czeka na ownera:
 - **Domena** — serwer działa lokalnie na porcie 8787; wystawienie pod
   agrocamping.net (domena, TLS, proxy) to krok ownera.
 
-Stan plików na moment pisania: [`docs/mvp.md`](docs/mvp.md), sekcja „Stan
-implementacji 2026-12-11" — tabela funkcja/status dla tego commita.
+Stan plików na moment pisania: [`docs/mvp.md`](docs/mvp.md),
+sekcja „Stan implementacji 2026-12-11 — druga fala funkcjonalności" — tabela
+funkcja/status dla tej floty slice'ów.
 
 ## Demo i zrzuty
 

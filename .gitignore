@@ -2,5 +2,7 @@ node_modules/
 .DS_Store
 data/tenants/state/
 data/tenants/secrets.json
+data/cache/
+data/submissions/
 *.local.json
 __pycache__/

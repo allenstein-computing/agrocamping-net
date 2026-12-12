@@ -25,13 +25,30 @@ const LEGAL_LABELS = {
   unknown: "status nieznany — brak danych",
 };
 
+// PL labels for amenity tags (additive importer contract); unknown tags fall
+// back to the raw tag text in chips.
+const AMENITY_LABELS = {
+  internet_access: "Wi-Fi",
+  toilets: "Toalety",
+  showers: "Prysznice",
+  drinking_water: "Woda pitna",
+  power_point: "Prąd",
+  waste_basket: "Pojemnik na odpady",
+  fire_ppi: "Miejsce na ognisko",
+};
+
+// Amenity tags offered as sidebar filters (subset of the contract).
+const AMENITY_FILTERS = ["internet_access", "toilets", "showers"];
+
 const statusEl = document.getElementById("status");
 const typeFiltersEl = document.getElementById("type-filters");
 const onlyUnknownEl = document.getElementById("only-unknown");
+const amenityFiltersEl = document.getElementById("amenity-filters");
+const onlyActiveEl = document.getElementById("only-active");
 
 const map = L.map("map").setView([52.2, 19.5], 6);
-L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
-  attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+L.tileLayer("/tiles/{z}/{x}/{y}.png", {
+  attribution: '&copy; OpenStreetMap contributors',
   maxZoom: 19,
 }).addTo(map);
 
@@ -42,6 +59,25 @@ let total = 0;
 // Legal state of a place; missing/invalid falls back to "unknown" (honest default).
 function legalState(place) {
   return Object.hasOwn(LEGAL_LABELS, place.legal) ? place.legal : "unknown";
+}
+
+// A place is "czynny" when the OSM data carries opening hours (additive field;
+// absent on data imported before the field existed).
+function isOperational(place) {
+  return typeof place.opening_hours === "string" && place.opening_hours.trim() !== "";
+}
+
+// Amenity list of a place; additive field, missing reads as empty.
+function amenitiesOf(place) {
+  return Array.isArray(place.amenities) ? place.amenities : [];
+}
+
+// One amenity chip (PL label, textContent only — XSS-safe per contract).
+function amenityChip(tag) {
+  const chip = document.createElement("span");
+  chip.className = "chip";
+  chip.textContent = Object.hasOwn(AMENITY_LABELS, tag) ? AMENITY_LABELS[tag] : tag;
+  return chip;
 }
 
 // Popup built as DOM nodes with textContent only (XSS-safe per contract).
@@ -64,6 +100,20 @@ function buildPopup(place, slug) {
     typeof place.fee_pln === "number" ? `Opłata: ${place.fee_pln} zł` : "Opłata: brak danych";
   box.appendChild(fee);
 
+  // Amenity chips; honest "no data" chip when the importer field is absent.
+  const chips = document.createElement("div");
+  chips.className = "popup-chips";
+  const amenities = amenitiesOf(place);
+  if (amenities.length > 0) {
+    for (const tag of amenities) chips.appendChild(amenityChip(tag));
+  } else {
+    const none = document.createElement("span");
+    none.className = "chip chip-muted";
+    none.textContent = "Udogodnienia: brak danych";
+    chips.appendChild(none);
+  }
+  box.appendChild(chips);
+
   if (slug) {
     const link = document.createElement("a");
     link.className = "popup-link";
@@ -78,12 +128,20 @@ function applyFilters() {
   const active = new Set(
     [...typeFiltersEl.querySelectorAll("input:checked")].map((cb) => cb.dataset.type)
   );
+  // Checked amenity tags combine with AND: the place must have all of them.
+  const activeAmenities = new Set(
+    [...amenityFiltersEl.querySelectorAll("input:checked")].map((cb) => cb.dataset.amenity)
+  );
   const unknownOnly = onlyUnknownEl.checked;
+  const activeOnly = onlyActiveEl.checked;
   let visible = 0;
   for (const entry of entries) {
+    const place = entry.place;
     const show =
-      active.has(entry.place.type) &&
-      (!unknownOnly || legalState(entry.place) === "unknown");
+      active.has(place.type) &&
+      (!unknownOnly || legalState(place) === "unknown") &&
+      (!activeOnly || isOperational(place)) &&
+      [...activeAmenities].every((tag) => amenitiesOf(place).includes(tag));
     if (show) {
       if (!map.hasLayer(entry.marker)) entry.marker.addTo(map);
       visible++;
@@ -91,6 +149,7 @@ function applyFilters() {
       map.removeLayer(entry.marker);
     }
   }
+  // Combined counter: reflects every active filter, not just the type layer.
   statusEl.textContent = `Widoczne miejsca: ${visible} z ${total}`;
 }
 
@@ -108,7 +167,19 @@ for (const type of PLACE_TYPES) {
   label.append(cb, swatch, document.createTextNode(` ${TYPE_LABELS[type]}`));
   typeFiltersEl.appendChild(label);
 }
+
+// Build amenity filter checkboxes (unchecked = no constraint).
+for (const tag of AMENITY_FILTERS) {
+  const label = document.createElement("label");
+  const cb = document.createElement("input");
+  cb.type = "checkbox";
+  cb.dataset.amenity = tag;
+  cb.addEventListener("change", applyFilters);
+  label.append(cb, document.createTextNode(` ${AMENITY_LABELS[tag]}`));
+  amenityFiltersEl.appendChild(label);
+}
 onlyUnknownEl.addEventListener("change", applyFilters);
+onlyActiveEl.addEventListener("change", applyFilters);
 
 async function loadJson(url) {
   const res = await fetch(url, { headers: { Accept: "application/json" } });

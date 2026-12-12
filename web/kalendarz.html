@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kalendarz zajętości — agrocamping.net</title>
+<link rel="stylesheet" href="/css/kalendarz.css">
+</head>
+<body>
+<header>
+  <nav><a href="/">← Strona główna</a></nav>
+  <h1>Kalendarz zajętości</h1>
+  <p class="lead">Publiczny widok miesiąca dla wybranego obozu: pokazujemy tylko daty zajęte
+  oraz liczbę oczekujących zgłoszeń. Kalendarz nie zawiera żadnych danych gościa —
+  ani imion, ani kontaktów, ani notatek.</p>
+</header>
+
+<main>
+<section id="picker" hidden>
+  <div class="card">
+    <h2>Wybierz obozowisko</h2>
+    <p class="count">Adres widoku: <code>/kalendarz.html?slug=<em>nazwa-obozu</em></code>.
+    Poniżej lista zarejestrowanych obozów — kliknij, aby otworzyć kalendarz.</p>
+    <ul id="tenant-list"></ul>
+    <p class="count" id="picker-status" role="status"></p>
+  </div>
+</section>
+
+<section id="view" hidden>
+  <div class="card">
+    <h2 id="tenant-name"></h2>
+    <div class="month-nav">
+      <button type="button" id="prev">← Poprzedni</button>
+      <span class="month-label" id="month-label" aria-live="polite"></span>
+      <button type="button" id="next">Następny →</button>
+    </div>
+  </div>
+  <div class="calendar" id="calendar" aria-label="Kalendarz zajętości"></div>
+  <p class="count" id="summary" role="status"></p>
+  <div class="legend" aria-label="Legenda kolorów">
+    <span class="key"><span class="swatch occupied"></span> dzień zajęty / unijęty</span>
+    <span class="key"><span class="swatch today"></span> dziś</span>
+    <span class="key"><span class="swatch free"></span> wolne — bez danych gościa</span>
+  </div>
+</section>
+
+<section id="error-section" hidden>
+  <div class="card">
+    <p class="error" id="error" role="alert"></p>
+    <p class="count"><a href="/kalendarz.html">Pokaż listę obozów</a></p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p>agrocamping.net · Allenstein Computing · 2026</p>
+</footer>
+
+<script type="module" src="/js/kalendarz.js"></script>
+</body>
+</html>

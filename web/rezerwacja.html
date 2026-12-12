@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rezerwacja — agrocamping.net</title>
+<link rel="stylesheet" href="/css/rezerwacja.css">
+</head>
+<body>
+<header>
+  <nav><a href="/">← Strona główna</a></nav>
+  <h1>Rezerwacja</h1>
+  <p class="lead">Wyślij prośbę o rezerwację bezpośrednio do gospodarza kempingu.
+     Zgłoszenie trafia do rejestru jako propozycja oczekująca (pending) — gospodarz
+     potwierdza ją lub odrzuca. Logowanie nie jest wymagane.</p>
+</header>
+
+<main>
+  <!-- Booking form (one page serves every campground, per ?slug=) -->
+  <section id="widok-formularza">
+    <p class="muted" id="tenant-line" role="status"></p>
+
+    <div class="card" id="slug-picker" hidden>
+      <h2>Wybierz kemping</h2>
+      <p class="muted">Ten adres nie prowadzi do konkretnego kempingu. Wybierz go
+        z listy albo otwórz stronę z linku rezerwacyjnego danego obozu.</p>
+      <label for="tenant-select">Kemping</label>
+      <select id="tenant-select"></select>
+    </div>
+
+    <div class="card">
+      <h2>Formularz rezerwacji</h2>
+      <form id="form-rezerwacja" novalidate>
+        <div class="form-grid">
+          <div>
+            <label for="f-name">Imię i nazwisko</label>
+            <input type="text" id="f-name" maxlength="120" autocomplete="name" required>
+          </div>
+          <div>
+            <label for="f-email">Email (opcjonalnie)</label>
+            <input type="email" id="f-email" maxlength="254" autocomplete="email">
+          </div>
+          <div>
+            <label for="f-date-in">Data przyjazdu</label>
+            <input type="date" id="f-date-in" required>
+          </div>
+          <div>
+            <label for="f-date-out">Data wyjazdu</label>
+            <input type="date" id="f-date-out" required>
+          </div>
+          <div class="wide">
+            <label for="f-unit">Jednostka / stanowisko (opcjonalnie)</label>
+            <input type="text" id="f-unit" maxlength="40"
+                   placeholder="np. A1, pole biwakowe nr 3, stanowisko dla kampera">
+          </div>
+          <div class="wide">
+            <label for="f-note">Wiadomość do gospodarza (opcjonalnie, do 200 znaków)</label>
+            <textarea id="f-note" maxlength="200" rows="3"></textarea>
+            <div class="chips" id="msg-chips" role="group"
+                 aria-label="Szybkie wiadomości do wstawienia"></div>
+          </div>
+        </div>
+        <label class="consent">
+          <input type="checkbox" id="f-consent" required>
+          Wyrażam zgodę na przetwarzanie podanych danych przez gospodarza kempingu
+          w celu obsługi niniejszej rezerwacji.
+        </label>
+        <ul class="errors" id="form-errors" role="alert" hidden></ul>
+        <p class="form-actions">
+          <button type="submit" id="btn-submit">Wyślij prośbę rezerwacji</button>
+        </p>
+      </form>
+    </div>
+  </section>
+
+  <!-- Live preview of the host-facing message (PL/EN/DE) -->
+  <section class="card" id="card-podglad">
+    <h2>Podgląd wiadomości dla gospodarza</h2>
+    <p class="muted">Tak gospodarz zobaczy Twoją prośbę. Wersje EN/DE składane są ze
+      słownika podglądu; własną wiadomość piszesz w swoim języku — do gospodarza
+      przychodzi w oryginale.</p>
+    <div class="lang-block">
+      <h3 lang="pl">Polski</h3>
+      <div class="prev-body" id="prev-pl"></div>
+    </div>
+    <div class="lang-block">
+      <h3 lang="en">English</h3>
+      <div class="prev-body" id="prev-en"></div>
+    </div>
+    <div class="lang-block">
+      <h3 lang="de">Deutsch</h3>
+      <div class="prev-body" id="prev-de"></div>
+    </div>
+  </section>
+
+  <!-- Confirmation (shown after a 201) -->
+  <section class="card" id="widok-potwierdzenia" hidden>
+    <h2>Prośba o rezerwację wysłana</h2>
+    <p id="confirm-text" role="status"></p>
+    <p id="confirm-summary" class="muted"></p>
+    <p class="confirm-id">Identyfikator zgłoszenia: <strong id="confirm-id"></strong></p>
+    <p class="note">Status zgłoszenia to oczekujący (pending). Gospodarz widzi je w swoim
+      panelu recepcji i potwierdza lub odrzuca — szczegóły ustalicie w kontakcie.</p>
+    <p class="actions">
+      <a id="link-kalendarz" href="/kalendarz.html">Zobacz kalendarz kempingu</a>
+      <a href="/">Wróć na stronę główną</a>
+      <button type="button" id="btn-nowa" class="btn-plain">Nowa rezerwacja</button>
+    </p>
+  </section>
+</main>
+
+<footer>
+  <p>agrocamping.net · rezerwacja · Allenstein Computing · 2026</p>
+</footer>
+
+<script type="module" src="/js/rezerwacja.js"></script>
+</body>
+</html>

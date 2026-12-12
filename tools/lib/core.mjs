@@ -14,6 +14,10 @@ export const LEGAL_STATES = [
   "unknown",                  // no verified basis yet
 ];
 
+// Arrival lifecycle states. Additive field on tenant arrivals: records written before
+// wave 2 simply omit `status`; validated only when present (null/undefined tolerated).
+export const ARRIVAL_STATUSES = ["pending", "confirmed", "declined"];
+
 const REQUIRED_PLACE_FIELDS = ["id", "osm_id", "name", "type", "lat", "lon"];
 
 // Validate one place object. Returns {ok:true} or {ok:false, errors:[...]}.
@@ -77,7 +81,7 @@ export function tenantSkeleton(place) {
     lon: place.lon,
     created: null,          // filled by provisioner (ISO date)
     seeded: false,          // true when demo bookings were written
-    arrivals: [],           // {id, date_in, date_out, unit, guest_name|null, note}
+    arrivals: [],           // {id, date_in, date_out, unit, guest_name|null, note, status?}
     settings: { currency: "PLN", night_price: null },
   };
 }
@@ -98,6 +102,9 @@ export function validateTenant(t) {
       if (a.date_in && !/^\d{4}-\d{2}-\d{2}$/.test(a.date_in)) errors.push(`arrival #${i}: bad date_in`);
       if (a.date_out && !/^\d{4}-\d{2}-\d{2}$/.test(a.date_out)) errors.push(`arrival #${i}: bad date_out`);
       if (a.date_in && a.date_out && a.date_out < a.date_in) errors.push(`arrival #${i}: date_out before date_in`);
+      if (a.status !== undefined && a.status !== null && !ARRIVAL_STATUSES.includes(a.status)) {
+        errors.push(`arrival #${i}: bad status: ${a.status}`);
+      }
       ids.add(a && a.id);
     });
   }
