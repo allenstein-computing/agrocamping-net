@@ -35,18 +35,20 @@ wyłącznie warstwa zabezpieczeń.
 ### Content Security Policy i nagłówki
 Każda odpowiedź niesie politykę CSP **bez `unsafe-inline`** (styl strict):
 - `Content-Security-Policy`: `default-src 'self'; script-src 'self' https://unpkg.com;
-  style-src 'self' https://unpkg.com; img-src 'self' https://tile.openstreetmap.org;
-  connect-src 'self'; frame-ancestors 'self'; base-uri 'self'`
+  style-src 'self' https://unpkg.com; img-src 'self'; connect-src 'self';
+  frame-ancestors 'self'; base-uri 'self'`
 - `X-Content-Type-Options: nosniff`
 - `Referrer-Policy: same-origin`
 - `X-Frame-Options: SAMEORIGIN`
 
-Wyjątki od `'self'` są dokładnie dwa i wynikają z zależności front-endu:
+Wyjątek od `'self'` jest jeden i wynika z zależności front-endu:
 
 - `https://unpkg.com` w `script-src` i `style-src` — Leaflet ładowany z CDN wyłącznie na
-  `/mapa.html` (jedyna strona z unpkg; style stron leżą w zewnętrznych plikach CSS
+  `/mapa.html` (jedna strona z unpkg; style stron leżą w zewnętrznych plikach CSS
   `web/css/` i `site/css/`, nie ma bloków `<style>` inline).
-- `https://tile.openstreetmap.org` w `img-src` — kafelki mapy OpenStreetMap.
+
+Kafelki OSM nie wymagają już wyjątku w `img-src`: od rundy 2026-12-11 serwowane są
+same-origin trasą `/tiles/<z>/<x>/<y>.png` (proxy z dyskowym cache'em, opis niżej).
 
 Rozszerzanie tej listy o kolejne domeny wymaga uzasadnienia na poziomie jak wyżej;
 powrót `unsafe-inline` złamałby politykę — testy CSP pilnują jej braku.
@@ -70,8 +72,35 @@ powrót `unsafe-inline` złamałby politykę — testy CSP pilnują jej braku.
 
 ### Stan w gicie
 - `.gitignore` wyłącza: `data/tenants/state/`, `data/tenants/secrets.json`,
-  `*.local.json`, `node_modules/`, `__pycache__/`. Sekrety i stan najemców nigdy nie
-  trafią do repozytorium.
+  `data/cache/`, `data/submissions/`, `*.local.json`, `node_modules/`,
+  `__pycache__/`. Sekrety, stan najemców, cache kafelków i zgłoszenia onboardingu nigdy
+  nie trafią do repozytorium.
+
+### Runda 2026-12-11: proxy kafelków, zgłoszenia, ustawienia
+
+- **Proxy kafelków OSM (`GET /tiles/<z>/<x>/<y>.png`)** — kafelki serwuje serwer z
+  identyfikowalnym `User-Agent: agrocamping-net-demo/1.0 (kontakt@agrocamping.net)` oraz
+  nagłówkiem `Referer`, zgodnie z polityką użycia kafelków OSM (przeglądarka ownera
+  dostawała `403 tile usage policy`). Pobrane kafelki trafiają na dysk do
+  `data/cache/tiles/<z>/<x>/<y>.png` (gitignored) i są wydawane z
+  `Cache-Control: public, max-age=604800`; odpowiedzi negatywnych (błąd upstreamu,
+  timeout 10 s) NIE cachujemy, a błędy logujemy na stdout bez sekretów. Walidacja
+  zakresów (z 0..18, x/y całkowite < 2^z) odbywa się przed jakimkolwiek zapytaniem
+  upstream; deduplikacja równoległych miss'ów po kluczu kafelka. Atrybucja
+  „&copy; OpenStreetMap contributors" pozostaje po stronie klienta (warstwa Leaflet).
+- **Zgłoszenia onboardingu (`POST /api/profiles`)** — zgłoszenia meta-bezplikowe zapisywane
+  są lokalnie w `data/submissions/<iso-ts>-<slug>.json` (gitignored); treść zgłoszeń nigdy
+  nie trafia do repozytorium. Walidacja: nazwa biznesu wymagana; e-mail sprawdzany formatem,
+  jeśli podany; zdjęcia wyłącznie jako metadane `{name,size,type}[]`; kalendarz jako płaska
+  tablica wartości logicznych o długości ≤ 28.
+  Limit 10 zgłoszeń/godz./IP (licznik w pamięci, jak rate limit logowań). Odczyt listy
+  (`GET /api/profiles`) wymaga nagłówka `X-Admin-Token` zgodnego ze zmienną środowiskową
+  `AGRO_ADMIN_TOKEN` (brak zmiennej => `503`, niezgodny token => `401`) i zwraca wyłącznie
+  id+name+date, bez treści zdjęć.
+- **Ustawienia najemcy (`PATCH /api/tenant/:slug/settings`)** — modyfikacja wyłącznie przy
+  aktywnej sesji właściciela danego sluga (brak sesji => `401`, sesja innego najemcy =>
+  `403`); pola ograniczone do `currency` (dozwolone: PLN|EUR) i `night_price` (liczba od 0
+  do 100000 lub null); pozostałe pola body są ignorowane (biała lista).
 
 ## Jawne ograniczenia (świadomie przyjęte w MVP)
 

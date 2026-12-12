@@ -13,6 +13,9 @@
     .popup-name { font-weight: 600; margin-bottom: 4px; }
     .popup-row { margin: 2px 0; font-size: 0.9rem; }
     .popup-link { display: inline-block; margin-top: 6px; color: #2f6b46; font-weight: 600; }
+    .popup-chips { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+    .chip { display: inline-block; padding: 1px 8px; border-radius: 10px; background: #e6efe8; color: #2f6b46; font-size: 0.78rem; font-weight: 600; }
+    .chip-muted { background: #ececec; color: #777; font-weight: 400; }
     @media (max-width: 700px) {
       .layout { flex-direction: column; }
       #filters { width: auto; border-right: 0; border-bottom: 1px solid #ddd; }

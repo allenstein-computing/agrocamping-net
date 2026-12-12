@@ -1,0 +1,49 @@
+  /* Palette shared with the other MVP pages (see panel.css / ranking.css). */
+  :root { --ink:#1c2b21; --paper:#f7f5ef; --green:#2f6b46; --line:#d8d3c6;
+          --blue:#31618e; --muted:#5c6b60; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:17px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif;
+         color:var(--ink); background:var(--paper); }
+  header, main, footer { max-width: 70rem; margin: 0 auto; padding: 0 1rem; }
+  header { padding-top: 2.5rem; padding-bottom: 1rem; }
+  header nav { margin-bottom: 1.5rem; font-size: .95rem; }
+  h1 { font-size: clamp(1.6rem, 4vw, 2.4rem); line-height:1.15; margin:0 0 .5rem; }
+  .lead { max-width: 46rem; }
+  a { color: var(--green); }
+  code { font-size: .9em; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:12px;
+          padding:1.25rem 1.5rem; margin-bottom:1.5rem; }
+  .card h2, .card h3 { margin:.25rem 0 .75rem; color:var(--green); }
+  section { padding: 1rem 0 2rem; }
+  label { display:block; font-weight:600; margin:.8rem 0 .25rem; }
+  input { width:100%; padding:.5rem .6rem; border:1px solid var(--line);
+          border-radius:8px; background:#fff; font:inherit; color:var(--ink); }
+  button { background:var(--green); color:#fff; border:none; border-radius:8px;
+           padding:.55rem 1.1rem; font:inherit; cursor:pointer; }
+  button:hover { filter:brightness(1.08); }
+  button:focus-visible, input:focus-visible { outline:2px solid var(--blue); outline-offset:1px; }
+  .btn-plain { background:#fff; color:var(--ink); border:1px solid var(--line); }
+  .muted { color:var(--muted); font-size:.95rem; }
+  .field-error { color:#7c4d4d; margin:.35rem 0 0; min-height:1.3em; font-size:.95rem; }
+  .panel-head { display:flex; justify-content:space-between; align-items:center;
+                gap:1rem; flex-wrap:wrap; margin-bottom:1.25rem; }
+  .panel-head h2 { margin:0; }
+  .panel-actions { display:flex; gap:.6rem; }
+  .dash-grid { display:grid; gap:0 1.5rem; grid-template-columns:minmax(0, 1fr) minmax(0, 1.2fr); }
+  @media (max-width: 60rem) { .dash-grid { grid-template-columns:1fr; } }
+  .stats { margin:0; display:grid; grid-template-columns:auto 1fr; gap:.3rem 1rem; }
+  .stats dt { color:var(--muted); }
+  .stats dd { margin:0; font-weight:600; font-variant-numeric:tabular-nums; }
+  .table-wrap { overflow-x:auto; }
+  table { width:100%; border-collapse:collapse; background:#fff; }
+  th, td { text-align:left; padding:.5rem .7rem; border:1px solid var(--line);
+           vertical-align:top; }
+  th { background:#efecdf; font-size:.95rem; }
+  td.num { white-space:nowrap; font-variant-numeric:tabular-nums; }
+  .tenant-list { margin:.5rem 0; padding-left:1.2rem; }
+  .tenant-list li { margin:.4rem 0; }
+  .evidence-block { border-top:1px solid var(--line); padding:.6rem 0; }
+  .evidence-block:first-of-type { border-top:none; }
+  .evidence-block h4 { margin:.25rem 0; }
+  .caption { color:var(--muted); font-size:.9rem; margin:.75rem 0 0; }
+  footer { padding: 2rem 1rem 4rem; color:var(--muted); font-size:.95rem; }

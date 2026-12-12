@@ -937,7 +937,9 @@ export function createServer(options = {}) {
       const type = String(resp.headers.get("content-type") ?? "").toLowerCase();
       if (!resp.ok || !type.startsWith("image/")) {
         console.error(`[tiles] ${z}/${x}/${y}: upstream HTTP ${resp.status}`);
-        return { ok: false };
+        // Missing tiles (404) and policy blocks (403) are permanent for this key:
+        // retrying wastes volunteer-server capacity. Throttling (429) and 5xx are not.
+        return { ok: false, retryable: resp.status >= 500 || resp.status === 429 };
       }
       const body = Buffer.from(await resp.arrayBuffer());
       if (body.length === 0) {
@@ -948,7 +950,41 @@ export function createServer(options = {}) {
     } catch (err) {
       // Log without secrets: coordinates and the transport error only, nothing else.
       console.error(`[tiles] ${z}/${x}/${y}: błąd upstream: ${err.message}`);
-      return { ok: false };
+      return { ok: false, retryable: true };
+    }
+  }
+
+  // Upstream politeness cap: OSM volunteer servers throttle bursts from proxies. Limit
+  // concurrent upstream fetches and retry once after a short pause on transport errors.
+  const TILE_MAX_INFLIGHT = 4;
+  let tileInflightCount = 0;
+  const tileSlotWaiters = [];
+
+  function acquireTileSlot() {
+    if (tileInflightCount < TILE_MAX_INFLIGHT) {
+      tileInflightCount += 1;
+      return Promise.resolve();
+    }
+    return new Promise((resolve) => tileSlotWaiters.push(resolve));
+  }
+
+  function releaseTileSlot() {
+    tileInflightCount -= 1;
+    const next = tileSlotWaiters.shift();
+    if (next) next();
+  }
+
+  async function fetchTileWithRetry(z, x, y) {
+    await acquireTileSlot();
+    try {
+      let result = await fetchTileFromUpstream(z, x, y);
+      if (!result.ok && result.retryable) {
+        await new Promise((resolve) => setTimeout(resolve, 300));
+        result = await fetchTileFromUpstream(z, x, y);
+      }
+      return result;
+    } finally {
+      releaseTileSlot();
     }
   }
 
@@ -971,7 +1007,7 @@ export function createServer(options = {}) {
 
     const key = `${z}/${x}/${y}`;
     const existing = tileInflight.get(key);
-    const pending = existing ?? fetchTileFromUpstream(z, x, y);
+    const pending = existing ?? fetchTileWithRetry(z, x, y);
     if (!existing) tileInflight.set(key, pending);
     let result;
     try {

@@ -218,6 +218,7 @@ function buildProfile() {
 }
 
 function renderSummary() {
+  setErrors($("submit-errors"), []); // fresh attempt whenever step 4 is (re)entered
   const profile = buildProfile();
   $("sum-name").textContent = profile.name;
   $("sum-type").textContent = TYPE_LABELS[profile.type] || profile.type;
@@ -255,6 +256,99 @@ function renderSummary() {
   $("btn-mail").href =
     `mailto:kontakt@agrocamping.net?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
+
+// ---- step 4: network submission ----------------------------------------------------
+
+const btnSubmit = $("btn-submit");
+const stepDone = $("step-done");
+const wizardNav = $("wizard-nav");
+
+// Wire format per the server contract (field whitelist — extra keys from
+// buildProfile would be silently dropped, so send only what is validated):
+// name/email/photos/calendar. Photo items carry {name, size (int), type};
+// calendar is a FLAT boolean array, one flag per day of the month, capped at
+// the contract maximum of 28 entries. The downloadable/mail JSON keeps the
+// richer export shape untouched.
+function submissionPayload(profile) {
+  const flags = [];
+  for (let day = 1; day <= Math.min(DAYS_IN_MONTH, 28); day++) {
+    flags.push(state.available.has(day));
+  }
+  return {
+    name: profile.name,
+    email: profile.contacts.email,
+    photos: profile.photos.map((p) => ({ name: p.name, size: p.size_bytes, type: p.mime })),
+    calendar: flags,
+  };
+}
+
+// Human-readable rejection reasons: the server may answer {errors:[…]}, {error:"…"}
+// or {error:[…]}; fall back to status-specific Polish wording otherwise.
+function errorMessages(status, data) {
+  const out = [];
+  const pushStrings = (value) => {
+    if (typeof value === "string" && value) out.push(value);
+    else if (Array.isArray(value)) for (const v of value) if (typeof v === "string" && v) out.push(v);
+  };
+  if (data) { pushStrings(data.errors); pushStrings(data.error); pushStrings(data.message); }
+  if (out.length) return out;
+  if (status === 0) return ["Brak połączenia z serwerem — zgłoszenie nie zostało wysłane."];
+  if (status === 413) return ["Żądanie jest za duże — limit rozmiaru zgłoszenia."];
+  if (status === 415) return ["Serwer wymaga treści w formacie JSON."];
+  if (status === 429) return ["Przekroczono limit zgłoszeń z tego adresu — spróbuj ponownie później."];
+  if (status >= 500) return ["Błąd serwera podczas przyjmowania zgłoszenia — spróbuj ponownie."];
+  return [`Zgłoszenie nie zostało przyjęte (HTTP ${status}).`];
+}
+
+function showConfirmation(id) {
+  steps.forEach((s) => { s.hidden = true; });
+  indicator.hidden = true;
+  wizardNav.hidden = true;
+  stepDone.hidden = false;
+  $("done-text").textContent =
+    `Profili „${state.name}" został przyjęty. Identyfikator zgłoszenia: ${String(id)}.`;
+}
+
+async function submitProfile() {
+  btnSubmit.disabled = true;
+  btnSubmit.textContent = "Wysyłanie…";
+  setErrors($("submit-errors"), []);
+  let res = null;
+  let data = null;
+  try {
+    res = await fetch("/api/profiles", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json",
+        "X-Requested-With": "fetch",
+      },
+      credentials: "same-origin",
+      body: JSON.stringify(submissionPayload(buildProfile())),
+    });
+    try { data = await res.json(); } catch { /* non-JSON body (e.g. proxy error page) */ }
+  } catch {
+    res = null; // network-level failure
+  }
+  btnSubmit.disabled = false;
+  btnSubmit.textContent = "Wyślij do sieci";
+  if (res && res.status === 201 && data && data.id !== undefined && data.id !== null) {
+    showConfirmation(data.id);
+    return;
+  }
+  const messages = errorMessages(res ? res.status : 0, data);
+  if (res && res.status === 429) {
+    const retryAfter = Number(res.headers.get("Retry-After"));
+    if (Number.isFinite(retryAfter) && retryAfter > 0) {
+      messages.push(`Ponowna próba możliwa za ${retryAfter} s.`);
+    }
+  }
+  // Keep an offline path always visible: download + mail still work after a failed post.
+  messages.push("Profil możesz też pobrać jako JSON i wysłać mailem — przyciski powyżej.");
+  setErrors($("submit-errors"), messages);
+}
+
+btnSubmit.addEventListener("click", submitProfile);
 
 // ---- navigation ------------------------------------------------------------------
 

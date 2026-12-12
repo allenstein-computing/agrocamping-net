@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panel administratora — agrocamping.net</title>
+<link rel="stylesheet" href="/css/admin.css">
+</head>
+<body>
+<header>
+  <nav><a href="/">← Strona główna</a></nav>
+  <h1>Panel administratora</h1>
+  <p class="lead">Podsumowanie platformy: zgłoszenia onboardingu, statystyki serwera,
+     rejestr najemców i postęp dowodów. Token administratora (zmienna środowiskowa
+     <code>AGRO_ADMIN_TOKEN</code>) trzymany jest wyłącznie w sessionStorage tej karty —
+     zamykasz kartę, token znika; nigdy nie trafia do localStorage ani do URL-i.</p>
+</header>
+
+<main>
+  <!-- Login view -->
+  <section id="widok-logowania">
+    <div class="card">
+      <h2>Token administratora</h2>
+      <form id="form-token" novalidate>
+        <label for="admin-token">Token</label>
+        <input type="password" id="admin-token" autocomplete="current-password" required>
+        <p class="field-error" id="token-error" role="alert"></p>
+        <p><button type="submit">Pokaż dane</button></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- Dashboard view (shown once a token is stored) -->
+  <section id="widok-panelu" hidden>
+    <div class="panel-head">
+      <h2>Tablica platformy</h2>
+      <div class="panel-actions">
+        <button type="button" id="btn-refresh" class="btn-plain">Odśwież</button>
+        <button type="button" id="btn-logout" class="btn-plain">Wyloguj się</button>
+      </div>
+    </div>
+
+    <div class="dash-grid">
+      <div class="card">
+        <h3>Serwer</h3>
+        <dl class="stats" id="stats-list"></dl>
+        <p class="muted" id="stats-status" role="status"></p>
+      </div>
+
+      <div class="card">
+        <h3>Zgłoszenia onboardingu</h3>
+        <p class="muted" id="submissions-count" role="status"></p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th scope="col">ID</th><th scope="col">Nazwa</th><th scope="col">Data</th></tr>
+            </thead>
+            <tbody id="submissions-rows"></tbody>
+          </table>
+        </div>
+        <p class="muted" id="submissions-status" role="status"></p>
+      </div>
+
+      <div class="card">
+        <h3>Rejestr najemców</h3>
+        <p class="muted" id="tenants-count" role="status"></p>
+        <ul class="tenant-list" id="tenants-list"></ul>
+        <p class="muted" id="tenants-status" role="status"></p>
+      </div>
+
+      <div class="card">
+        <h3>Postęp dowodów</h3>
+        <div class="evidence-block">
+          <h4>Rejestr CEIDG</h4>
+          <p id="ceidg-summary" role="status"></p>
+        </div>
+        <div class="evidence-block">
+          <h4>Przyjazdy (eksport recepcji)</h4>
+          <p id="stays-summary" role="status"></p>
+        </div>
+        <p class="caption">Trafienie w CEIDG to PODPOWIEDŃ, nie potwierdzenie rejestracji —
+         zasady dowodów opisuje <code>docs/EVIDENCE.md</code>. Pliki agregatów powstają:
+         <code>node tools/verify-ceidg.mjs</code> oraz <code>node tools/verify-stays.mjs --in=&lt;csv&gt;</code>.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>agrocamping.net · Allenstein Computing · 2026</p>
+</footer>
+
+<script type="module" src="/js/admin.js"></script>
+</body>
+</html>

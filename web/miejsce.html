@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Miejsce — agrocamping.net</title>
+<link rel="stylesheet" href="/css/miejsce.css">
+</head>
+<body>
+<header>
+  <nav><a href="/">← Strona główna</a></nav>
+  <h1 id="title">Miejsce</h1>
+  <p class="lead">Karta miejsca z warstwy OpenStreetMap: dane podstawowe, warstwa prawna,
+  opłaty i kontakt, udogodnienia oraz postęp dowodów weryfikacji. Zero fikcyjnych
+  rejestracji — pokazujemy wyłącznie to, co da się sprawdzić.</p>
+  <p id="status" role="status">Wczytywanie danych…</p>
+</header>
+
+<main>
+<section id="error-section" hidden>
+  <div class="card">
+    <p class="error" id="error" role="alert"></p>
+    <p class="count"><a href="/mapa.html">Przejdź do mapy miejsc</a> ·
+    <a href="/ranking.html">Ranking zaufania</a></p>
+  </div>
+</section>
+
+<section id="content" hidden>
+  <div class="card">
+    <h2>Podstawowe</h2>
+    <dl class="rows" id="basic-list"></dl>
+  </div>
+
+  <div class="card">
+    <h2>Warstwa prawna</h2>
+    <p class="legal-state" id="legal-value"></p>
+    <p class="count" id="legal-note"></p>
+  </div>
+
+  <div class="card">
+    <h2>Opłaty i kontakt</h2>
+    <dl class="rows" id="fees-list"></dl>
+  </div>
+
+  <div class="card">
+    <h2>Udogodnienia</h2>
+    <div class="chips" id="amenity-chips"></div>
+    <p class="count" id="amenities-note"></p>
+  </div>
+
+  <div class="card">
+    <h2>Postęp dowodów</h2>
+    <ul class="evidence" id="evidence-list"></ul>
+    <p class="count" id="evidence-note"></p>
+  </div>
+
+  <div class="card">
+    <h2>Działania dla tego miejsca</h2>
+    <div class="links" id="link-row"></div>
+    <p class="count" id="links-note"></p>
+  </div>
+
+  <div class="card demand-card">
+    <h2>Indeks popytu regionalnego</h2>
+    <div class="demand-box">
+      <p class="demand-value"><span id="demand-value">—</span><span class="demand-scale">/100</span></p>
+      <div class="meter" aria-hidden="true"><div class="meter-fill" id="demand-bar"></div></div>
+      <p class="demand-month" id="demand-month"></p>
+    </div>
+    <p class="count" id="demand-note"></p>
+    <p class="count"><a href="/indeks.html">Pełny wykres indeksu popytu →</a></p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p>agrocamping.net · Allenstein Computing · 2026</p>
+</footer>
+
+<script type="module" src="/js/miejsce.js"></script>
+</body>
+</html>

@@ -59,13 +59,21 @@
       <dt>Kalendarz</dt><dd id="sum-calendar"></dd>
     </dl>
     <div class="actions">
+      <button id="btn-submit" type="button">Wyślij do sieci</button>
       <button id="btn-download" type="button">Pobierz profil JSON</button>
       <a id="btn-mail" href="#">Wyślij mailem</a>
     </div>
-    <p class="note">Plik wysyłamy pocztą lub wniesiemy na miejscu.</p>
+    <p class="note">Zdjęcia zostają w przeglądarce — online lecą tylko ich metadane. Po wysłaniu profil czeka na weryfikację.</p>
+    <ul id="submit-errors" class="errors" hidden></ul>
   </section>
 
-  <nav class="wizard-nav">
+  <section id="step-done" class="step" hidden>
+    <h2>Zgłoszenie przyjęte</h2>
+    <p id="done-text" role="status"></p>
+    <p class="note">Zachowaj identyfikator — przyda się przy kontakcie w sprawie weryfikacji.</p>
+  </section>
+
+  <nav id="wizard-nav" class="wizard-nav">
     <button id="btn-back" type="button">Wstecz</button>
     <button id="btn-next" type="button">Dalej</button>
   </nav>

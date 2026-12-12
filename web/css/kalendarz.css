@@ -1,0 +1,52 @@
+/* Public calendar page styles (slice 9). Shared palette with the other pages;
+   strict CSP forbids inline styles, so everything lives in this file. */
+:root { --ink:#1c2b21; --paper:#f7f5ef; --green:#2f6b46; --line:#d8d3c6; --muted:#5c6b60;
+         --occupied:#2f6b46; --today:#b3541e; --err:#8a2b1d; }
+* { box-sizing:border-box; }
+body { margin:0; font:17px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif;
+       color:var(--ink); background:var(--paper); }
+header, main, footer { max-width:70rem; margin:0 auto; padding:0 1rem; }
+header { padding-top:2.5rem; padding-bottom:1.5rem; }
+header nav { margin-bottom:1.5rem; font-size:.95rem; }
+h1 { font-size:clamp(1.8rem, 4vw, 2.8rem); line-height:1.1; margin:0 0 .75rem; }
+.lead { font-size:1.15rem; max-width:44rem; }
+section { padding:2rem 0; border-top:1px solid var(--line); }
+a { color:var(--green); }
+.card { background:#fff; border:1px solid var(--line); border-radius:12px;
+        padding:1.25rem 1.5rem; }
+.card h2 { margin:.25rem 0 .75rem; color:var(--green); font-size:1.3rem; }
+.count { color:var(--muted); font-size:.95rem; margin:.5rem 0 1rem; }
+.error { color:var(--err); }
+code { font-size:.9em; }
+#tenant-list { margin:.5rem 0; padding-left:1.2rem; }
+#tenant-list li { margin:.4rem 0; }
+
+/* month navigation */
+.month-nav { display:flex; align-items:center; gap:1rem; margin:.5rem 0; flex-wrap:wrap; }
+.month-nav button { font:inherit; padding:.4rem 1rem; border:1px solid var(--line);
+  border-radius:8px; background:#fff; color:var(--ink); cursor:pointer; }
+.month-nav button:hover { border-color:var(--green); }
+.month-nav button:focus-visible { outline:2px solid var(--green); outline-offset:2px; }
+.month-label { font-size:1.2rem; font-weight:600; min-width:13rem; text-align:center;
+  text-transform:capitalize; }
+
+/* month grid (Monday first) */
+.calendar { display:grid; grid-template-columns:repeat(7, 1fr); gap:4px; margin:1rem 0; }
+.calendar .dow { text-align:center; font-size:.85rem; color:var(--muted); padding:.25rem 0; }
+.day { min-height:3.2rem; border:1px solid var(--line); border-radius:8px; background:#fff;
+  padding:.3rem .45rem; font-size:.9rem; font-variant-numeric:tabular-nums; }
+.day.blank { background:transparent; border-color:transparent; }
+.day.occupied { background:var(--occupied); border-color:var(--occupied); color:#fff;
+  font-weight:600; }
+.day.today { outline:2px solid var(--today); outline-offset:-2px; }
+
+/* legend */
+.legend { display:flex; flex-wrap:wrap; gap:1.25rem; font-size:.95rem; color:var(--muted); }
+.legend .key { display:inline-flex; align-items:center; gap:.45rem; }
+.legend .swatch { width:1rem; height:1rem; border-radius:4px; border:1px solid var(--line);
+  display:inline-block; }
+.swatch.occupied { background:var(--occupied); border-color:var(--occupied); }
+.swatch.today { background:#fff; outline:2px solid var(--today); outline-offset:-2px; }
+.swatch.free { background:#fff; }
+
+footer { padding:2rem 1rem 4rem; color:var(--muted); font-size:.95rem; }

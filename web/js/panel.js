@@ -1,8 +1,10 @@
 // Reception panel script (multi-tenant).
 // Flow: GET /api/session -> if logged in, load tenant view; otherwise show login.
-// Login posts to /api/login; arrivals are managed via /api/tenant/:slug/arrivals.
-// Every POST/DELETE carries X-Requested-With: fetch (server contract) and a JSON
-// body. ALL user-supplied strings are rendered exclusively via textContent —
+// Login posts to /api/login; arrivals are managed via /api/tenant/:slug/arrivals;
+// tenant settings (currency, night_price) go to PATCH /api/tenant/:slug/settings;
+// the arrivals register can be downloaded as an RFC 4180 CSV Blob.
+// Every POST/PATCH/DELETE carries X-Requested-With: fetch (server contract) and a
+// JSON body. ALL user-supplied strings are rendered exclusively via textContent —
 // there is no innerHTML anywhere in this file.
 "use strict";
 
@@ -34,6 +36,13 @@ const calGrid = document.getElementById("cal-grid");
 const calLabel = document.getElementById("cal-label");
 const calPrev = document.getElementById("cal-prev");
 const calNext = document.getElementById("cal-next");
+const settingsForm = document.getElementById("form-settings");
+const settingsCurrency = document.getElementById("s-currency");
+const settingsNightPrice = document.getElementById("s-night-price");
+const settingsErrors = document.getElementById("settings-errors");
+const settingsStatus = document.getElementById("settings-status");
+const exportBtn = document.getElementById("btn-export-csv");
+const exportStatus = document.getElementById("export-status");
 
 // --- state --------------------------------------------------------------------
 
@@ -188,22 +197,26 @@ async function enterPanel(slug) {
   loginView.hidden = true;
   panelView.hidden = false;
   loginError.textContent = "";
-  await refreshTenant();
+  const t = await refreshTenant();
+  // Settings are prefilled once per panel entry; later refreshTenant() calls
+  // (after arrival edits) must not clobber in-progress settings edits.
+  if (t) renderSettings(t.settings);
 }
 
-// Load the tenant state and re-render table + calendar from it.
+// Load the tenant state and re-render table + calendar from it. Returns the
+// tenant object on success, null otherwise.
 async function refreshTenant() {
-  if (!currentSlug) return;
+  if (!currentSlug) return null;
   arrivalsStatus.textContent = "Wczytywanie…";
   const r = await api("GET", `/api/tenant/${encodeURIComponent(currentSlug)}`);
   if (!r.ok) {
     if (r.status === 401) {
       showLogin();
       loginError.textContent = "Sesja wygasła. Zaloguj się ponownie.";
-      return;
+      return null;
     }
     arrivalsStatus.textContent = "Nie udało się pobrać danych najemcy.";
-    return;
+    return null;
   }
   const t = r.data?.tenant ?? r.data ?? {};
   arrivals = Array.isArray(t.arrivals) ? t.arrivals : [];
@@ -212,6 +225,7 @@ async function refreshTenant() {
   arrivalsStatus.textContent = arrivals.length
     ? `Liczba przyjazdów w rejestrze: ${arrivals.length}.`
     : "Brak przyjazdów w rejestrze — dodaj pierwszy przy użyciu formularza.";
+  return t;
 }
 
 // --- arrivals table ------------------------------------------------------------------
@@ -334,6 +348,102 @@ async function submitArrival(e) {
     errorMessages(r.status, r.data, `Serwer odrzucił dane (HTTP ${r.status}).`));
 }
 
+// --- tenant settings (currency + night price) ------------------------------------------
+
+// Prefill the settings card from tenant state. night_price null/absent means
+// "not set yet" -> empty field. Values only ever land in .value/.textContent.
+function renderSettings(s) {
+  const settings = s && typeof s === "object" ? s : {};
+  settingsCurrency.value = settings.currency === "EUR" ? "EUR" : "PLN";
+  const price = typeof settings.night_price === "number" ? settings.night_price : null;
+  settingsNightPrice.value = price === null ? "" : String(price);
+  setErrorList(settingsErrors, []);
+  settingsStatus.textContent = "";
+}
+
+// Client-side mirror of the PATCH contract; server-side checks stay authoritative.
+// An empty price field means "no price yet" — the server accepts night_price:null.
+async function submitSettings(e) {
+  e.preventDefault();
+  settingsStatus.textContent = "";
+  const currency = settingsCurrency.value;
+  const raw = settingsNightPrice.value.trim();
+  const errors = [];
+  if (currency !== "PLN" && currency !== "EUR") errors.push("Wybierz walutę: PLN lub EUR.");
+  let price = null;
+  if (raw !== "") {
+    const n = Number(raw);
+    if (!Number.isFinite(n)) errors.push("Podaj cenę za dobę jako liczbę.");
+    else if (n < 0 || n > 100000) {
+      errors.push("Cena za dobę musi mieścić się w zakresie od 0 do 100000.");
+    } else {
+      price = n;
+    }
+  }
+  if (errors.length) {
+    setErrorList(settingsErrors, errors);
+    return;
+  }
+  setErrorList(settingsErrors, []);
+  const r = await api("PATCH", `/api/tenant/${encodeURIComponent(currentSlug)}/settings`,
+    { currency, night_price: price });
+  if (r.ok) {
+    // 200 carries the current settings; accept {settings}, a bare settings
+    // object or the whole tenant record. Unparseable body: keep typed values.
+    if (r.data) renderSettings(r.data.settings ?? r.data);
+    settingsStatus.textContent = "Zapisano ustawienia najemcy.";
+    return;
+  }
+  if (r.status === 401) {
+    showLogin();
+    loginError.textContent = "Sesja wygasła. Zaloguj się ponownie.";
+    return;
+  }
+  // 400 payloads list the rejected fields; show them beside the form.
+  setErrorList(settingsErrors,
+    errorMessages(r.status, r.data, `Serwer odrzucił ustawienia (HTTP ${r.status}).`));
+}
+
+// --- CSV export of arrivals -------------------------------------------------------------
+
+// RFC 4180 quoting with a semicolon separator (Polish spreadsheet convention):
+// a field containing the separator, a double quote or a line break is wrapped in
+// double quotes and embedded quotes are doubled.
+function csvField(value) {
+  const s = value == null ? "" : String(value);
+  return /[";\r\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+}
+
+function exportCsv() {
+  exportStatus.textContent = "";
+  if (arrivals.length === 0) {
+    exportStatus.textContent = "Brak przyjazdów do wyeksportowania.";
+    return;
+  }
+  const header = ["Przyjazd", "Wyjazd", "Jednostka", "Gość", "Uwagi"];
+  // Same order as the table: newest arrival first.
+  const sorted = [...arrivals].sort((a, b) =>
+    String(b.date_in ?? "").localeCompare(String(a.date_in ?? "")));
+  const lines = [header.map(csvField).join(";")];
+  for (const a of sorted) {
+    lines.push([a.date_in, a.date_out, a.unit, a.guest_name, a.note]
+      .map(csvField).join(";"));
+  }
+  // UTF-8 BOM so Excel detects the encoding and shows Polish diacritics;
+  // CRLF line endings per RFC 4180.
+  const blob = new Blob(["\uFEFF" + lines.join("\r\n") + "\r\n"],
+    { type: "text/csv;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = `przyjazdy-${currentSlug || "kemping"}-${new Date().toISOString().slice(0, 10)}.csv`;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  URL.revokeObjectURL(url);
+  exportStatus.textContent = `Liczba wyeksportowanych przyjazdów: ${arrivals.length}.`;
+}
+
 // --- occupancy calendar ---------------------------------------------------------------
 
 // Nights covered by an arrival: [date_in, date_out) — the night of check-out
@@ -432,6 +542,8 @@ async function logout() {
 
 document.getElementById("form-login").addEventListener("submit", submitLogin);
 arrivalForm.addEventListener("submit", submitArrival);
+settingsForm.addEventListener("submit", submitSettings);
+exportBtn.addEventListener("click", exportCsv);
 logoutBtn.addEventListener("click", logout);
 
 bootstrap();

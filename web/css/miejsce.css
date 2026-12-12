@@ -1,0 +1,64 @@
+/* Place page (fleet slice 3). Shared palette: same custom properties as the
+   ranking/landing pages. Styles live here only — strict CSP forbids inline styles. */
+:root { --ink:#1c2b21; --paper:#f7f5ef; --green:#2f6b46; --line:#d8d3c6; --muted:#5c6b60; }
+* { box-sizing: border-box; }
+body { margin:0; font:17px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif;
+       color:var(--ink); background:var(--paper); }
+header, main, footer { max-width: 70rem; margin: 0 auto; padding: 0 1rem; }
+header { padding-top: 2.5rem; padding-bottom: 1.5rem; }
+header nav { margin-bottom: 1.5rem; font-size: .95rem; }
+h1 { font-size: clamp(1.8rem, 4vw, 2.8rem); line-height:1.1; margin:0 0 .75rem; overflow-wrap:anywhere; }
+.lead { font-size: 1.15rem; max-width: 46rem; }
+#status { color:var(--muted); font-size:.95rem; }
+main section { padding: .5rem 0 2rem; }
+a { color: var(--green); }
+.count { color:var(--muted); font-size:.95rem; margin:.6rem 0 0; }
+.error { color:#8a2f2f; font-weight:600; }
+
+.card { background:#fff; border:1px solid var(--line); border-radius:12px;
+        padding:1.25rem 1.5rem; margin:1rem 0; }
+.card h2 { margin:.25rem 0 .75rem; color:var(--green); font-size:1.3rem; }
+
+/* key-value rows (Podstawowe / Opłaty i kontakt) */
+dl.rows { display:grid; grid-template-columns: minmax(10rem, 14rem) 1fr;
+          gap:.35rem 1rem; margin:.5rem 0; }
+dl.rows dt { color:var(--muted); font-size:.95rem; }
+dl.rows dd { margin:0; overflow-wrap:anywhere; }
+@media (max-width: 34rem) {
+  dl.rows { grid-template-columns: 1fr; gap:.1rem; }
+  dl.rows dd { margin-bottom:.6rem; }
+}
+
+/* legal state */
+.legal-state { font-size:1.15rem; font-weight:600; margin:.25rem 0 .5rem; }
+.legal-state.warn { color:#7a5b1e; }
+.legal-state.ok { color:var(--green); }
+
+/* amenity chips */
+.chips { display:flex; flex-wrap:wrap; gap:.5rem; margin:.5rem 0; }
+.chip { display:inline-block; padding:.2rem .7rem; border:1px solid #b9c9b4;
+        border-radius:999px; background:#eef3ea; font-size:.95rem; }
+
+/* evidence list */
+ul.evidence { list-style:none; margin:.5rem 0; padding:0; }
+ul.evidence li { padding:.45rem 0; border-bottom:1px dashed var(--line); }
+ul.evidence li:last-child { border-bottom:none; }
+ul.evidence li.hit { color:var(--green); font-weight:600; }
+
+/* action links */
+.links { display:flex; flex-wrap:wrap; gap:.75rem; margin:.75rem 0; }
+.btn { display:inline-block; padding:.5rem 1rem; border:1px solid var(--green);
+       border-radius:10px; background:var(--green); color:#fff; text-decoration:none;
+       font-weight:600; }
+.btn:hover, .btn:focus { background:#25553a; }
+
+/* demand index box */
+.demand-box { background:#f2f6ef; border:1px solid #cfdcc8; border-radius:12px;
+              padding:1rem 1.25rem; margin:.5rem 0; }
+.demand-value { margin:0; font-size:2.4rem; font-weight:700; color:var(--green); line-height:1.1; }
+.demand-scale { font-size:1.1rem; color:var(--muted); font-weight:400; }
+.meter { height:.6rem; background:#dde5d8; border-radius:999px; overflow:hidden; margin:.6rem 0 .4rem; }
+.meter-fill { height:100%; width:0; background:var(--green); border-radius:999px; }
+.demand-month { margin:0; color:var(--muted); font-size:.95rem; }
+
+footer { padding: 2rem 1rem 4rem; color:var(--muted); font-size:.95rem; }

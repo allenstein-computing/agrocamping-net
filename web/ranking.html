@@ -10,8 +10,10 @@
 <header>
   <nav><a href="/">← Strona główna</a></nav>
   <h1>Ranking zaufania</h1>
-  <p class="lead">Lista biznesów turystycznych z formalną rejestracją. Pozycje nie są kupowane —
-  budują je wyłącznie dowody, które da się sprawdzić.</p>
+  <p class="lead">Pełna lista wszystkich miejsc z danych OpenStreetMap — zamiast fikcyjnych
+  rejestracji pokazujemy postęp dowodów: kontakt, stronę, opłatę, trafienia w rejestrze
+  CEIDG i potwierdzone pobyty gości. Pozycje nie są kupowane — budują je wyłącznie
+  dowody, które da się sprawdzić.</p>
 </header>
 
 <main>
@@ -21,6 +23,17 @@
     <ul>
       <li>Punkt przysługuje tylko za dowody sprawdzalne: wpis do rejestru firmy
       (rejestr), prawdziwe zdjęcia miejsca oraz potwierdzone pobyty gości.</li>
+      <li>Kolumna „Postęp dowodów" liczy surowe dane z OpenStreetMap: kontakt
+      (telefon), stronę internetową i opłatę — ✓ oznacza daną obecną, a licznik
+      x/3 informuje, ile ich jest. To materiał do weryfikacji, nie dowód prawny.</li>
+      <li>Kolumna „CEIDG" pokazuje trafienia w rejestrze firm (oficjalne API CEIDG):
+      <strong>tak</strong> / <strong>nie</strong> / <strong>nie-sprawdzane</strong>.
+      Trafienie to PODPOWIEDŃ, że w rejestrze istnieje podobna nazwa — nie
+      potwierdza to statusu prawnego tego miejsca (zasada „hit ≠ potwierdzenie",
+      opisana w docs/EVIDENCE.md).</li>
+      <li>Kolumna „Pobyty" pokazuje liczbę przyjazdów gości z eksportu recepcji
+      oraz datę ostatniego przyjazdu. To surowy dowód aktywności, nie dowód
+      rejestracji.</li>
       <li>Płatna widoczność i promocja nie kupują punktów ani pozycji w rankingu.</li>
       <li>Każdy biznes ma obecnie status „oczekuje na weryfikację” — dowody
       (rejestr, zdjęcia, pobyt) są dopiero zbierane, a rangi pojawią się dopiero
@@ -41,6 +54,9 @@
           <th scope="col">Nazwa</th>
           <th scope="col">Współrzędne (lat/lon)</th>
           <th scope="col">Opłata</th>
+          <th scope="col">Postęp dowodów</th>
+          <th scope="col">CEIDG</th>
+          <th scope="col">Pobyty</th>
           <th scope="col">Status weryfikacji</th>
         </tr>
       </thead>
