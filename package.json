@@ -1,0 +1,17 @@
+{
+  "name": "agrocamping-net",
+  "version": "0.2.0",
+  "description": "agrocamping.net MVP: map with legal layer, trust ranking, demand index, multi-tenant reception panel",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node tools/serve.mjs",
+    "test": "node --test web/test/*.test.mjs",
+    "import-osm": "node tools/import-osm.mjs",
+    "provision": "node tools/provision-tenants.mjs",
+    "bootstrap-secrets": "node tools/bootstrap-secrets.mjs"
+  }
+}
